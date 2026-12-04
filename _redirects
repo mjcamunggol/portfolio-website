@@ -1,5 +1,6 @@
-# Clean Short Alias (Cloudflare Pages serves /resume and /studio natively via Clean URLs)
+# Clean Short Alias (Cloudflare Pages serves /resume, /privacy, and /studio natively via Clean URLs)
 /cv /resume 302
+/privacy-policy /privacy 301
 
 # Backward-Compatible Redirects for Legacy "project pages" URLs
 /project%20pages/TPOS.html /project?slug=tindahan-pos 301

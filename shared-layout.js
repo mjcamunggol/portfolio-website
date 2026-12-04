@@ -133,6 +133,7 @@
           <p>Designed &amp; built by <span class="accent" data-bind-display-name>Marisa Camunggol</span> &mdash; <span id="year">${year}</span></p>
           <div class="footer-links">
             <a href="${basePrefix}resume.html" class="footer-util-link">2-Page Resume</a>
+            <a href="${basePrefix}privacy.html" class="footer-util-link">Privacy</a>
             <a href="${basePrefix}studio.html" class="footer-util-link" title="Visual Content &amp; Resume Studio">Studio</a>
             <a href="#top" class="back-top" id="backTopLink">&uarr; Top</a>
           </div>
