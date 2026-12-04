@@ -33,6 +33,7 @@
 
   window.getStudioPreviewData = function getStudioPreviewData() {
     try {
+      if (sessionStorage.getItem('portfolio-studio-unlocked') !== '1') return null;
       const raw = sessionStorage.getItem(STUDIO_PREVIEW_KEY);
       return raw ? JSON.parse(raw) : null;
     } catch {
@@ -134,7 +135,6 @@
           <div class="footer-links">
             <a href="${basePrefix}resume.html" class="footer-util-link">2-Page Resume</a>
             <a href="${basePrefix}privacy.html" class="footer-util-link">Privacy</a>
-            <a href="${basePrefix}studio.html" class="footer-util-link" title="Visual Content &amp; Resume Studio">Studio</a>
             <a href="#top" class="back-top" id="backTopLink">&uarr; Top</a>
           </div>
         </div>
@@ -535,6 +535,16 @@
       })
       .catch(() => {});
   }
+
+  // Hidden owner shortcut: Ctrl+Shift+E (or Cmd+Shift+E) opens passcode-locked /studio
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'e') {
+      const tag = (e.target?.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || e.target?.isContentEditable) return;
+      e.preventDefault();
+      window.location.href = `${basePrefix}studio.html`;
+    }
+  });
 
   window.siteLayoutReady = new Promise(resolve => {
     if (document.readyState === 'loading') {
