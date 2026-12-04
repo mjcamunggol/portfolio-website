@@ -1,24 +1,22 @@
-# Clean Short Routes
-/resume /resume.html 302
-/cv /resume.html 302
-/studio /studio.html 302
+# Clean Short Alias (Cloudflare Pages serves /resume and /studio natively via Clean URLs)
+/cv /resume 302
 
 # Backward-Compatible Redirects for Legacy "project pages" URLs
-/project%20pages/TPOS.html /project.html?slug=tindahan-pos 301
-/project%20pages/TPOS /project.html?slug=tindahan-pos 301
-/project%20pages/EdgeHardwareDefectDetection.html /project.html?slug=edge-defect-detection 301
-/project%20pages/EdgeHardwareDefectDetection /project.html?slug=edge-defect-detection 301
-/project%20pages/meeting-note-taker.html /project.html?slug=meeting-note-taker 301
-/project%20pages/meeting-note-taker /project.html?slug=meeting-note-taker 301
-/project%20pages/hexadecimal.html /project.html?slug=hexadecimal-decoder 301
-/project%20pages/hexadecimal /project.html?slug=hexadecimal-decoder 301
-/project%20pages/fpga-alu.html /project.html?slug=fpga-alu 301
-/project%20pages/fpga-alu /project.html?slug=fpga-alu 301
-/project%20pages/fsl-recognition.html /project.html?slug=fsl-recognition 301
-/project%20pages/fsl-recognition /project.html?slug=fsl-recognition 301
-/project%20pages/foodlink.html /project.html?slug=foodlink 301
-/project%20pages/foodlink /project.html?slug=foodlink 301
-/project%20pages/residential-renovation.html /project.html?slug=residential-renovation 301
-/project%20pages/residential-renovation /project.html?slug=residential-renovation 301
-/project%20pages/electronics-repair.html /project.html?slug=electronics-repair 301
-/project%20pages/electronics-repair /project.html?slug=electronics-repair 301
+/project%20pages/TPOS.html /project?slug=tindahan-pos 301
+/project%20pages/TPOS /project?slug=tindahan-pos 301
+/project%20pages/EdgeHardwareDefectDetection.html /project?slug=edge-defect-detection 301
+/project%20pages/EdgeHardwareDefectDetection /project?slug=edge-defect-detection 301
+/project%20pages/meeting-note-taker.html /project?slug=meeting-note-taker 301
+/project%20pages/meeting-note-taker /project?slug=meeting-note-taker 301
+/project%20pages/hexadecimal.html /project?slug=hexadecimal-decoder 301
+/project%20pages/hexadecimal /project?slug=hexadecimal-decoder 301
+/project%20pages/fpga-alu.html /project?slug=fpga-alu 301
+/project%20pages/fpga-alu /project?slug=fpga-alu 301
+/project%20pages/fsl-recognition.html /project?slug=fsl-recognition 301
+/project%20pages/fsl-recognition /project?slug=fsl-recognition 301
+/project%20pages/foodlink.html /project?slug=foodlink 301
+/project%20pages/foodlink /project?slug=foodlink 301
+/project%20pages/residential-renovation.html /project?slug=residential-renovation 301
+/project%20pages/residential-renovation /project?slug=residential-renovation 301
+/project%20pages/electronics-repair.html /project?slug=electronics-repair 301
+/project%20pages/electronics-repair /project?slug=electronics-repair 301
