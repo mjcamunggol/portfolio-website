@@ -3,458 +3,316 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Marisa — System Architect</title>
+  <title>Marisa Camunggol — Computer Engineering Undergraduate | AI, Full-Stack &amp; Embedded Systems</title>
+  <meta name="description" content="Portfolio of Marisa Jonnel P. Camunggol, a Computer Engineering undergraduate at Mapúa University (UOx) building AI &amp; computer vision pipelines, full-stack cloud web platforms, and FPGA/embedded hardware systems." />
+  <meta name="author" content="Marisa Jonnel P. Camunggol" />
+  <link rel="canonical" href="https://mjcamunggol.com/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mjcamunggol.com/" />
+  <meta property="og:title" content="Marisa Camunggol — AI, Full-Stack &amp; Embedded Systems" />
+  <meta property="og:description" content="Computer Engineering undergraduate at Mapúa University (UOx) crafting AI automation, serverless full-stack apps, and FPGA/digital hardware systems." />
+  <meta property="og:image" content="https://mjcamunggol.com/pictures/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Marisa Camunggol — AI, Full-Stack &amp; Embedded Systems" />
+  <meta name="twitter:description" content="Computer Engineering undergraduate at Mapúa University (UOx) crafting AI automation, serverless full-stack apps, and FPGA/digital hardware systems." />
+  <meta name="twitter:image" content="https://mjcamunggol.com/pictures/og-preview.png" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" sizes="64x64" href="./pictures/favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./pictures/apple-touch-icon.png" />
+
+  <!-- Fonts & Styles -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="icon" type="image/png" href="./pictures/MC.png">
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json" id="personJsonLd">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Marisa Jonnel P. Camunggol",
+    "alternateName": "Marisa Camunggol",
+    "url": "https://mjcamunggol.com/",
+    "jobTitle": "Computer Engineering Undergraduate | AI, Full-Stack & Embedded Systems",
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Mapúa University"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Imus City, Cavite",
+      "addressCountry": "PH"
+    },
+    "sameAs": [
+      "https://github.com/mjcamunggol"
+    ]
+  }
+  </script>
 </head>
 <body>
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-follower" id="cursorFollower"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" id="cursorFollower" aria-hidden="true"></div>
 
-  <header class="navbar" id="navbar">
-    <a href="#hero" class="nav-logo"><span class="logo-bracket">[</span>MARISA CAMUNGGOL<span class="logo-bracket">]</span></a>
-    <nav class="nav-links">
-      <a href="#about"    class="nav-link">About</a>
-      <a href="#skills"   class="nav-link">Skills</a>
-      <a href="#projects" class="nav-link">Projects</a>
-      <a href="#contact"  class="nav-link">Contact</a>
-    </nav>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-      <span class="toggle-icon sun">L</span>
-      <span class="toggle-icon moon">D</span>
-    </button>
-    <button class="hamburger" id="hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </header>
+  <div data-shared-header></div>
+  <div data-shared-mobile-nav></div>
 
-  <div class="mobile-nav" id="mobileNav">
-    <a href="#about"    class="mobile-nav-link">About</a>
-    <a href="#skills"   class="mobile-nav-link">Skills</a>
-    <a href="#projects" class="mobile-nav-link">Projects</a>
-    <a href="#contact"  class="mobile-nav-link">Contact</a>
-  </div>
-
-<section class="hero" id="hero">
-    <canvas id="heroCanvas"></canvas>
-    <div class="hero-content">
-      <div class="hero-tag reveal-item">// computer engineering student</div>
-      <h1 class="hero-title">
-        <span class="hero-line reveal-item delay-1">Building</span>
-        <span class="hero-line accent reveal-item delay-2">Intelligent</span>
-        <span class="hero-line reveal-item delay-3">Systems</span>
-      </h1>
-      <p class="hero-sub reveal-item delay-4">
-        AI · Automation · Web Development · System Design · Architecture<span class="hide-mobile"> — crafting impactful digital and hardware solutions from the Philippines.</span>
-      </p>
-      <div class="hero-cta reveal-item delay-5">
-        <a href="#projects" class="btn btn-primary">View Work</a>
-        <a href="#contact"  class="btn btn-ghost">Get in Touch</a>
-      </div>
-    </div>
-    <div class="scroll-hint">
-      <span class="scroll-line"></span>
-      <span class="scroll-text">scroll</span>
-    </div>
-  </section>
-
-  <section class="section about" id="about">
-    <div class="container">
-      <div class="section-label reveal-item">01 — About</div>
-      <div class="about-grid">
-        <div class="about-text">
-          <h2 class="section-title reveal-item">Who I am<span class="dot accent">.</span></h2>
-          <p class="reveal-item delay-1">I'm a Computer Engineering student with a passion for AI, Web Development, and System Design. With a unique background in Architecture, I love building things that matter - from designing living spaces, repairing tech devices and to building efficient systems for daily use.</p>
-          <p class="reveal-item delay-2">My work sits at the intersection of accessible technology and real-world impact. I believe architecture and engineering should serve people hand-in-hand.</p>
-          <div class="about-stats reveal-item delay-3">
-            <div class="stat"><span class="stat-num">10+</span><span class="stat-label">Key Projects</span></div>
-            <div class="stat"><span class="stat-num">7+</span><span class="stat-label">Certifications</span></div>
-            <div class="stat"><span class="stat-num">PH</span><span class="stat-label">Based</span></div>
+  <main id="mainContent">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="availability-pill reveal-item" id="availabilityPill">
+            <span class="availability-dot" aria-hidden="true"></span>
+            <span id="availabilityText">Open to Remote Work (WFH), Internships &amp; Technical Projects</span>
+          </div>
+          <div class="hero-tag reveal-item" id="heroEyebrow">// computer engineering undergraduate &middot; mapúa university (uox)</div>
+          <h1 class="hero-title" id="heroTitle">
+            <span class="hero-line reveal-item delay-1">Building</span>
+            <span class="hero-line accent reveal-item delay-2">Intelligent</span>
+            <span class="hero-line reveal-item delay-3">Systems</span>
+          </h1>
+          <p class="hero-sub reveal-item delay-3" id="heroSubtitle">
+            AI &amp; Computer Vision &middot; Full-Stack Web &middot; FPGA &amp; Embedded Hardware &mdash; crafting practical digital and physical solutions remotely from the Philippines.
+          </p>
+          <div class="hero-cta reveal-item delay-4" id="heroCta">
+            <a href="#projects" class="btn btn-primary">View Work</a>
+            <a href="#contact" class="btn btn-ghost">Get in Touch</a>
           </div>
         </div>
-        <div class="about-visual reveal-item delay-2">
-          <div class="about-card glass">
-            <div class="about-avatar">
-              <div class="avatar-placeholder">
-                <span><img src="./pictures/qr-themed.png"></span>
-                <div class="avatar-ring"></div>
+
+        <div class="hero-stage" id="heroStage">
+          <canvas id="heroCanvas" role="img" aria-label="Interactive 3D hanging ID badge for Marisa Camunggol. Click or drag to swing and flip for Viber QR code."></canvas>
+          <span class="badge-sr-caption" aria-hidden="true">Drag to swing &middot; Click badge to flip</span>
+        </div>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <span class="scroll-line"></span>
+        <span class="scroll-text">scroll</span>
+      </div>
+    </section>
+
+    <!-- 01 — ABOUT, EDUCATION & EXPERIENCE -->
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="section-label reveal-item">01 &mdash; About</div>
+        <div class="about-grid">
+          <div class="about-text">
+            <h2 class="section-title reveal-item"><span id="aboutTitle">Who I am</span><span class="dot accent">.</span></h2>
+            <div id="aboutParagraphs">
+              <p class="reveal-item delay-1">I'm a Computer Engineering undergraduate at Mapúa University (UOx &mdash; fully online) focused on AI &amp; workflow automation, full-stack web development, and embedded hardware systems. With three years of prior coursework in Architecture, I approach engineering with strong spatial and systems thinking&mdash;from designing living spaces and diagnosing electronics to building dependable software for everyday operations.</p>
+              <p class="reveal-item delay-2">Completing my degree remotely has shaped a disciplined, self-directed work-from-home workflow. Whether training quantized computer vision models for edge hardware, shipping serverless full-stack web platforms, or automating multi-channel operational workflows, I build accessible technology grounded in real-world utility.</p>
+            </div>
+            <div class="about-exploring reveal-item delay-2" id="aboutExploringWrap">
+              <strong>Currently Exploring</strong>
+              <span id="aboutExploring">Edge AI deployment on microcontrollers, serverless cloud architectures on Cloudflare, and end-to-end AI workflow automation.</span>
+            </div>
+            <div class="about-stats reveal-item delay-3" id="aboutStats">
+              <div class="stat"><span class="stat-num">10+</span><span class="stat-label">Technical Projects</span></div>
+              <div class="stat"><span class="stat-num">8</span><span class="stat-label">Verified Certificates</span></div>
+              <div class="stat"><span class="stat-num">WFH</span><span class="stat-label">PH &middot; Remote Ready</span></div>
+            </div>
+          </div>
+
+          <div class="about-visual reveal-item delay-2">
+            <div class="about-card glass">
+              <div class="about-avatar">
+                <div class="avatar-placeholder">
+                  <img src="./pictures/qr-themed.png" alt="QR code to connect with Marisa Camunggol on Viber" width="80" height="80" loading="lazy" decoding="async" />
+                  <div class="avatar-ring" aria-hidden="true"></div>
+                </div>
+              </div>
+              <h3 class="about-name" id="aboutCardName">Marisa Camunggol</h3>
+              <p class="about-role" id="aboutCardRole">Computer Engineering Undergraduate | AI, Full-Stack &amp; Embedded Systems</p>
+              <p class="about-contact-meta" id="aboutCardContact">
+                <a href="mailto:mjcamunggol@gmail.com">mjcamunggol@gmail.com</a><br />
+                <span>Imus City, Cavite, PH</span>
+              </p>
+              <div class="about-badges" id="aboutBadges">
+                <span class="badge">AI &amp; Computer Vision</span>
+                <span class="badge">Full-Stack Web</span>
+                <span class="badge">FPGA &amp; Embedded</span>
+                <span class="badge">Remote-Ready (WFH)</span>
               </div>
             </div>
-            <h3 class="about-name">Marisa Camunggol</h3>
-            <p class="about-role">System Architect</p>
-            <p class="about-role">mjcamunggol@gmail.com<br>+63 920-493-4921</p>
-            <div class="about-badges">
-              <span class="badge">AI/ML</span>
-              <span class="badge">Embedded Systems</span>
-              <span class="badge">Web Dev</span>
+
+            <div class="cv-actions">
+              <a href="./resume.html" class="btn btn-primary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+                <span>View Resume</span>
+              </a>
+              <a href="./resume.html?print=1" class="btn btn-ghost" target="_blank" rel="noopener">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Save PDF</span>
+              </a>
             </div>
           </div>
-          <a href="./MarisaCamunggol - Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="margin-top: 5%; margin-left: 20%;"><i class="fa fa-download"></i>Download CV</a>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!--TECH STACK BANNER-->
-  <section style="margin-top: -8%;">
-    <div class="container" style="padding: 0;">
-    <div class="banner-section" id="row1">
-      <div class="reveal-item track" id="track1"></div>
-    </div>
-  </section>
-
-  <section class="section skills" id="skills">
-      <div class="container">
-        <div class="section-label reveal-item">02 — Toolkit</div>
-        <h2 class="section-title reveal-item">Skills &amp; Tools<span class="dot accent">.</span></h2>
-        <div class="skills-grid">
-          <div class="skill-group reveal-item delay-1">
-            <h3 class="skill-group-title">AI &amp; Automation</h3>
-            <ul class="skill-list">
-              <li class="skill-item"><span class="skill-name">Python / YOLOv8</span><span class="skill-bar"><span class="skill-fill" data-level="88"></span></span></li>
-              <li class="skill-item"><span class="skill-name">OpenCV / PyTesseract</span><span class="skill-bar"><span class="skill-fill" data-level="82"></span></span></li>
-              <li class="skill-item"><span class="skill-name">Gemini API / Zapier</span><span class="skill-bar"><span class="skill-fill" data-level="85"></span></span></li>
-              <li class="skill-item"><span class="skill-name">Data Analysis / R</span><span class="skill-bar"><span class="skill-fill" data-level="80"></span></span></li>
-            </ul>
+        <!-- Education & Experience Snapshot -->
+        <div class="credentials-grid reveal-item" id="credentialsGrid">
+          <div>
+            <h3 class="cred-col-title">Education</h3>
+            <div class="timeline-list" id="educationList"></div>
           </div>
-          <div class="skill-group reveal-item delay-2">
-            <h3 class="skill-group-title">Hardware &amp; Repair</h3>
-            <ul class="skill-list">
-              <li class="skill-item"><span class="skill-name">Electronics &amp; PC Repair</span><span class="skill-bar"><span class="skill-fill" data-level="95"></span></span></li>
-              <li class="skill-item"><span class="skill-name">Verilog / VHDL / FPGA</span><span class="skill-bar"><span class="skill-fill" data-level="85"></span></span></li>
-              <li class="skill-item"><span class="skill-name">Raspberry Pi / Arduino</span><span class="skill-bar"><span class="skill-fill" data-level="89"></span></span></li>
-              <li class="skill-item"><span class="skill-name">Digital Logic / Circuits</span><span class="skill-bar"><span class="skill-fill" data-level="82"></span></span></li>
-            </ul>
-          </div>
-          <div class="skill-group reveal-item delay-3">
-            <h3 class="skill-group-title">Programming &amp; DBs</h3>
-            <ul class="skill-list">
-              <li class="skill-item"><span class="skill-name">HTML / CSS / PHP</span><span class="skill-bar"><span class="skill-fill" data-level="90"></span></span></li>
-              <li class="skill-item"><span class="skill-name">C / C++ / Java</span><span class="skill-bar"><span class="skill-fill" data-level="85"></span></span></li>
-              <li class="skill-item"><span class="skill-name">MySQL / MongoDB</span><span class="skill-bar"><span class="skill-fill" data-level="88"></span></span></li>
-              <li class="skill-item"><span class="skill-name">Flutter / GitHub</span><span class="skill-bar"><span class="skill-fill" data-level="75"></span></span></li>
-            </ul>
-          </div>
-          <div class="skill-group reveal-item delay-4">
-            <h3 class="skill-group-title">Design &amp; Workspace</h3>
-            <ul class="skill-list">
-              <li class="skill-item"><span class="skill-name">AutoCAD / SketchUp / Lumion</span><span class="skill-bar"><span class="skill-fill" data-level="85"></span></span></li>
-              <li class="skill-item"><span class="skill-name">Canva / Procreate</span><span class="skill-bar"><span class="skill-fill" data-level="90"></span></span></li>
-              <li class="skill-item"><span class="skill-name">Notion / Make / MS Teams</span><span class="skill-bar"><span class="skill-fill" data-level="95"></span></span></li>
-              <li class="skill-item"><span class="skill-name">UI / UX</span><span class="skill-bar"><span class="skill-fill" data-level="80"></span></span></li>
-            </ul>
+          <div>
+            <h3 class="cred-col-title">Experience</h3>
+            <div class="timeline-list" id="experienceList"></div>
           </div>
         </div>
       </div>
     </section>
 
-  <section class="section projects" id="projects">
-    <div class="container">
-      <div class="section-label reveal-item">03 — Work</div>
-      <h2 class="section-title reveal-item">Done Projects<span class="dot accent">.</span></h2>
-      <div class="projects-grid" id="projectsGrid">
+    <!-- TECH STACK MARQUEE -->
+    <div class="marquee-wrapper" aria-label="Core programming languages and databases">
+      <div class="container">
+        <div class="banner-section" id="row1">
+          <div class="track" id="track1"></div>
+        </div>
+      </div>
+    </div>
 
-        <!-- 01 -->
-        <article class="project-card" tabindex="0">
-          <div class="card-inner glass">
-            <div class="card-header">
-              <span class="card-num">01</span>
-              <div class="card-links">
-                <a href="./project%20pages/meeting-note-taker.html" class="card-link" target="_blank" rel="noopener noreferrer">&#60;/&#62;</a>
+    <!-- 02 — SKILLS & TOOLKIT -->
+    <section class="section skills" id="skills">
+      <div class="container">
+        <div class="section-label reveal-item">02 &mdash; Toolkit</div>
+        <h2 class="section-title reveal-item">Skills &amp; Tools<span class="dot accent">.</span></h2>
+        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 03 — PROJECTS -->
+    <section class="section projects" id="projects">
+      <div class="container">
+        <div class="section-label reveal-item">03 &mdash; Work</div>
+        <h2 class="section-title reveal-item">Featured Projects<span class="dot accent">.</span></h2>
+        <p class="section-lead reveal-item">Practical software, computer vision pipelines, and digital hardware builds. Select any project to read its engineering breakdown.</p>
+
+        <div class="project-filters reveal-item" id="projectFilters" role="tablist" aria-label="Filter projects by category"></div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+
+        <div class="projects-more-wrap" id="viewMoreWrap">
+          <button type="button" id="viewMoreBtn" class="btn btn-ghost">Show All 10 Projects</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 — CERTIFICATIONS -->
+    <section class="section certifications" id="certifications">
+      <div class="container">
+        <div class="section-label reveal-item">04 &mdash; Credentials</div>
+        <h2 class="section-title reveal-item">Verified Certifications<span class="dot accent">.</span></h2>
+        <p class="section-lead reveal-item">Completed university &amp; industry coursework verified directly on Coursera.</p>
+
+        <div class="certificate-slider-wrapper">
+          <button class="slider-btn left-btn" type="button" aria-label="Scroll certificates left">&#10094;</button>
+          <div class="certificate-track" id="certTrack"></div>
+          <button class="slider-btn right-btn" type="button" aria-label="Scroll certificates right">&#10095;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 — CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="section-label reveal-item">05 &mdash; Connect</div>
+        <h2 class="section-title reveal-item">Let's Build<span class="dot accent">.</span></h2>
+        <p class="contact-sub reveal-item delay-1">Looking for a remote Computer Engineering intern, AI automation builder, or full-stack collaborator? Send a message below and a confirmation copy will go straight to your inbox.</p>
+
+        <div class="contact-grid">
+          <form class="contact-form reveal-item delay-2" id="contactForm" novalidate>
+            <!-- Anti-spam honeypot -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="company_website">Company Website</label>
+              <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Jane Doe" autocomplete="name" maxlength="100" required />
+                <span class="field-error" id="err-name" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="jane@company.com" autocomplete="email" maxlength="160" required />
+                <span class="field-error" id="err-email" aria-live="polite"></span>
               </div>
             </div>
-            <h3 class="card-title">AI-Powered Automated Meeting Note-Taker</h3>
-            <p class="card-desc">An automated productivity script that captures screen activity and audio simultaneously, leveraging the Gemini API to generate structured meeting summaries.</p>
-            <div class="card-tags"><span>Python</span><span>Gemini API</span><span>Productivity</span><span>Workflow</span></div>
-          </div><div class="card-glow"></div>
-        </article>
 
-        <!-- 02 -->
-        <article class="project-card" tabindex="0">
-          <div class="card-inner glass">
-            <div class="card-header">
-              <span class="card-num">02</span>
-              <div class="card-links">
-                <a href="./project%20pages/EdgeHardwareDefectDetection.html" class="card-link" target="_blank" rel="noopener noreferrer">&#60;/&#62;</a>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="Internship / Project Inquiry" maxlength="150" required />
+              <span class="field-error" id="err-subject" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Share a bit about the role, timeline, or problem you're solving..." maxlength="4000" required></textarea>
+              <span class="field-error" id="err-message" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-send" id="contactSubmitBtn">
+              <span class="btn-text">Send Message</span>
+              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+
+          <aside class="contact-info-card reveal-item delay-3" aria-label="Direct contact information">
+            <div class="contact-info-block">
+              <h3>Availability</h3>
+              <p id="contactAvailability">Open to Remote Work (WFH), Internships &amp; Technical Projects</p>
+            </div>
+            <div class="contact-info-block">
+              <h3>Direct Email</h3>
+              <a href="mailto:mjcamunggol@gmail.com" id="contactEmailLink">mjcamunggol@gmail.com</a>
+            </div>
+            <div class="contact-info-block" id="contactPhoneBlock" hidden>
+              <h3>Phone</h3>
+              <p id="contactPhoneText"></p>
+            </div>
+            <div class="contact-info-block">
+              <h3>Location</h3>
+              <p id="contactLocationText">Imus City, Cavite, Philippines (UTC+8)</p>
+            </div>
+            <div class="contact-info-block">
+              <h3>Profiles &amp; Direct Channels</h3>
+              <div class="social-links" id="socialLinks">
+                <a href="https://github.com/mjcamunggol" class="social-link" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+                <a href="viber://chat?number=639204934921" class="social-link">Viber</a>
               </div>
             </div>
-            <h3 class="card-title">Edge Hardware Defect Detection</h3>
-            <p class="card-desc">A custom-trained, edge-optimized computer vision pipeline for real-time manufacturing defect detection using YOLOv8 and TensorFlow Lite.</p>
-            <div class="card-tags"><span>Computer Vision</span><span>Edge AI</span><span>YOLOv8</span><span>Model Quantization</span><span>TensorFlow</span></div>
-          </div><div class="card-glow"></div>
-        </article>
-
-        <!-- 03 -->
-        <article class="project-card" tabindex="0">
-          <div class="card-inner glass">
-            <div class="card-header">
-              <span class="card-num">03</span>
-              <div class="card-links">
-                <a href="./project pages/TPOS.html" class="card-link" target="_blank" rel="noopener noreferrer">&#60;/&#62;</a>
-              </div>
-            </div>
-            <h3 class="card-title">Tindahan POS System</h3>
-            <p class="card-desc">An offline-first POS automating tingi sales, utang tracking, and smart pricing for Philippine micro-retailers.</p>
-            <div class="card-tags"><span>React</span><span>Vite</span><span>Tailwind CSS</span><span>Apps Script</span></div>
-          </div><div class="card-glow"></div>
-        </article>
-
-        <!-- 04 -->
-        <article class="project-card" tabindex="0">
-          <div class="card-inner glass">
-            <div class="card-header">
-              <span class="card-num">04</span>
-              <div class="card-links">
-                <a href="https://theforts.pages.dev" class="card-link" target="_blank" rel="noopener noreferrer">&#60;/&#62;</a>
-              </div>
-            </div>
-            <h3 class="card-title">The Forts Resort Website</h3>
-            <p class="card-desc">Serverless (as requested) full-stack facility management system for resort bookings in Bustos Bulacan, Philippines. Featuring calendar booking system, AI chat support tailored to the business, and email automations to both customer and client side.</p>
-            <div class="card-tags"><span>Website Development</span><span>React</span><span>JS</span><span>Apps Script</span></div>
-          </div><div class="card-glow"></div>
-        </article>
-
-
-
-      </div>
-      
-      <a href="#" id="viewMoreBtn" class="btn btn-ghost" style="margin-top:5%;">View more</a>
-    </div>
-  </section>
-
-  <section class="section certifications" id="certifications">
-    <div class="container">
-      <div class="section-label reveal-item">04 — Verify</div>
-      <h2 class="section-title reveal-item">Certifications<span class="dot accent">.</span></h2>
-      <div class="certificate-slider-wrapper">
-  <!-- Left Navigation Arrow -->
-  <button class="slider-btn left-btn" type="button" aria-label="Scroll certificates left">&#10094;</button>
-  
-  <!-- Horizontal Scrolling Track -->
-  <div class="certificate-track" id="certTrack">
-    
-    <!-- Certificate 1 -->
-    <div class="cert-card">
-      <div class="cert-glow"></div>
-      <div class="cert-inner">
-        <a href="certificate/hardware description languages for fpga.pdf" target="_blank">
-          <img src="./certificate/_MConverter.eu_hardware description languages for fpga.png" alt="Hardware Description Languages for FPGA Design">
-        </a>
-        <h3>Hardware Description Languages for FPGA Design</h3>
-        <p>University of Colorado Boulder</p>
-      </div>
-    </div>
-
-    <!-- Certificate 2 -->
-    <div class="cert-card">
-      <div class="cert-glow"></div>
-      <div class="cert-inner">
-        <a href="certificate/diode-pn Juntion and Metal Semiconductor Contact.pdf" target="_blank">
-          <img src="./certificate/_MConverter.eu_diode-pn Juntion and Metal Semiconductor Contact.png" alt="Diode - pn Junction and Metal Semiconductor Contact">
-        </a>
-        <h3>Diode - pn Junction and Metal Semiconductor Contact</h3>
-        <p>University of Colorado Boulder</p>
-      </div>
-    </div>
-
-    <!-- Certificate 3 -->
-    <div class="cert-card">
-      <div class="cert-glow"></div>
-      <div class="cert-inner">
-        <a href="certificate/intro_to_AI.pdf" target="_blank">
-          <img src="./certificate/_MConverter.eu_intro_to_AI.png" alt="Introduction to Artificial Intelligence (AI)">
-        </a>
-        <h3>Introduction to Artificial Intelligence (AI)</h3>
-        <p>IBM</p>
-      </div>
-    </div>
-    
-    <!-- Certificate 4 -->
-    <div class="cert-card">
-      <div class="cert-glow"></div>
-      <div class="cert-inner">
-        <a href="certificate/linear circuits.pdf" target="_blank">
-          <img src="./certificate/_MConverter.eu_linear circuits.png" alt="Linear Circuits 1: DC Analysis">
-        </a>
-        <h3>Linear Circuits 1: DC Analysis</h3>
-        <p>Georgia Institute of Technology</p>
-      </div>
-    </div>
-
-    <!-- Certificate 5 -->
-    <div class="cert-card">
-      <div class="cert-glow"></div>
-      <div class="cert-inner">
-        <a href="certificate/differential equations.pdf" target="_blank">
-          <img src="./certificate/_MConverter.eu_differential equations.png" alt="Differential Equations Part I Basic Theory">
-        </a>
-        <h3>Differential Equations Part I Basic Theory</h3>
-        <p>Korea Advanced Institute of Science and Technology(KAIST)</p>
-      </div>
-    </div>
-
-    <!-- Certificate 6 -->
-    <div class="cert-card">
-      <div class="cert-glow"></div>
-      <div class="cert-inner">
-        <a href="certificate/calculus through data and modeling.pdf" target="_blank">
-          <img src="./certificate/_MConverter.eu_calculus through data and modeling.png" alt="Calculus through Data & Modelling: Vector Calculus">
-        </a>
-        <h3>Calculus through Data & Modelling: Vector Calculus</h3>
-        <p>Johns Hopkins University</p>
-      </div>
-    </div>
-
-    <!-- Certificate 7 -->
-    <div class="cert-card">
-      <div class="cert-glow"></div>
-      <div class="cert-inner">
-        <a href="certificate/matrix algebra.pdf" target="_blank">
-          <img src="./certificate/_MConverter.eu_matrix algebra.png" alt="Matrix Algebra for Engineers">
-        </a>
-        <h3>Matrix Algebra for Engineers</h3>
-        <p>The Hong Kong University of Science and Technology</p>
-      </div>
-    </div>
-
-    <!-- Certificate 8 -->
-    <div class="cert-card">
-      <div class="cert-glow"></div>
-      <div class="cert-inner">
-        <a href="certificate/inferential statistics.pdf" target="_blank">
-          <img src="./certificate/_MConverter.eu_inferential statistics.png" alt="Inferential Statistics">
-        </a>
-        <h3>Inferential Statistics</h3>
-        <p>Duke University</p>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- Right Navigation Arrow -->
-  <button class="slider-btn right-btn" type="button" aria-label="Scroll certificates right">&#10095;</button>
-</div>
-  </section>
-
-  <section class="section contact" id="contact">
-    <div class="container">
-      <div class="section-label reveal-item">05 — Connect</div>
-      <h2 class="section-title reveal-item">Let's Build<span class="dot accent">.</span></h2>
-      <p class="contact-sub reveal-item delay-1">Have a project in mind or just want to say hello?<br>My inbox is always open.</p>
-      <form class="contact-form reveal-item delay-2" id="contactForm" novalidate>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="Your Name Here" required />
-            <span class="form-line"></span>
-          </div>
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="your.email@domain.com" required />
-            <span class="form-line"></span>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="subject">Subject</label>
-          <input type="text" id="subject" name="subject" placeholder="Project Inquiry" required />
-          <span class="form-line"></span>
-        </div>
-        <div class="form-group">
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
-          <span class="form-line"></span>
-        </div>
-        <button type="submit" class="btn btn-primary btn-send">
-          <span class="btn-text">Send Message</span>
-          <span class="btn-arrow">→</span>
-        </button>
-        <div class="form-success" id="formSuccess">Message sent! I'll be in touch soon.</div>
-      </form>
-      <div class="social-links reveal-item delay-3">
-        <a href="https://github.com/mjcamunggol" class="social-link">GitHub</a>
-        <a href="#" class="social-link">LinkedIn</a>
-        <a href="viber://chat?number=639204934921" class="social-link">Viber</a>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container">
-      <p>Designed &amp; built by <span class="accent">Marisa Camunggol</span> — <span id="year">2026</span></p>
-      <a href="#hero" class="back-top">↑ Top</a>
-    </div>
-  </footer>
-
-  <!-- AI CHATBOT -->
-  <button class="chat-trigger" id="chatTrigger" aria-label="Open AI Assistant">
-    <span class="chat-trigger-icon open-icon">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-      </svg>
-    </span>
-    <span class="chat-trigger-icon close-icon">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-      </svg>
-    </span>
-    <span class="chat-pulse"></span>
-  </button>
-
-  <div class="chat-window glass" id="chatWindow" role="dialog" aria-label="AI Portfolio Assistant">
-    <div class="chat-header">
-      <div class="chat-header-info">
-        <div class="chat-avatar">
-          <span>AI</span>
-          <span class="chat-online-dot"></span>
-        </div>
-        <div>
-          <p class="chat-name">Portfolio Assistant</p>
-          <p class="chat-status">Powered by Gemini · Online</p>
+          </aside>
         </div>
       </div>
-      <button class="chat-clear" id="chatClear" title="Clear chat">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <polyline points="3 6 5 6 21 6"/>
-          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
-          <path d="M10 11v6M14 11v6"/>
-          <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
-        </svg>
-      </button>
-    </div>
-    <div class="chat-messages" id="chatMessages">
-      <div class="chat-msg bot">
-        <div class="msg-bubble">
-          👋 Hi! Marisa here. Ask me anything about my projects, skills, or background!
-        </div>
-        <span class="msg-time">Just now</span>
-      </div>
-      <div class="chat-suggestions" id="chatSuggestions">
-        <button class="chip">What projects have you built?</button>
-        <button class="chip">Tell me about your AI & Automation work</button>
-        <button class="chip">What VA & Customer Support experience do you have?</button>
-        <button class="chip">What is your tech stack & workstation setup?</button>
-        <button class="chip">Are you available for hire?</button>
-      </div>
-    </div>
-    <div class="chat-typing" id="chatTyping">
-      <span></span><span></span><span></span>
-    </div>
-    <div class="chat-input-area">
-      <textarea class="chat-input" id="chatInput" placeholder="Ask anything about my work..." rows="1" aria-label="Type your message"></textarea>
-      <button class="chat-send" id="chatSend" aria-label="Send message">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
-        </svg>
-      </button>
-    </div>
-  </div>
+    </section>
+  </main>
 
-  <script src="shared-layout.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
-  <script src="script.js"></script>
+  <div data-shared-footer></div>
+  <div data-shared-chat></div>
+
+  <script src="./shared-layout.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" defer></script>
+  <script src="./script.js" defer></script>
 </body>
 </html>

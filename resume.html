@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marisa Jonnel P. Camunggol — Resume</title>
+  <meta name="description" content="2-page curriculum vitae / resume of Marisa Jonnel P. Camunggol — Computer Engineering Undergraduate | AI, Full-Stack & Embedded Systems." />
+  <link rel="icon" type="image/png" sizes="64x64" href="./pictures/favicon-64.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --r-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      --r-mono: 'Space Mono', monospace;
+      --r-ink: #0f172a;
+      --r-sub: #334155;
+      --r-muted: #475569;
+      --r-accent: #0f766e;
+      --r-rule: #cbd5e1;
+
+      /* Auto-tuned by enforceTwoPageFit() if user adds longer content */
+      --r-base-size: 9.6pt;
+      --r-line-height: 1.44;
+      --r-sec-gap: 13pt;
+      --r-item-gap: 7.5pt;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #080c12;
+      color: var(--r-ink);
+      font-family: var(--r-font);
+      min-height: 100vh;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Screen Toolbar (Hidden in Print / PDF) */
+    .resume-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 12, 18, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(41, 170, 155, 0.25);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      color: #e8edf5;
+    }
+
+    .toolbar-left,
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .tb-link,
+    .tb-btn,
+    .tb-select {
+      min-height: 40px;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-family: var(--r-mono);
+      font-size: 0.75rem;
+      text-decoration: none;
+      border: 1px solid rgba(41, 170, 155, 0.35);
+      background: #0e1420;
+      color: #e8edf5;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .tb-btn.primary {
+      background: #29aa9b;
+      border-color: #29aa9b;
+      color: #060a0f;
+      font-weight: 700;
+    }
+
+    .tb-link:hover,
+    .tb-btn:hover {
+      border-color: #29aa9b;
+    }
+
+    .fit-badge {
+      font-family: var(--r-mono);
+      font-size: 0.7rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 100px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #4ade80;
+    }
+
+    /* Screen Paper Stage */
+    .resume-stage {
+      padding: 2rem 1rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .sheet-wrapper {
+      width: 100%;
+      max-width: 8.5in;
+      overflow-x: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .sheet-label {
+      font-family: var(--r-mono);
+      font-size: 0.68rem;
+      color: #8695b2;
+      margin-bottom: 0.4rem;
+      align-self: flex-end;
+    }
+
+    /* Exact US Letter Sheet (8.5in x 11in) */
+    .resume-sheet {
+      width: 8.5in;
+      height: 11in;
+      background: #ffffff;
+      color: var(--r-ink);
+      padding: 0.5in 0.58in;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+      border-radius: 3px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      font-size: var(--r-base-size);
+      line-height: var(--r-line-height);
+      position: relative;
+    }
+
+    /* Typography Inside Resume */
+    .res-header {
+      text-align: center;
+      padding-bottom: 10pt;
+      border-bottom: 1.5pt solid var(--r-ink);
+      margin-bottom: var(--r-sec-gap);
+    }
+
+    .res-name {
+      font-size: 19pt;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--r-ink);
+      line-height: 1.15;
+    }
+
+    .res-headline {
+      font-size: 9.8pt;
+      font-weight: 600;
+      color: var(--r-accent);
+      margin-top: 2.5pt;
+    }
+
+    .res-contact-row {
+      margin-top: 5pt;
+      font-size: 8.7pt;
+      color: var(--r-sub);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4pt 8pt;
+    }
+
+    .res-contact-row a {
+      color: var(--r-sub);
+      text-decoration: none;
+    }
+    .res-contact-row a:hover { text-decoration: underline; }
+
+    .res-sep { color: #94a3b8; }
+
+    .res-section {
+      margin-bottom: var(--r-sec-gap);
+    }
+
+    .res-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .res-sec-title {
+      font-size: 9.5pt;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--r-ink);
+      border-bottom: 0.8pt solid var(--r-rule);
+      padding-bottom: 2.5pt;
+      margin-bottom: 6.5pt;
+    }
+
+    .res-summary {
+      color: var(--r-sub);
+      text-align: left;
+    }
+
+    .res-skill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3.5pt;
+      padding-left: 11pt;
+      list-style: disc;
+    }
+
+    .res-skill-list li {
+      color: var(--r-sub);
+    }
+
+    .res-skill-list strong {
+      color: var(--r-ink);
+      font-weight: 700;
+    }
+
+    .res-entry {
+      margin-bottom: var(--r-item-gap);
+    }
+    .res-entry:last-child { margin-bottom: 0; }
+
+    .res-entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8pt;
+    }
+
+    .res-entry-title {
+      font-weight: 700;
+      color: var(--r-ink);
+      font-size: 9.8pt;
+    }
+
+    .res-entry-org {
+      font-style: italic;
+      color: var(--r-muted);
+      font-weight: 500;
+    }
+
+    .res-entry-date {
+      font-size: 8.7pt;
+      color: var(--r-muted);
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .res-bullets {
+      margin-top: 2.5pt;
+      padding-left: 13pt;
+      list-style: disc;
+      display: flex;
+      flex-direction: column;
+      gap: 2.2pt;
+      color: var(--r-sub);
+    }
+
+    .res-project-list {
+      padding-left: 13pt;
+      list-style: disc;
+      display: flex;
+      flex-direction: column;
+      gap: 5.5pt;
+      color: var(--r-sub);
+    }
+
+    .res-project-list strong {
+      color: var(--r-ink);
+    }
+
+    .res-proj-tech {
+      font-size: 8.5pt;
+      color: var(--r-accent);
+      font-weight: 600;
+    }
+
+    .res-cert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4.5pt 14pt;
+    }
+
+    .res-cert-item {
+      font-size: 8.8pt;
+      color: var(--r-sub);
+      line-height: 1.35;
+    }
+
+    .res-cert-item strong {
+      color: var(--r-ink);
+      font-weight: 600;
+    }
+
+    .res-cert-item a {
+      color: var(--r-accent);
+      text-decoration: none;
+      font-size: 8pt;
+    }
+
+    .res-page-footer {
+      margin-top: auto;
+      padding-top: 6pt;
+      border-top: 0.5pt solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.8pt;
+      color: #64748b;
+    }
+
+    @media (max-width: 860px) {
+      .resume-sheet {
+        width: 100%;
+        max-width: 8.5in;
+        height: auto;
+        min-height: auto;
+        padding: 1.5rem 1.25rem;
+      }
+      .res-cert-grid { grid-template-columns: 1fr; }
+      .res-entry-head { flex-direction: column; gap: 1pt; }
+    }
+
+    /* Strict 2-Page Print / Save-as-PDF Rules */
+    @page {
+      size: letter portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .resume-toolbar,
+      .sheet-label,
+      #studioPreviewBanner {
+        display: none !important;
+      }
+      .resume-stage {
+        padding: 0 !important;
+        gap: 0 !important;
+        display: block !important;
+      }
+      .sheet-wrapper {
+        max-width: none !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+      .resume-sheet {
+        width: 8.5in !important;
+        height: 10.98in !important;
+        padding: 0.48in 0.56in !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        overflow: hidden !important;
+      }
+      .resume-sheet.page-1 {
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+      .resume-sheet.page-2 {
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+      }
+      .res-cert-grid { grid-template-columns: 1fr 1fr !important; }
+      .res-entry-head { flex-direction: row !important; }
+    }
+  </style>
+</head>
+<body data-no-shared-shell="true" data-no-chat="true">
+  <header class="resume-toolbar">
+    <div class="toolbar-left">
+      <a href="./index.html" class="tb-link">&larr; Portfolio</a>
+      <label for="variantSelect" style="font-family:var(--r-mono);font-size:0.73rem;color:#8695b2;">Focus:</label>
+      <select id="variantSelect" class="tb-select" aria-label="Select resume role focus">
+        <option value="engineering">Computer Engineering, AI &amp; Software</option>
+        <option value="va">Technical VA &amp; AI Workflow Automation</option>
+      </select>
+      <span class="fit-badge" id="fitBadge">2 / 2 Pages Synced</span>
+    </div>
+    <div class="toolbar-right">
+      <a href="./studio.html" class="tb-link" title="Edit website &amp; resume info in one place">Edit in Studio</a>
+      <a href="./MarisaCamunggol - Resume.pdf" download="Marisa_Camunggol_Resume.pdf" class="tb-link">Direct PDF</a>
+      <button type="button" class="tb-btn primary" id="printPdfBtn">Save / Print 2-Page PDF</button>
+    </div>
+  </header>
+
+  <main class="resume-stage" id="resumeStage">
+    <div class="sheet-wrapper">
+      <span class="sheet-label">Page 1 of 2</span>
+      <section class="resume-sheet page-1" id="resumePage1" aria-label="Resume Page 1"></section>
+    </div>
+    <div class="sheet-wrapper">
+      <span class="sheet-label">Page 2 of 2</span>
+      <section class="resume-sheet page-2" id="resumePage2" aria-label="Resume Page 2"></section>
+    </div>
+  </main>
+
+  <script src="./shared-layout.js"></script>
+  <script>
+    'use strict';
+    (async function initSyncedResume() {
+      const page1 = document.getElementById('resumePage1');
+      const page2 = document.getElementById('resumePage2');
+      const variantSelect = document.getElementById('variantSelect');
+      const fitBadge = document.getElementById('fitBadge');
+      const printBtn = document.getElementById('printPdfBtn');
+
+      const escapeHtml = str =>
+        String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+
+      const cleanUrlLabel = url =>
+        String(url || '').replace(/^https?:\/\/(www\.)?/i, '').replace(/\/+$/, '');
+
+      let data;
+      try {
+        data = await window.loadPortfolioData();
+      } catch (err) {
+        console.error('[Resume Sync Error]', err);
+        page1.innerHTML = '<p>Unable to load portfolio-data.json.</p>';
+        return;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const initialVariant =
+        params.get('variant') || data?.resumeConfig?.defaultVariant || 'engineering';
+      if (variantSelect && data?.resumeConfig?.variants?.[initialVariant]) {
+        variantSelect.value = initialVariant;
+      }
+
+      function enforceTwoPageFit() {
+        const root = document.documentElement;
+        const presets = [
+          { size: '9.6pt', lh: '1.44', sec: '13pt', item: '7.5pt' },
+          { size: '9.3pt', lh: '1.40', sec: '11pt', item: '6.5pt' },
+          { size: '9.0pt', lh: '1.36', sec: '9.5pt', item: '5.5pt' },
+          { size: '8.6pt', lh: '1.33', sec: '8pt', item: '4.5pt' },
+          { size: '8.2pt', lh: '1.29', sec: '6.5pt', item: '3.5pt' }
+        ];
+
+        // Temporarily measure at exact 8.5in x 11in sheet dimensions
+        const isNarrowScreen = window.innerWidth <= 860 && !window.matchMedia('print').matches;
+        if (isNarrowScreen) return;
+
+        let fitted = false;
+        for (const p of presets) {
+          root.style.setProperty('--r-base-size', p.size);
+          root.style.setProperty('--r-line-height', p.lh);
+          root.style.setProperty('--r-sec-gap', p.sec);
+          root.style.setProperty('--r-item-gap', p.item);
+
+          const p1Fits = page1.scrollHeight <= page1.clientHeight + 2;
+          const p2Fits = page2.scrollHeight <= page2.clientHeight + 2;
+          if (p1Fits && p2Fits) {
+            fitted = true;
+            break;
+          }
+        }
+
+        if (fitBadge) {
+          fitBadge.textContent = fitted ? '✓ 2 / 2 Pages Locked' : '2-Page Auto-Compacted';
+        }
+      }
+
+      function renderResume(variantKey) {
+        const p = data.profile || {};
+        const cfg = data.resumeConfig || {};
+        const variant = cfg.variants?.[variantKey] || cfg.variants?.engineering || {};
+        const headline = variant.headline || p.title || '';
+        const summary = variant.summary || (data.about?.paragraphs || [])[0] || '';
+
+        document.title = `${p.fullName || 'Marisa Camunggol'} — Resume`;
+
+        // Contact items (includes phone, email, website, GitHub, and LinkedIn if set)
+        const contactItems = [];
+        if (p.contact?.location) contactItems.push(`<span>${escapeHtml(p.contact.location)}</span>`);
+        if (p.contact?.phone) contactItems.push(`<span>${escapeHtml(p.contact.phone)}</span>`);
+        if (p.contact?.email) {
+          contactItems.push(
+            `<a href="mailto:${escapeHtml(p.contact.email)}">${escapeHtml(p.contact.email)}</a>`
+          );
+        }
+        if (p.contact?.website) {
+          contactItems.push(
+            `<a href="${escapeHtml(p.contact.website)}">${escapeHtml(cleanUrlLabel(p.contact.website))}</a>`
+          );
+        }
+        if (p.socials?.github) {
+          contactItems.push(
+            `<a href="${escapeHtml(p.socials.github)}">${escapeHtml(cleanUrlLabel(p.socials.github))}</a>`
+          );
+        }
+        if (p.socials?.linkedin) {
+          contactItems.push(
+            `<a href="${escapeHtml(p.socials.linkedin)}">${escapeHtml(cleanUrlLabel(p.socials.linkedin))}</a>`
+          );
+        }
+
+        // Order skill groups based on selected focus
+        const rawSkills = Array.isArray(data.skills) ? [...data.skills] : [];
+        if (variantKey === 'va') {
+          rawSkills.sort((a, b) => (a.id === 'design-operations' ? -1 : b.id === 'design-operations' ? 1 : 0));
+        }
+
+        const skillsHtml = rawSkills
+          .map(
+            g =>
+              `<li><strong>${escapeHtml(g.category)}:</strong> ${escapeHtml((g.items || []).join(', '))}</li>`
+          )
+          .join('');
+
+        const expHtml = (data.experience || [])
+          .map(
+            x => `
+            <div class="res-entry">
+              <div class="res-entry-head">
+                <div>
+                  <span class="res-entry-title">${escapeHtml(x.role)}</span>
+                  <span class="res-entry-org"> | ${escapeHtml([x.company, x.location].filter(Boolean).join(' — '))}</span>
+                </div>
+                <span class="res-entry-date">${escapeHtml(x.period)}</span>
+              </div>
+              <ul class="res-bullets">
+                ${(x.bullets || []).map(b => `<li>${escapeHtml(b)}</li>`).join('')}
+              </ul>
+            </div>
+          `
+          )
+          .join('');
+
+        // Page 1: Header + Summary + Core Skills + Work Experience
+        page1.innerHTML = `
+          <header class="res-header">
+            <h1 class="res-name">${escapeHtml(p.fullName || p.displayName)}</h1>
+            <div class="res-headline">${escapeHtml(headline)}</div>
+            <div class="res-contact-row">
+              ${contactItems.join('<span class="res-sep">|</span>')}
+            </div>
+          </header>
+
+          <section class="res-section">
+            <h2 class="res-sec-title">Professional Summary</h2>
+            <p class="res-summary">${escapeHtml(summary)}</p>
+          </section>
+
+          <section class="res-section">
+            <h2 class="res-sec-title">Core Technical &amp; Operational Skills</h2>
+            <ul class="res-skill-list">${skillsHtml}</ul>
+          </section>
+
+          <section class="res-section">
+            <h2 class="res-sec-title">Work Experience</h2>
+            ${expHtml}
+          </section>
+
+          <footer class="res-page-footer">
+            <span>${escapeHtml(p.fullName || 'Marisa Camunggol')} &middot; Portfolio: mjcamunggol.com</span>
+            <span>Page 1 of 2</span>
+          </footer>
+        `;
+
+        // Page 2: Selected Projects + Education + Verified Certifications
+        const maxProjects = Number(cfg.maxProjects || 6);
+        const resumeProjects = (data.projects || [])
+          .filter(pr => pr.visible !== false && pr.includeInResume !== false)
+          .slice(0, maxProjects);
+
+        const extraProjects = Array.isArray(cfg.additionalProjects) ? cfg.additionalProjects : [];
+
+        const projBulletsHtml = [
+          ...resumeProjects.map(pr => {
+            const techLabel = (pr.tags || []).slice(0, 4).join(', ');
+            const desc = pr.resumeSummary || pr.summary || '';
+            return `<li><strong>${escapeHtml(pr.title)}</strong>${techLabel ? ` <span class="res-proj-tech">(${escapeHtml(techLabel)})</span>` : ''}: ${escapeHtml(desc)}</li>`;
+          }),
+          ...extraProjects.map(
+            ep => `<li><strong>${escapeHtml(ep.title)}:</strong> ${escapeHtml(ep.summary)}</li>`
+          )
+        ].join('');
+
+        const eduHtml = (data.education || [])
+          .map(
+            ed => `
+            <div class="res-entry">
+              <div class="res-entry-head">
+                <div>
+                  <span class="res-entry-title">${escapeHtml(ed.degree)}</span>
+                  <span class="res-entry-org"> | ${escapeHtml(ed.institution)}</span>
+                </div>
+                <span class="res-entry-date">${escapeHtml(ed.period)}</span>
+              </div>
+              ${
+                Array.isArray(ed.details) && ed.details.length
+                  ? `<ul class="res-bullets">${ed.details.map(d => `<li>${escapeHtml(d)}</li>`).join('')}</ul>`
+                  : ''
+              }
+            </div>
+          `
+          )
+          .join('');
+
+        const certsHtml = (data.certifications || [])
+          .slice(0, Number(cfg.maxCerts || 8))
+          .map(
+            c => `
+            <div class="res-cert-item">
+              <strong>${escapeHtml(c.title)}</strong> &mdash; ${escapeHtml(c.issuer)}
+              ${c.verifyUrl ? `<a href="${escapeHtml(c.verifyUrl)}" target="_blank" rel="noopener">[Verify]</a>` : ''}
+            </div>
+          `
+          )
+          .join('');
+
+        page2.innerHTML = `
+          <section class="res-section">
+            <h2 class="res-sec-title">Selected Engineering &amp; Automation Projects</h2>
+            <ul class="res-project-list">${projBulletsHtml}</ul>
+          </section>
+
+          <section class="res-section">
+            <h2 class="res-sec-title">Education</h2>
+            ${eduHtml}
+          </section>
+
+          <section class="res-section">
+            <h2 class="res-sec-title">Verified Certifications</h2>
+            <div class="res-cert-grid">${certsHtml}</div>
+          </section>
+
+          <footer class="res-page-footer">
+            <span>${escapeHtml(p.fullName || 'Marisa Camunggol')} &middot; ${escapeHtml(p.contact?.email || '')}</span>
+            <span>Page 2 of 2</span>
+          </footer>
+        `;
+
+        enforceTwoPageFit();
+      }
+
+      renderResume(variantSelect?.value || 'engineering');
+
+      variantSelect?.addEventListener('change', () => {
+        renderResume(variantSelect.value);
+      });
+
+      window.addEventListener('resize', enforceTwoPageFit);
+      window.addEventListener('beforeprint', enforceTwoPageFit);
+
+      printBtn?.addEventListener('click', () => {
+        enforceTwoPageFit();
+        window.print();
+      });
+
+      if (params.get('print') === '1') {
+        setTimeout(() => {
+          enforceTwoPageFit();
+          window.print();
+        }, 450);
+      }
+    })();
+  </script>
+</body>
+</html>

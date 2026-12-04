@@ -1,0 +1,830 @@
+{
+  "lastUpdated": "2026-12-04",
+  "profile": {
+    "fullName": "Marisa Jonnel P. Camunggol",
+    "displayName": "Marisa Camunggol",
+    "brandMark": "MARISA CAMUNGGOL",
+    "title": "Computer Engineering Undergraduate | AI, Full-Stack & Embedded Systems",
+    "shortTitle": "AI, Full-Stack & Embedded Systems",
+    "availability": {
+      "active": true,
+      "label": "Open to Remote Work (WFH), Internships & Technical Projects"
+    },
+    "hero": {
+      "eyebrow": "// computer engineering undergraduate · mapúa university (uox)",
+      "lines": [
+        "Building",
+        "Intelligent",
+        "Systems"
+      ],
+      "accentLineIndex": 1,
+      "subtitle": "AI & Computer Vision · Full-Stack Web · FPGA & Embedded Hardware — crafting practical digital and physical solutions remotely from the Philippines.",
+      "primaryCta": {
+        "label": "View Work",
+        "href": "#projects"
+      },
+      "secondaryCta": {
+        "label": "Get in Touch",
+        "href": "#contact"
+      }
+    },
+    "idBadge": {
+      "photoUrl": "./pictures/idpic.webp",
+      "qrUrl": "./pictures/qr-themed.png",
+      "frontTitle": "// CPE UNDERGRADUATE",
+      "frontSubtitle": "AI · FULL-STACK · EMBEDDED · FPGA",
+      "flipHint": "[ CLICK OR DRAG BADGE ]",
+      "backHeading": "SCAN TO CONNECT ON VIBER",
+      "backLocation": "IMUS CITY, CAVITE // PH",
+      "backSchool": "MAPÚA UNIVERSITY (UOX) // BS CPE",
+      "backSub": "REMOTE-READY · COURSEWORK 2027"
+    },
+    "contact": {
+      "location": "Imus City, Cavite, Philippines",
+      "email": "mjcamunggol@gmail.com",
+      "phone": "+63 920 493 4921",
+      "showPhoneOnWebsite": false,
+      "website": "https://mjcamunggol.com"
+    },
+    "socials": {
+      "github": "https://github.com/mjcamunggol",
+      "linkedin": "",
+      "viber": "viber://chat?number=639204934921"
+    }
+  },
+  "about": {
+    "sectionTitle": "Who I am",
+    "paragraphs": [
+      "I'm a Computer Engineering undergraduate at Mapúa University (UOx — fully online) focused on AI & workflow automation, full-stack web development, and embedded hardware systems. With three years of prior coursework in Architecture, I approach engineering with strong spatial and systems thinking—from designing living spaces and diagnosing electronics to building dependable software for everyday operations.",
+      "Completing my degree remotely has shaped a disciplined, self-directed work-from-home workflow. Whether training quantized computer vision models for edge hardware, shipping serverless full-stack web platforms, or automating multi-channel operational workflows, I build accessible technology grounded in real-world utility."
+    ],
+    "currentlyExploring": "Edge AI deployment on microcontrollers, serverless cloud architectures on Cloudflare, and end-to-end AI workflow automation.",
+    "badges": [
+      "AI & Computer Vision",
+      "Full-Stack Web",
+      "FPGA & Embedded",
+      "Remote-Ready (WFH)"
+    ],
+    "stats": [
+      {
+        "value": "10+",
+        "label": "Technical Projects"
+      },
+      {
+        "value": "8",
+        "label": "Verified Certificates"
+      },
+      {
+        "value": "WFH",
+        "label": "PH · Remote Ready"
+      }
+    ]
+  },
+  "education": [
+    {
+      "id": "mapua-cpe",
+      "institution": "Mapúa University — Intramuros, Manila (UOx Online)",
+      "degree": "Bachelor of Science in Computer Engineering",
+      "period": "2024 – Present (Coursework Completing Next Year)",
+      "details": [
+        "Fully online UOx program enabling flexible, disciplined remote collaboration and work-from-home readiness.",
+        "Coursework: Database Management (MySQL, MongoDB), Software Development Lifecycle (SDLC) & Agile, Networking Fundamentals, Circuit & Digital Logic Design."
+      ]
+    },
+    {
+      "id": "arch-undergrad",
+      "institution": "Undergraduate Architecture Program",
+      "degree": "Bachelor of Science in Architecture (Completed 3 Years of Coursework)",
+      "period": "2020 – 2023",
+      "details": [
+        "Focus: Project Planning & Technical Documentation, 2D/3D CAD Drafting, Architectural Rendering, and Spatial Visualization."
+      ]
+    },
+    {
+      "id": "iist-stem",
+      "institution": "Imus Institute of Science and Technology",
+      "degree": "Senior High School — STEM Strand",
+      "period": "2018 – 2020",
+      "details": [
+        "Graduated With Honors across multiple academic quarters."
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": "csr-2024",
+      "role": "Customer Support Representative",
+      "company": "Client Operations",
+      "location": "Pasay, Manila",
+      "period": "2024",
+      "bullets": [
+        "Managed high-volume customer inquiries across phone, live chat, and email channels while maintaining clarity, professionalism, and fast response times.",
+        "Guided clients through product and service offerings while resolving account issues and de-escalating concerns using Microsoft Teams.",
+        "Logged, categorized, and tracked client feedback in internal systems, collaborating with cross-functional teams to resolve operational bottlenecks."
+      ]
+    },
+    {
+      "id": "gocrayons-2019",
+      "role": "Web Development Intern (Work Immersion)",
+      "company": "GoCrayons",
+      "location": "Silang, Cavite",
+      "period": "2019",
+      "bullets": [
+        "Supported a digital solutions team specializing in web and game development with technical troubleshooting and QA testing.",
+        "Prepared and organized structured project documentation to keep development workflows clear and on track."
+      ]
+    }
+  ],
+  "techMarquee": [
+    {
+      "label": "Python",
+      "src": "techstack/python.png"
+    },
+    {
+      "label": "C / C++",
+      "src": "techstack/c.png"
+    },
+    {
+      "label": "HTML5",
+      "src": "techstack/html5.png"
+    },
+    {
+      "label": "CSS3",
+      "src": "techstack/css.png"
+    },
+    {
+      "label": "JavaScript",
+      "src": "techstack/js.png"
+    },
+    {
+      "label": "MongoDB",
+      "src": "techstack/mongodb.svg"
+    }
+  ],
+  "skills": [
+    {
+      "id": "ai-automation",
+      "category": "AI, Vision & Automation",
+      "subtitle": "Machine learning pipelines, OCR & LLM workflows",
+      "items": [
+        "Python",
+        "YOLOv8 & TensorFlow Lite",
+        "Model Quantization (Float16)",
+        "OpenCV & Tesseract OCR",
+        "Gemini API Integration",
+        "Vision Transformer & MediaPipe",
+        "Zapier & Make Automation",
+        "Data Analysis (R)"
+      ]
+    },
+    {
+      "id": "fullstack-cloud",
+      "category": "Full-Stack & Cloud Web",
+      "subtitle": "Modern web apps, serverless APIs & databases",
+      "items": [
+        "JavaScript (ES6+)",
+        "React & Vite",
+        "HTML5, CSS3 & Tailwind CSS",
+        "Cloudflare Pages, Workers & D1",
+        "Google Apps Script",
+        "PHP & MySQL",
+        "MongoDB",
+        "Flutter & Git/GitHub"
+      ]
+    },
+    {
+      "id": "embedded-hardware",
+      "category": "Embedded, FPGA & Hardware",
+      "subtitle": "Digital logic synthesis, microcontrollers & diagnostics",
+      "items": [
+        "Verilog & VHDL",
+        "Tang Nano 9K FPGA",
+        "7400-Series TTL & K-Map Logic",
+        "Raspberry Pi & Arduino",
+        "DC Linear Circuits & Diodes",
+        "Laptop, Smart TV & Robotics Repair"
+      ]
+    },
+    {
+      "id": "design-operations",
+      "category": "CAD, Design & Remote Ops",
+      "subtitle": "Spatial modeling, visual assets & technical operations",
+      "items": [
+        "AutoCAD, SketchUp & Lumion",
+        "UI/UX Design, Canva & Procreate",
+        "Notion Workspace Architecture",
+        "Google Workspace & MS Teams",
+        "Agile / SDLC Documentation",
+        "Multi-Channel Client Support"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "tindahan-pos",
+      "slug": "tindahan-pos",
+      "num": "01",
+      "title": "Tindahan POS System",
+      "headline": "Tindahan POS: A Cloud-Synced Retail Engine Built for Local Sari-Sari Stores",
+      "category": "Web & Cloud",
+      "featured": true,
+      "includeInResume": true,
+      "summary": "An offline-first Progressive Web App automating pack-to-piece (tingi) conversions, FIFO/FEFO price protection, and proportional credit (utang) tracking for Philippine micro-retailers.",
+      "resumeSummary": "Architected an offline-first React & Vite PWA with camera barcode scanning, pack-to-piece (tingi) pricing, FIFO/FEFO batch tracking, and concurrent Google Apps Script LockService cloud sync.",
+      "tags": [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "PWA",
+        "Apps Script"
+      ],
+      "githubUrl": "https://github.com/mjcamunggol/POS",
+      "liveUrl": "",
+      "role": "Solo Full-Stack Developer",
+      "heroMedia": {
+        "src": "./pictures/tpos-hero.mp4",
+        "poster": "./pictures/tpos-hero-poster.webp",
+        "alt": "Tindahan POS mobile interface walkthrough"
+      },
+      "overview": [
+        "Standard retail software is built for structured grocery chains with centralized cashier lanes and uniform barcode workflows. Philippine neighborhood sari-sari stores operate very differently: customers buy single pieces out of sealed wholesale packs, borrow returnable glass bottles, and make partial payments on informal store credit.",
+        "Most point-of-sale apps force micro-retailers into rigid corporate workflows, causing them to abandon software and return to pen-and-paper notebooks. I designed and built Tindahan POS (TPOS)—a lightweight, offline-first retail engine tailored around how local neighborhood stores actually run."
+      ],
+      "sections": [
+        {
+          "heading": "Step 1: Zero-Hardware PWA Architecture",
+          "body": [
+            "Neighborhood store owners operate on tight margins, so requiring dedicated Android tablets and receipt printers makes adoption impractical.",
+            "I built TPOS as a Progressive Web Application using React, Vite, and Tailwind CSS so any existing budget smartphone or older laptop works as a register. For barcode scanning, I integrated a browser BarcodeDetector workflow using the phone camera with a 2-second anti-double-scan cooldown—requiring zero extra hardware."
+          ],
+          "media": [
+            {
+              "src": "./pictures/tpos-scan.webp",
+              "alt": "Mobile camera barcode scanning interface in Tindahan POS"
+            }
+          ]
+        },
+        {
+          "heading": "Step 2: Automating Neighborhood Retail Workflows",
+          "body": [
+            "1. Pack-to-Piece (Tingi) Converter: When a customer buys a single item from a wholesale pack, tapping 'I-tingi' deducts one pack from bulk inventory, divides capital cost per unit, suggests a per-piece markup, and pins remaining loose units to a quick-access drawer.",
+            "2. Smart Price Protection (FIFO/FEFO): Stock batches are tracked using First-In, First-Out and First-Expired, First-Out logic, automatically aligning active selling prices with the highest current batch cost when wholesale supplier prices rise.",
+            "3. Proportional Credit (Utang) Ledger: When customers make partial payments (hulog), TPOS splits payments proportionally across capital recovery, retail margin, and service fees to keep financial reporting accurate."
+          ],
+          "media": []
+        },
+        {
+          "heading": "Step 3: Concurrent Serverless Cloud Syncing",
+          "body": [
+            "To keep hosting free for micro-merchants, transactions write immediately to a local queue in localStorage for instant offline responsiveness, then sync asynchronously to a Google Apps Script backend.",
+            "To prevent race conditions when two family members ring up sales simultaneously on separate phones, I implemented LockService on the backend to serialize concurrent writes before updating the master Google Sheet."
+          ],
+          "media": [
+            {
+              "src": "./pictures/tpos-dashboard.mp4",
+              "poster": "./pictures/tpos-dashboard-poster.webp",
+              "alt": "Real-time multi-device analytics dashboard in Tindahan POS"
+            }
+          ]
+        },
+        {
+          "heading": "Outcome & Engineering Takeaways",
+          "body": [
+            "TPOS aggregates sales, inventory health, and capital recovery metrics across devices with dynamic daily, weekly, monthly, and yearly filters—demonstrating how pragmatic software engineering can adapt cleanly to real-world informal commerce."
+          ],
+          "media": [
+            {
+              "src": "./pictures/tpos-views.webp",
+              "alt": "Overview of Tindahan POS responsive screens across mobile and desktop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-forts-resort",
+      "slug": "the-forts-resort",
+      "num": "02",
+      "title": "The Forts Riverside Resort Platform",
+      "headline": "The Forts Riverside: Serverless Booking, Guest Tracker & Operations Platform",
+      "category": "Web & Cloud",
+      "featured": true,
+      "includeInResume": true,
+      "summary": "Production serverless resort booking and facility operations platform for a private resort in Bustos, Bulacan—featuring real-time date availability, QR gate passes, AI guest support, and automated transactional emails.",
+      "resumeSummary": "Built and deployed a serverless resort booking and operations platform using React, Cloudflare Pages Functions, Cloudflare D1 (SQL), webhook integrations, scheduled Cron Workers, and AI chat support.",
+      "tags": [
+        "React",
+        "Cloudflare Workers",
+        "Cloudflare D1",
+        "SQL",
+        "Gemini API"
+      ],
+      "githubUrl": "https://github.com/mjcamunggol/TheForts",
+      "liveUrl": "https://theforts.pages.dev",
+      "role": "Full-Stack Developer",
+      "heroMedia": null,
+      "overview": [
+        "Private resorts frequently manage inquiries, reservation holds, down-payment proofs, and arrival coordination manually across chat threads—leading to double-booked dates and slow guest follow-ups.",
+        "I designed and deployed a full-stack serverless booking and operations platform for The Forts Riverside Private Resort in Bustos, Bulacan, unifying guest self-service booking, automated hold expiration, staff operations, and AI-assisted inquiry support."
+      ],
+      "sections": [
+        {
+          "heading": "Serverless Edge Architecture & Relational State",
+          "body": [
+            "Built with a React + Vite frontend hosted on Cloudflare Pages paired with Cloudflare Pages Functions and a Cloudflare D1 SQL database. Public endpoints serve real-time calendar availability, package/room upgrade pricing, promo code validation, and guest booking status tracking.",
+            "Dedicated admin and staff portals provide authenticated views for booking management, analytics, dynamic site configuration, and on-site arrival operations."
+          ],
+          "media": []
+        },
+        {
+          "heading": "Automated Reservation Lifecycle & Transactional Notifications",
+          "body": [
+            "When a guest reserves dates, the platform places a 24-hour reservation hold and dispatches structured HTML transactional emails covering hold instructions, payment confirmation with a scannable Digital QR Gate Pass, pre-arrival waivers, and cancellation notices.",
+            "A scheduled Cloudflare Cron Worker automatically audits unpaid expired holds so unconfirmed dates reopen cleanly without manual admin intervention, alongside PayMongo and Telegram operational webhook integrations."
+          ],
+          "media": []
+        },
+        {
+          "heading": "Business-Tailored AI Concierge",
+          "body": [
+            "Integrated a domain-grounded AI assistant to answer guest questions around check-in schedules, amenities, room tiers, and booking policies 24/7 while escalating custom event quotations cleanly."
+          ],
+          "media": []
+        }
+      ]
+    },
+    {
+      "id": "edge-defect-detection",
+      "slug": "edge-defect-detection",
+      "num": "03",
+      "title": "Edge Hardware Defect Detection",
+      "headline": "From Heavy to Featherweight: Building an Edge-Optimized Defect Detector",
+      "category": "AI & Automation",
+      "featured": true,
+      "includeInResume": true,
+      "summary": "A custom-trained, Float16-quantized computer vision pipeline for real-time physical component defect detection using YOLOv8 and TensorFlow Lite.",
+      "resumeSummary": "Trained and quantized a custom YOLOv8 object detection pipeline into Float16 TensorFlow Lite (.tflite) using Python, Roboflow, Google Colab (T4 GPU), and OpenCV for real-time edge defect localization.",
+      "tags": [
+        "Python",
+        "YOLOv8",
+        "TensorFlow Lite",
+        "OpenCV",
+        "Edge AI"
+      ],
+      "githubUrl": "https://github.com/mjcamunggol/Edge-Hardware-Defect-Detector",
+      "liveUrl": "",
+      "role": "AI / Computer Vision Developer",
+      "heroMedia": {
+        "src": "./pictures/0405.mp4",
+        "poster": "./pictures/0405-poster.webp",
+        "alt": "Real-time YOLOv8 TFLite defect detection bounding box demo"
+      },
+      "overview": [
+        "Training a computer vision model that runs on a desktop GPU is straightforward, but deploying real-time visual inspection onto resource-constrained edge hardware such as a Raspberry Pi requires careful dataset curation and model compression.",
+        "I built, trained, and quantized a lightweight object detection pipeline from scratch to localize physical manufacturing defects in real time."
+      ],
+      "sections": [
+        {
+          "heading": "Step 1: Custom Dataset Curation & Ground-Truth Annotation",
+          "body": [
+            "To teach the detector subtle physical anomalies, I captured a localized dataset of 100 component samples—50 normal units and 50 defective units—and manually annotated bounding boxes in Roboflow using an 80% training / 20% validation split exported in YOLOv8 format."
+          ],
+          "media": [
+            {
+              "src": "./pictures/2026-03-26-14-24-15.webp",
+              "alt": "Roboflow bounding-box dataset annotation workflow"
+            }
+          ]
+        },
+        {
+          "heading": "Step 2: Cloud GPU Training & Pipeline Debugging",
+          "body": [
+            "Rather than bottlenecking local hardware, I automated dataset ingestion via the Roboflow API inside a Google Colab NVIDIA T4 GPU environment and fine-tuned YOLOv8-nano via transfer learning across 50 epochs.",
+            "When dataset configuration mismatches triggered validation split errors during training initialization, I inspected and corrected the pipeline YAML configuration directly to keep iteration moving."
+          ],
+          "media": []
+        },
+        {
+          "heading": "Step 3: Float16 TensorFlow Lite Quantization",
+          "body": [
+            "Because raw PyTorch (.pt) weights are too heavy for low-power edge targets, I exported and quantized the trained weights into Float16 TensorFlow Lite (defect_model.tflite)—significantly shrinking model footprint and accelerating FPS inference while preserving bounding-box precision."
+          ],
+          "media": [
+            {
+              "src": "./pictures/2026-03-26-14-30-20.webp",
+              "alt": "Model export and Float16 TFLite quantization output"
+            }
+          ]
+        },
+        {
+          "heading": "Validation & Live Inference",
+          "body": [
+            "Validated the quantized .tflite model with a custom OpenCV inference script, confirming tight real-time defect localization across test streams."
+          ],
+          "media": [
+            {
+              "src": "./pictures/0405-1.mp4",
+              "poster": "./pictures/0405-1-poster.webp",
+              "alt": "Live OpenCV validation pass on normal vs defective samples"
+            },
+            {
+              "src": "./pictures/0405.mp4",
+              "poster": "./pictures/0405-poster.webp",
+              "alt": "Real-time defect bounding box tracking"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "meeting-note-taker",
+      "slug": "meeting-note-taker",
+      "num": "04",
+      "title": "AI-Powered Automated Meeting & Lecture Note-Taker",
+      "headline": "Auto Note-Taker: AI-Powered Desktop Lecture & Meeting Assistant",
+      "category": "AI & Automation",
+      "featured": true,
+      "includeInResume": true,
+      "summary": "An always-on-top Python desktop utility that captures internal WASAPI loopback audio and periodic screen OCR simultaneously, structuring raw transcripts into study guides via the Gemini API.",
+      "resumeSummary": "Built a multi-threaded Python desktop utility combining WASAPI internal audio loopback, multi-monitor Tesseract OCR screen capture, and the Gemini API to generate structured meeting and lecture summaries.",
+      "tags": [
+        "Python",
+        "Gemini API",
+        "Tesseract OCR",
+        "WASAPI Audio",
+        "Tkinter"
+      ],
+      "githubUrl": "",
+      "liveUrl": "",
+      "role": "Python & AI Automation Developer",
+      "heroMedia": {
+        "src": "./pictures/note_taker_demo.webp",
+        "alt": "Always-on-top Auto Note-Taker Python desktop widget"
+      },
+      "overview": [
+        "During technical online lectures and virtual meetings, splitting attention between listening to the speaker and copying slide diagrams leads to missed details.",
+        "I built a lightweight, always-on-top Python desktop assistant that captures internal system audio and slide text silently in parallel, then transforms the raw capture into clean, structured Markdown notes with Gemini."
+      ],
+      "sections": [
+        {
+          "heading": "Step 1: Intercepting Internal Audio via WASAPI Loopback",
+          "body": [
+            "Standard microphone transcription picks up room noise and keyboard typing. Using pyaudiowpatch, I tapped directly into Windows Audio Session API (WASAPI) stereo loopback to stream clean internal speaker audio into speech recognition in real time."
+          ],
+          "media": []
+        },
+        {
+          "heading": "Step 2: Multi-Monitor Silent Screen OCR",
+          "body": [
+            "Using the mss library to target a specific monitor every 8 seconds, the app passes slide captures through Tesseract OCR and runs custom text filtering to strip repetitive browser chrome, search bars, and watermarks."
+          ],
+          "media": []
+        },
+        {
+          "heading": "Step 3: Context Synthesis with Gemini API",
+          "body": [
+            "Using the google-genai SDK, clicking 'Clean up with AI' passes the combined audio transcript and slide OCR log to Gemini Flash with a structured prompt that deduplicates repeated slide text, repairs fragmented spoken sentences, and outputs organized Markdown study guides inside a compact Tkinter always-on-top window."
+          ],
+          "media": [
+            {
+              "src": "./pictures/raw_notes.webp",
+              "alt": "Raw combined audio transcription and OCR text stream"
+            },
+            {
+              "src": "./pictures/ai_formatted_notes.webp",
+              "alt": "Structured Markdown lecture summary generated by Gemini"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hexadecimal-decoder",
+      "slug": "hexadecimal-decoder",
+      "num": "05",
+      "title": "Hexadecimal 7-Segment Decoder Design",
+      "headline": "The No-Spaghetti Breadboard: Custom 7400-Series TTL Hexadecimal Decoder",
+      "category": "Hardware & FPGA",
+      "featured": true,
+      "includeInResume": true,
+      "summary": "Custom 4-bit binary-to-hexadecimal (0–F) 7-segment decoder synthesized from Karnaugh-map SOP equations and built across three breadboards with cascaded 7400-series TTL gates and strict Manhattan routing.",
+      "resumeSummary": "Designed a custom 4-bit hexadecimal (0–F) to 7-segment decoder using K-map optimized SOP equations, physically implemented across three breadboards with cascaded 7400-series logic gates and Manhattan routing.",
+      "tags": [
+        "Digital Logic",
+        "7400-Series TTL",
+        "Karnaugh Maps",
+        "Hardware Design"
+      ],
+      "githubUrl": "",
+      "liveUrl": "",
+      "role": "Digital Hardware Designer",
+      "heroMedia": {
+        "src": "./pictures/0326-1.mp4",
+        "poster": "./pictures/0326-1-poster.webp",
+        "alt": "Physical 3-breadboard Manhattan-routed hexadecimal 7-segment decoder cycling 0-F"
+      },
+      "overview": [
+        "Rather than relying on an off-the-shelf decoder IC, I designed and wired a discrete 4-bit binary (0000–1111) to hexadecimal (0–F) Common Cathode 7-segment decoder from scratch using fundamental 7400-series TTL logic gates.",
+        "Every wire on the physical build followed strict Manhattan routing rules: zero diagonal jumpers, zero wire overlaps, and flat 90-degree bends across three linked 830-tie-point breadboards."
+      ],
+      "sections": [
+        {
+          "heading": "Phase 1: Truth Tables & Karnaugh-Map Minimization",
+          "body": [
+            "Mapped active-HIGH truth tables for segments a through g across all 16 hexadecimal states and minimized each output into Sum-of-Products (SOP) Boolean equations via Karnaugh Maps—factoring shared terms and XOR reductions while handling 6- and 7-term equations on complex segments."
+          ],
+          "media": []
+        },
+        {
+          "heading": "Phase 2: IC Constraints & NAND/OR Gate Cascading",
+          "body": [
+            "When dedicated 3- and 4-input gates ran short mid-build, I refactored multi-term equations into cascaded 2-input 7432 Quad OR and 7400 Quad NAND trees, inserting strategic NAND inverter stages to preserve Boolean equivalence under real component constraints."
+          ],
+          "media": []
+        },
+        {
+          "heading": "Phase 3: Three-Stage Manhattan Breadboard Architecture",
+          "body": [
+            "Partitioned the circuit across three boards with dedicated 3-column routing highways between ICs: Board 1 for DIP inputs, 7404 inverters, and 7486/7408 base terms; Board 2 for 3- and 4-variable 7410/7420 NAND product terms; and Board 3 for final summing trees and current-limiting resistors driving the 7-segment display."
+          ],
+          "media": [
+            {
+              "src": "./pictures/2026-03-26-15-32-13.webp",
+              "alt": "Completed Manhattan-routed 7400-series breadboard circuit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fpga-alu",
+      "slug": "fpga-alu",
+      "num": "06",
+      "title": "4-Bit ALU & FPGA Digital Circuit Implementation",
+      "headline": "Synthesizing Combinational & Sequential Logic on a Tang Nano 9K FPGA",
+      "category": "Hardware & FPGA",
+      "featured": true,
+      "includeInResume": true,
+      "summary": "Designed, synthesized, and hardware-verified combinational and sequential digital logic circuits—including multiplexers, decoders, counters, and a 4-bit Arithmetic Logic Unit—on a Tang Nano 9K FPGA.",
+      "resumeSummary": "Designed, synthesized, and hardware-tested multiplexers, decoders, counters, and a 4-bit ALU using both Verilog and VHDL on a Tang Nano 9K FPGA development board.",
+      "tags": [
+        "Verilog",
+        "VHDL",
+        "Tang Nano 9K",
+        "FPGA",
+        "Digital Design"
+      ],
+      "githubUrl": "",
+      "liveUrl": "",
+      "role": "FPGA / Digital Logic Student Engineer",
+      "heroMedia": null,
+      "overview": [
+        "Implemented core computer architecture building blocks in hardware description languages, progressing from foundational combinational modules to sequential state machines and a 4-bit Arithmetic Logic Unit (ALU) deployed on physical FPGA silicon."
+      ],
+      "sections": [
+        {
+          "heading": "Dual-HDL Design in Verilog & VHDL",
+          "body": [
+            "Wrote modular register-transfer-level (RTL) descriptions in both Verilog and VHDL for multiplexers, binary/hex decoders, synchronous counters, and arithmetic/bitwise ALU operations."
+          ],
+          "media": []
+        },
+        {
+          "heading": "Synthesis, Pin Mapping & Hardware Verification",
+          "body": [
+            "Synthesized designs, configured physical I/O pin constraints, and validated real-time logic behavior directly on a Tang Nano 9K FPGA board."
+          ],
+          "media": []
+        }
+      ]
+    },
+    {
+      "id": "fsl-recognition",
+      "slug": "fsl-recognition",
+      "num": "07",
+      "title": "AI Filipino Sign Language Recognition",
+      "headline": "Real-Time Filipino Sign Language (FSL) Gesture Recognition Pipeline",
+      "category": "AI & Automation",
+      "featured": false,
+      "includeInResume": false,
+      "summary": "Real-time hand landmark tracking and deep-learning gesture classification designed to help bridge everyday communication gaps for the Filipino deaf community.",
+      "resumeSummary": "Developed a real-time Filipino Sign Language (FSL) hand gesture recognition pipeline using Python, MediaPipe, OpenCV, TensorFlow, and Vision Transformer architectures.",
+      "tags": [
+        "Python",
+        "Vision Transformer",
+        "TensorFlow",
+        "MediaPipe",
+        "OpenCV"
+      ],
+      "githubUrl": "",
+      "liveUrl": "",
+      "role": "Computer Vision Developer",
+      "heroMedia": null,
+      "overview": [
+        "Accessible communication tools rarely support localized sign systems out of the box. This project explores real-time webcam gesture recognition tailored specifically for Filipino Sign Language (FSL)."
+      ],
+      "sections": [
+        {
+          "heading": "Hand Landmark Extraction & Classification Pipeline",
+          "body": [
+            "Combined OpenCV video capture with MediaPipe hand-tracking landmarks and deep-learning classification in Python/TensorFlow (exploring Vision Transformer representations) to interpret sign gestures in real time without specialized sensor gloves."
+          ],
+          "media": []
+        }
+      ]
+    },
+    {
+      "id": "foodlink",
+      "slug": "foodlink",
+      "num": "08",
+      "title": "FoodLink Donation Platform",
+      "headline": "FoodLink: Connecting Local Food Donors & Community Beneficiaries",
+      "category": "Web & Cloud",
+      "featured": false,
+      "includeInResume": true,
+      "summary": "Full-stack donation coordination platform connecting surplus food donors with community beneficiaries in the Philippines to reduce food waste and support local food security.",
+      "resumeSummary": "Developed a full-stack donation platform using Flutter, PHP, MySQL, Bootstrap, and jQuery connecting surplus food donors with local beneficiaries to reduce community food waste.",
+      "tags": [
+        "Flutter",
+        "PHP",
+        "MySQL",
+        "Bootstrap",
+        "jQuery"
+      ],
+      "githubUrl": "",
+      "liveUrl": "",
+      "role": "Full-Stack Developer",
+      "heroMedia": null,
+      "overview": [
+        "Restaurants, households, and local organizations often have safe surplus food but lack a structured channel to coordinate timely handoffs with nearby charities and community beneficiaries."
+      ],
+      "sections": [
+        {
+          "heading": "Platform Architecture & Donor-Beneficiary Matching",
+          "body": [
+            "Built with a PHP and MySQL relational backend paired with Bootstrap/jQuery web views and Flutter cross-platform mobile components to manage donor listings, pickup coordination, and beneficiary request tracking."
+          ],
+          "media": []
+        }
+      ]
+    },
+    {
+      "id": "residential-renovation",
+      "slug": "residential-renovation",
+      "num": "09",
+      "title": "Residential Renovation & Space Planning",
+      "headline": "End-to-End Residential Space Planning, CAD Drafting & 3D Visualization",
+      "category": "CAD & Hardware",
+      "featured": false,
+      "includeInResume": false,
+      "summary": "Architectural space planning, 2D/3D CAD technical drafting, photorealistic rendering, and renovation coordination for a residential home project.",
+      "resumeSummary": "Led spatial planning, 2D AutoCAD drafting, and 3D SketchUp/Lumion architectural visualization for a residential renovation project.",
+      "tags": [
+        "AutoCAD",
+        "SketchUp",
+        "Lumion",
+        "Space Planning",
+        "Project Coordination"
+      ],
+      "githubUrl": "",
+      "liveUrl": "",
+      "role": "Architectural Designer & Coordinator",
+      "heroMedia": null,
+      "overview": [
+        "Drawing on three years of undergraduate BS Architecture training, I handled spatial layout planning, technical 2D drafting, and 3D visualization for an actual residential house renovation."
+      ],
+      "sections": [
+        {
+          "heading": "2D Technical Drafting to 3D Client Walkthroughs",
+          "body": [
+            "Produced scaled floor plans and working drawings in AutoCAD, modeled interior and exterior volumes in SketchUp, and rendered lighting and material studies in Lumion to align stakeholders before physical construction decisions."
+          ],
+          "media": []
+        }
+      ]
+    },
+    {
+      "id": "electronics-repair",
+      "slug": "electronics-repair",
+      "num": "10",
+      "title": "Consumer Electronics & Appliance Diagnostics",
+      "headline": "Hands-On Hardware Diagnostics, Disassembly & Component Repair",
+      "category": "CAD & Hardware",
+      "featured": false,
+      "includeInResume": false,
+      "summary": "Practical hardware fault isolation, disassembly, component replacement, and preventive maintenance across laptops, smart TVs, and robotic vacuum cleaners.",
+      "resumeSummary": "Performed board- and module-level hardware diagnostics, disassembly, and component replacement across laptops, smart TVs, and smart robotic vacuums.",
+      "tags": [
+        "Hardware Diagnostics",
+        "Electronics Repair",
+        "Troubleshooting",
+        "Preventive Maintenance"
+      ],
+      "githubUrl": "",
+      "liveUrl": "",
+      "role": "Hardware Technician",
+      "heroMedia": null,
+      "overview": [
+        "Complementing circuit theory with practical bench work, I diagnose and repair everyday consumer electronics—extending device lifespans and isolating power, sensor, display, and mechanical faults."
+      ],
+      "sections": [
+        {
+          "heading": "Systematic Fault Isolation & Repair",
+          "body": [
+            "Performed structured disassembly, connector/power-rail inspection, thermal maintenance, sensor cleaning, and module replacement across laptops, flat-panel smart TVs, and autonomous robotic vacuum cleaners."
+          ],
+          "media": []
+        }
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "id": "fpga-hdl",
+      "title": "Hardware Description Languages for FPGA Design",
+      "issuer": "University of Colorado Boulder",
+      "pdfUrl": "certificate/hardware description languages for fpga.pdf",
+      "thumbUrl": "certificate/thumbs/fpga-hdl.webp",
+      "verifyUrl": "https://coursera.org/verify/NZ1T0ZAIVXI3"
+    },
+    {
+      "id": "semiconductor-diode",
+      "title": "Diode — pn Junction and Metal Semiconductor Contact",
+      "issuer": "University of Colorado Boulder",
+      "pdfUrl": "certificate/diode-pn Juntion and Metal Semiconductor Contact.pdf",
+      "thumbUrl": "certificate/thumbs/semiconductor-diode.webp",
+      "verifyUrl": "https://coursera.org/verify/ZI6CHXPI8194"
+    },
+    {
+      "id": "intro-ai",
+      "title": "Introduction to Artificial Intelligence (AI)",
+      "issuer": "IBM",
+      "pdfUrl": "certificate/intro_to_AI.pdf",
+      "thumbUrl": "certificate/thumbs/intro-ai.webp",
+      "verifyUrl": "https://coursera.org/verify/JM8JXWKFO3RR"
+    },
+    {
+      "id": "linear-circuits",
+      "title": "Linear Circuits 1: DC Analysis",
+      "issuer": "Georgia Institute of Technology",
+      "pdfUrl": "certificate/linear circuits.pdf",
+      "thumbUrl": "certificate/thumbs/linear-circuits.webp",
+      "verifyUrl": "https://coursera.org/verify/VW6L9P96X5T8"
+    },
+    {
+      "id": "diff-eq",
+      "title": "Differential Equations Part I: Basic Theory",
+      "issuer": "KAIST",
+      "pdfUrl": "certificate/differential equations.pdf",
+      "thumbUrl": "certificate/thumbs/diff-eq.webp",
+      "verifyUrl": "https://coursera.org/verify/NANZ5E07WFT0"
+    },
+    {
+      "id": "vector-calculus",
+      "title": "Calculus through Data & Modelling: Vector Calculus",
+      "issuer": "Johns Hopkins University",
+      "pdfUrl": "certificate/calculus through data and modeling.pdf",
+      "thumbUrl": "certificate/thumbs/vector-calculus.webp",
+      "verifyUrl": "https://coursera.org/verify/KX0X65DHG4FP"
+    },
+    {
+      "id": "matrix-algebra",
+      "title": "Matrix Algebra for Engineers",
+      "issuer": "The Hong Kong University of Science and Technology",
+      "pdfUrl": "certificate/matrix algebra.pdf",
+      "thumbUrl": "certificate/thumbs/matrix-algebra.webp",
+      "verifyUrl": "https://coursera.org/verify/9V762YYL3HGP"
+    },
+    {
+      "id": "inferential-stats",
+      "title": "Inferential Statistics",
+      "issuer": "Duke University",
+      "pdfUrl": "certificate/inferential statistics.pdf",
+      "thumbUrl": "certificate/thumbs/inferential-stats.webp",
+      "verifyUrl": "https://coursera.org/verify/0G04UEFX4KNO"
+    }
+  ],
+  "resumeConfig": {
+    "defaultVariant": "engineering",
+    "maxProjects": 6,
+    "maxCerts": 8,
+    "variants": {
+      "engineering": {
+        "label": "Computer Engineering, AI & Software (Default)",
+        "headline": "Computer Engineering Undergraduate | AI, Full-Stack & Embedded Systems",
+        "summary": "Computer Engineering undergraduate at Mapúa University (UOx — fully online) combining practical experience in AI & computer vision pipelines, serverless full-stack web development (React, Cloudflare Workers/D1, Python), and FPGA/TTL digital logic design. Backed by three years of prior Architecture coursework and formal multi-channel client support experience. Detail-oriented, self-directed, and fully equipped for remote engineering internships and technical roles."
+      },
+      "va": {
+        "label": "Technical VA & AI Workflow Automation",
+        "headline": "Technical Virtual Assistant | AI Workflow Automation & Operations",
+        "summary": "Tech-savvy Virtual Assistant and Computer Engineering undergraduate (Mapúa University UOx — fully online) combining formal Customer Support experience with strong capabilities in AI workflow automation, database management, and digital/CAD design. Proven ability to manage multi-channel client communications (phone, live chat, email, MS Teams), automate repetitive administrative tasks using Python, Gemini API, Zapier, and Make, and deliver reliable work-from-home operations."
+      }
+    },
+    "additionalProjects": [
+      {
+        "title": "Automated Document & Serial Number OCR Scanner",
+        "summary": "Developed an OCR pipeline using Python, OpenCV, and PyTesseract to automatically extract and log serial numbers and text from physical notes, reducing manual data-entry errors."
+      }
+    ]
+  }
+}

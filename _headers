@@ -1,0 +1,17 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/pictures/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/certificate/thumbs/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/techstack/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/data/portfolio-data.json
+  Cache-Control: public, max-age=60, must-revalidate
