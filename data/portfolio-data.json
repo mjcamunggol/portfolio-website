@@ -7,7 +7,7 @@
     "title": "Computer Engineering Undergraduate | AI, Full-Stack & Embedded Systems",
     "shortTitle": "AI, Full-Stack & Embedded Systems",
     "availability": {
-      "active": false,
+      "active": true,
       "label": "Open to Remote Work (WFH), Internships & Technical Projects"
     },
     "hero": {
@@ -241,7 +241,10 @@
       "githubUrl": "https://github.com/mjcamunggol/TheForts",
       "liveUrl": "https://theforts.pages.dev",
       "role": "Full-Stack Developer",
-      "heroMedia": null,
+      "heroMedia": {
+        "src": "./pictures/IMG_2761.jpeg",
+        "alt": "The Forts Riverside Resort Platform"
+      },
       "overview": [
         "Private resorts frequently manage inquiries, reservation holds, down-payment proofs, and arrival coordination manually across chat threads—leading to double-booked dates and slow guest follow-ups.",
         "I designed and deployed a full-stack serverless booking and operations platform for The Forts Riverside Private Resort in Bustos, Bulacan, unifying guest self-service booking, automated hold expiration, staff operations, and AI-assisted inquiry support."
@@ -269,8 +272,21 @@
             "Integrated a domain-grounded AI assistant to answer guest questions around check-in schedules, amenities, room tiers, and booking policies 24/7 while escalating custom event quotations cleanly."
           ],
           "media": []
+        },
+        {
+          "heading": "Staff and Admin Pages",
+          "body": [
+            "Integrated admin account as the master control with acess to all operation sections and account management options. Staff accounts assumes limited acess with only the toggled sections by the admin account."
+          ],
+          "media": [
+            {
+              "src": "./pictures/The Forts staff dashboard.pdf",
+              "alt": "Staff and Admin Pages"
+            }
+          ]
         }
-      ]
+      ],
+      "visible": true
     },
     {
       "id": "tindahan-pos",
