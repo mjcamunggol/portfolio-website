@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-04",
+  "lastUpdated": "2026-12-05",
   "profile": {
     "fullName": "Marisa Jonnel P. Camunggol",
     "displayName": "Marisa Camunggol",
@@ -7,11 +7,11 @@
     "title": "Computer Engineering Undergraduate | AI, Full-Stack & Embedded Systems",
     "shortTitle": "AI, Full-Stack & Embedded Systems",
     "availability": {
-      "active": true,
+      "active": false,
       "label": "Open to Remote Work (WFH), Internships & Technical Projects"
     },
     "hero": {
-      "eyebrow": "// computer engineering undergraduate · mapúa university (uox)",
+      "eyebrow": "// computer engineering undergraduate · mapúa university",
       "lines": [
         "Building",
         "Intelligent",
@@ -37,7 +37,7 @@
       "backHeading": "SCAN TO CONNECT ON VIBER",
       "backLocation": "IMUS CITY, CAVITE // PH",
       "backSchool": "MAPÚA UNIVERSITY (UOX) // BS CPE",
-      "backSub": "REMOTE-READY · COURSEWORK 2027"
+      "backSub": "REMOTE-READY · 2027"
     },
     "contact": {
       "location": "Imus City, Cavite, Philippines",
@@ -85,7 +85,7 @@
       "id": "mapua-cpe",
       "institution": "Mapúa University — Intramuros, Manila (UOx Online)",
       "degree": "Bachelor of Science in Computer Engineering",
-      "period": "2024 – Present (Coursework Completing Next Year)",
+      "period": "2024 – Present (Coursework Completing 2027)",
       "details": [
         "Fully online UOx program enabling flexible, disciplined remote collaboration and work-from-home readiness.",
         "Coursework: Database Management (MySQL, MongoDB), Software Development Lifecycle (SDLC) & Agile, Networking Fundamentals, Circuit & Digital Logic Design."
@@ -221,9 +221,61 @@
   ],
   "projects": [
     {
+      "id": "the-forts-resort",
+      "slug": "the-forts-resort",
+      "num": "01",
+      "title": "The Forts Riverside Resort Platform",
+      "headline": "The Forts Riverside: Serverless Booking, Guest Tracker & Operations Platform",
+      "category": "Web & Cloud",
+      "featured": true,
+      "includeInResume": true,
+      "summary": "Production serverless resort booking and facility operations platform for a private resort in Bustos, Bulacan—featuring real-time date availability, QR gate passes, AI guest support, and automated transactional emails.",
+      "resumeSummary": "Built and deployed a serverless resort booking and operations platform using React, Cloudflare Pages Functions, Cloudflare D1 (SQL), webhook integrations, scheduled Cron Workers, and AI chat support.",
+      "tags": [
+        "React",
+        "Cloudflare Workers",
+        "Cloudflare D1",
+        "SQL",
+        "Gemini API"
+      ],
+      "githubUrl": "https://github.com/mjcamunggol/TheForts",
+      "liveUrl": "https://theforts.pages.dev",
+      "role": "Full-Stack Developer",
+      "heroMedia": null,
+      "overview": [
+        "Private resorts frequently manage inquiries, reservation holds, down-payment proofs, and arrival coordination manually across chat threads—leading to double-booked dates and slow guest follow-ups.",
+        "I designed and deployed a full-stack serverless booking and operations platform for The Forts Riverside Private Resort in Bustos, Bulacan, unifying guest self-service booking, automated hold expiration, staff operations, and AI-assisted inquiry support."
+      ],
+      "sections": [
+        {
+          "heading": "Serverless Edge Architecture & Relational State",
+          "body": [
+            "Built with a React + Vite frontend hosted on Cloudflare Pages paired with Cloudflare Pages Functions and a Cloudflare D1 SQL database. Public endpoints serve real-time calendar availability, package/room upgrade pricing, promo code validation, and guest booking status tracking.",
+            "Dedicated admin and staff portals provide authenticated views for booking management, analytics, dynamic site configuration, and on-site arrival operations."
+          ],
+          "media": []
+        },
+        {
+          "heading": "Automated Reservation Lifecycle & Transactional Notifications",
+          "body": [
+            "When a guest reserves dates, the platform places a 24-hour reservation hold and dispatches structured HTML transactional emails covering hold instructions, payment confirmation with a scannable Digital QR Gate Pass, pre-arrival waivers, and cancellation notices.",
+            "A scheduled Cloudflare Cron Worker automatically audits unpaid expired holds so unconfirmed dates reopen cleanly without manual admin intervention, alongside PayMongo and Telegram operational webhook integrations."
+          ],
+          "media": []
+        },
+        {
+          "heading": "Business-Tailored AI Concierge",
+          "body": [
+            "Integrated a domain-grounded AI assistant to answer guest questions around check-in schedules, amenities, room tiers, and booking policies 24/7 while escalating custom event quotations cleanly."
+          ],
+          "media": []
+        }
+      ]
+    },
+    {
       "id": "tindahan-pos",
       "slug": "tindahan-pos",
-      "num": "01",
+      "num": "02",
       "title": "Tindahan POS System",
       "headline": "Tindahan POS: A Cloud-Synced Retail Engine Built for Local Sari-Sari Stores",
       "category": "Web & Cloud",
@@ -298,58 +350,6 @@
               "alt": "Overview of Tindahan POS responsive screens across mobile and desktop"
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "the-forts-resort",
-      "slug": "the-forts-resort",
-      "num": "02",
-      "title": "The Forts Riverside Resort Platform",
-      "headline": "The Forts Riverside: Serverless Booking, Guest Tracker & Operations Platform",
-      "category": "Web & Cloud",
-      "featured": true,
-      "includeInResume": true,
-      "summary": "Production serverless resort booking and facility operations platform for a private resort in Bustos, Bulacan—featuring real-time date availability, QR gate passes, AI guest support, and automated transactional emails.",
-      "resumeSummary": "Built and deployed a serverless resort booking and operations platform using React, Cloudflare Pages Functions, Cloudflare D1 (SQL), webhook integrations, scheduled Cron Workers, and AI chat support.",
-      "tags": [
-        "React",
-        "Cloudflare Workers",
-        "Cloudflare D1",
-        "SQL",
-        "Gemini API"
-      ],
-      "githubUrl": "https://github.com/mjcamunggol/TheForts",
-      "liveUrl": "https://theforts.pages.dev",
-      "role": "Full-Stack Developer",
-      "heroMedia": null,
-      "overview": [
-        "Private resorts frequently manage inquiries, reservation holds, down-payment proofs, and arrival coordination manually across chat threads—leading to double-booked dates and slow guest follow-ups.",
-        "I designed and deployed a full-stack serverless booking and operations platform for The Forts Riverside Private Resort in Bustos, Bulacan, unifying guest self-service booking, automated hold expiration, staff operations, and AI-assisted inquiry support."
-      ],
-      "sections": [
-        {
-          "heading": "Serverless Edge Architecture & Relational State",
-          "body": [
-            "Built with a React + Vite frontend hosted on Cloudflare Pages paired with Cloudflare Pages Functions and a Cloudflare D1 SQL database. Public endpoints serve real-time calendar availability, package/room upgrade pricing, promo code validation, and guest booking status tracking.",
-            "Dedicated admin and staff portals provide authenticated views for booking management, analytics, dynamic site configuration, and on-site arrival operations."
-          ],
-          "media": []
-        },
-        {
-          "heading": "Automated Reservation Lifecycle & Transactional Notifications",
-          "body": [
-            "When a guest reserves dates, the platform places a 24-hour reservation hold and dispatches structured HTML transactional emails covering hold instructions, payment confirmation with a scannable Digital QR Gate Pass, pre-arrival waivers, and cancellation notices.",
-            "A scheduled Cloudflare Cron Worker automatically audits unpaid expired holds so unconfirmed dates reopen cleanly without manual admin intervention, alongside PayMongo and Telegram operational webhook integrations."
-          ],
-          "media": []
-        },
-        {
-          "heading": "Business-Tailored AI Concierge",
-          "body": [
-            "Integrated a domain-grounded AI assistant to answer guest questions around check-in schedules, amenities, room tiers, and booking policies 24/7 while escalating custom event quotations cleanly."
-          ],
-          "media": []
         }
       ]
     },
