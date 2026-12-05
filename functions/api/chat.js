@@ -259,15 +259,27 @@ async function tryWorkersAiReply(aiBinding, systemPromptText, trimmedContents) {
     }))
   ];
 
-  const result = await aiBinding.run('@cf/meta/llama-3.1-8b-instruct', {
-    messages,
-    max_tokens: 420,
-    temperature: 0.55
-  });
+  const models = [
+    '@cf/mistralai/mistral-small-3.1-24b-instruct',
+    '@cf/ibm-granite/granite-4.0-h-micro'
+  ];
 
-  const text = String(result?.response || '').trim();
-  if (!text) throw new Error('WORKERS_AI_EMPTY');
-  return text;
+  for (const model of models) {
+    try {
+      const result = await aiBinding.run(model, {
+        messages,
+        max_tokens: 420,
+        temperature: 0.55
+      });
+      const text = String(
+        result?.response || result?.choices?.[0]?.message?.content || ''
+      ).trim();
+      if (text) return text;
+    } catch (err) {
+      console.warn(JSON.stringify({ event: 'workers_ai_model_retry', model, error: err.message }));
+    }
+  }
+  throw new Error('WORKERS_AI_EMPTY');
 }
 
 export async function onRequestPost(context) {
