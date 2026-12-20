@@ -90,7 +90,7 @@ Import boundaries: `shared/` imports nothing local. `functions/` may import `sha
 
 ```bash
 npm ci
-npm run typecheck        # astro check (adds tsc --noEmit -p functions once functions/ exists, T-20)
+npm run typecheck        # astro check, then tsc --noEmit -p functions
 npm run lint
 npm run check:data       # schema + media existence + uniqueness
 npm run check:facts      # v1→v2 fact preservation (until legacy/ is deleted at T-63)
