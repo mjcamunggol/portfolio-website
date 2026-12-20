@@ -10,6 +10,7 @@ import {
   parseWith,
   readJson,
   readText,
+  redirect,
   type ErrorCode,
   type ErrorEnvelope,
 } from '../../functions/_lib/http.ts';
@@ -217,4 +218,28 @@ describe('T-20 handle wrapper', () => {
     const b = await fn({ request: post(null) });
     expect(a.headers.get('X-Request-Id')).not.toBe(b.headers.get('X-Request-Id'));
   });
+});
+
+describe('T-28 redirect helper (API-09)', () => {
+  it('builds an empty redirect with Location, no-store and the request ID', async () => {
+    const res = redirect('req-1', '/projects', { status: 301 });
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe('/projects');
+    expect(res.headers.get('Cache-Control')).toBe('no-store');
+    expect(res.headers.get('X-Request-Id')).toBe('req-1');
+    expect(await res.text()).toBe('');
+  });
+
+  it('takes a cache policy', () => {
+    const res = redirect('r', '/a', { status: 302, cacheControl: 'public, max-age=60' });
+    expect(res.status).toBe(302);
+    expect(res.headers.get('Cache-Control')).toBe('public, max-age=60');
+  });
+
+  it.each(['https://evil.example/', '//evil.example', 'projects'])(
+    'refuses %s, which is not a same-site path',
+    (location) => {
+      expect(() => redirect('r', location, { status: 301 })).toThrow(ApiError);
+    },
+  );
 });

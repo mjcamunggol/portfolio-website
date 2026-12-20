@@ -1,0 +1,36 @@
+# Legacy v1 URLs (SRS §5, FR-13). Checked by tests/unit/redirects.test.ts.
+# /project?slug= and /project.html?slug= are Functions (API-09): _redirects
+# cannot match query strings, and rules never apply to Function routes.
+
+# v1 project pages (9 files, with and without .html)
+/project%20pages/TPOS.html /projects/tindahan-pos 301
+/project%20pages/TPOS /projects/tindahan-pos 301
+/project%20pages/EdgeHardwareDefectDetection.html /projects/edge-defect-detection 301
+/project%20pages/EdgeHardwareDefectDetection /projects/edge-defect-detection 301
+/project%20pages/meeting-note-taker.html /projects/meeting-note-taker 301
+/project%20pages/meeting-note-taker /projects/meeting-note-taker 301
+/project%20pages/hexadecimal.html /projects/hexadecimal-decoder 301
+/project%20pages/hexadecimal /projects/hexadecimal-decoder 301
+/project%20pages/fpga-alu.html /projects/fpga-alu 301
+/project%20pages/fpga-alu /projects/fpga-alu 301
+/project%20pages/fsl-recognition.html /projects/fsl-recognition 301
+/project%20pages/fsl-recognition /projects/fsl-recognition 301
+/project%20pages/foodlink.html /projects/foodlink 301
+/project%20pages/foodlink /projects/foodlink 301
+/project%20pages/residential-renovation.html /projects/residential-renovation 301
+/project%20pages/residential-renovation /projects/residential-renovation 301
+/project%20pages/electronics-repair.html /projects/electronics-repair 301
+/project%20pages/electronics-repair /projects/electronics-repair 301
+
+# Short aliases
+/cv /resume 302
+/privacy-policy /privacy 301
+
+# Old resume PDF
+/MarisaCamunggol%20-%20Resume.pdf /resume/marisa-camunggol-engineering.pdf 301
+
+# Old .html paths (Pages also strips .html itself; these make it explicit)
+/resume.html /resume 301
+/privacy.html /privacy 301
+/index.html / 301
+/studio.html /studio 301

@@ -8,14 +8,14 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run check:data && astro build && npm run build:chat-context",
+    "build": "npm run check:data && astro build && npm run build:generated",
     "preview": "astro preview",
-    "pretypecheck": "npm run build:chat-context",
+    "pretypecheck": "npm run build:generated",
     "typecheck": "astro check && tsc --noEmit -p functions",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "pretest": "npm run build:chat-context",
+    "pretest": "npm run build:generated",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
@@ -23,7 +23,9 @@
     "migrate:media": "node scripts/migrate-media.ts",
     "check:data": "node scripts/check-data.ts",
     "check:facts": "node scripts/check-facts.ts",
-    "build:chat-context": "node scripts/build-chat-context.ts"
+    "build:chat-context": "node scripts/build-chat-context.ts",
+    "build:generated": "npm run build:chat-context && npm run build:project-slugs",
+    "build:project-slugs": "node scripts/build-project-slugs.ts"
   },
   "dependencies": {
     "@astrojs/preact": "^6.0.6",

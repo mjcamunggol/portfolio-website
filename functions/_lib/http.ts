@@ -123,6 +123,25 @@ export function fail(reqId: string, error: ApiError): Response {
   return new Response(JSON.stringify(body), { status: error.status, headers });
 }
 
+export interface RedirectOptions {
+  status: 301 | 302;
+  /** Defaults to `no-store`, so a browser never keeps a redirect we may change. */
+  cacheControl?: string;
+}
+
+/** An empty-bodied redirect. `location` must be a same-site path the caller built. */
+export function redirect(reqId: string, location: string, options: RedirectOptions): Response {
+  if (!location.startsWith('/') || location.startsWith('//')) {
+    throw new ApiError('INTERNAL');
+  }
+  const headers = new Headers({
+    Location: location,
+    'Cache-Control': options.cacheControl ?? 'no-store',
+    'X-Request-Id': reqId,
+  });
+  return new Response(null, { status: options.status, headers });
+}
+
 /** Anything that is not an `ApiError` becomes INTERNAL; its details never reach the client. */
 export function toApiError(err: unknown): ApiError {
   return err instanceof ApiError ? err : new ApiError('INTERNAL');
