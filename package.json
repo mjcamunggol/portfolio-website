@@ -17,7 +17,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "migrate:v1": "node scripts/migrate-v1.ts"
+    "migrate:v1": "node scripts/migrate-v1.ts",
+    "migrate:media": "node scripts/migrate-media.ts"
   },
   "dependencies": {
     "@astrojs/preact": "^6.0.6",
