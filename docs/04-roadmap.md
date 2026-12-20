@@ -48,7 +48,7 @@ Working mode: solo owner plus AI agents. Each task is small enough for one PR. T
 | ID | Task | Deps | Refs |
 |---|---|---|---|
 | T-20 | `functions/_lib/http.ts`: envelope, `ApiError` codes from SRS §4.1, request ID, method guard **Done 2026-12-20.** | T-01 | SRS §4.1 |
-| T-21 | `functions/_lib/env.ts` (typed env, fails closed) and `origin.ts` (allowlist) | T-20 | SRS §6.1, FM-07 |
+| T-21 | `functions/_lib/env.ts` (typed env, fails closed) and `origin.ts` (allowlist) **Done 2026-12-20.** Preview origins stay refused until `PAGES_PROJECT_HOST` is set to the confirmed project host. | T-20 | SRS §6.1, FM-07 |
 | T-22 | `functions/_lib/crypto.ts` (sha256, constant-time compare, HMAC, IP hash) and `ratelimit.ts` (KV fixed window, plus a fail-open or fail-closed policy per call) | T-20, T-02 | ADR-05, SRS §6.6 |
 | T-23 | `functions/_lib/session.ts`: issue and verify the token, parse the cookie, build the `Set-Cookie` header | T-22 | API-03 to API-05 |
 | T-24 | `POST/GET/DELETE /api/studio/session` | T-23 | API-03 to API-05 |
