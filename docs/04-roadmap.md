@@ -54,7 +54,7 @@ Working mode: solo owner plus AI agents. Each task is small enough for one PR. T
 | T-24 | `POST/GET/DELETE /api/studio/session` **Done 2026-12-20** (tested with an in-memory KV; the real binding and secrets wait on T-02 and T-04). | T-23 | API-03 to API-05 |
 | T-25 | `functions/_lib/github.ts` (get and put contents, map sha conflicts to `CONFLICT`) and `GET/PUT /api/studio/content` **Done 2026-12-20** (GitHub mocked in tests; the real PAT waits on T-04). | T-24, T-10 | API-06, API-07 |
 | T-26 | `scripts/build-chat-context.ts` → `functions/_generated/chat-context.json`; `functions/_lib/gemini.ts`; `POST /api/chat` (system prompt, history cap, rate limits) **Done 2026-12-20** (Gemini mocked in tests; not yet called with the real key). | T-22, T-16 | API-01, ADR-11 |
-| T-27 | `functions/_lib/turnstile.ts`, `gmail.ts` (port the v1 OAuth refresh and MIME build, hardened against CRLF injection); `POST /api/contact` without the visitor confirmation email | T-22 | API-02, ADR-06 |
+| T-27 | `functions/_lib/turnstile.ts`, `gmail.ts` (port the v1 OAuth refresh and MIME build, hardened against CRLF injection); `POST /api/contact` without the visitor confirmation email **Done 2026-12-20** (Turnstile and Gmail mocked in tests; not yet run with real secrets). | T-22 | API-02, ADR-06 |
 | T-28 | `functions/project.ts` legacy redirect (API-09) and `public/_redirects` with the full SRS §5 table | T-16 | FR-13 |
 | T-29 | `public/_headers` with the CSP and security headers from SRS §6.2. Start in `Report-Only` mode during M3 and M4. | T-01 | NFR-04 |
 
