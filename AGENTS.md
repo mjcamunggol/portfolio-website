@@ -7,7 +7,7 @@ When code and docs disagree, **stop and flag it**. Do not quietly pick one.
 
 | Concern | Choice |
 |---|---|
-| Site | Astro 5, `output: "static"`, TypeScript strict |
+| Site | Astro 7, `output: "static"`, TypeScript strict |
 | Islands | Preact (`@astrojs/preact`), `@preact/signals` |
 | Validation | Zod (one schema in `shared/schema.ts`) |
 | Backend | Cloudflare Pages Functions (`functions/`), Workers KV (`RATE_LIMIT`) |
@@ -90,7 +90,7 @@ Import boundaries: `shared/` imports nothing local. `functions/` may import `sha
 
 ```bash
 npm ci
-npm run typecheck        # astro check && tsc --noEmit -p functions
+npm run typecheck        # astro check (adds tsc --noEmit -p functions once functions/ exists, T-20)
 npm run lint
 npm run check:data       # schema + media existence + uniqueness
 npm run check:facts      # v1→v2 fact preservation (until legacy/ is deleted at T-63)

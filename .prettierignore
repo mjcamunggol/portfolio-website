@@ -1,0 +1,10 @@
+legacy/
+dist/
+.astro/
+node_modules/
+package-lock.json
+functions/_generated/
+playwright-report/
+test-results/
+.lighthouseci/
+*.md

@@ -27,8 +27,8 @@ Working mode: solo owner plus AI agents. Each task is small enough for one PR. T
 ### M0: Foundation
 | ID | Task | Deps | Refs |
 |---|---|---|---|
-| T-00 | **Find out how the Cloudflare Pages project is set up today** (Git-connected or Direct Upload) and whether `wrangler pages deploy` works against it. If it is Git-connected and can't switch, plan a new project `mjcamunggol-v2` and move the custom domain at M6. Record the result in an ADR-04 note. | — | ADR-04, RISK-01 |
-| T-01 | Create branch `v2`. Scaffold Astro 5 (static) + TypeScript strict + Preact + ESLint + Prettier + Vitest + Playwright at the repo root. Move the v1 files into `legacy/` (temporarily; they are needed for migration). | — | ADR-01, ADR-02 |
+| T-00 | **Find out how the Cloudflare Pages project is set up today** (Git-connected or Direct Upload) and whether `wrangler pages deploy` works against it. If it is Git-connected and can't switch, plan a new project `mjcamunggol-v2` and move the custom domain at M6. Record the result in an ADR-04 note. **Done 2026-12-20:** Git-connected, wrangler deploys allowed, project kept (see the ADR-04 note in architecture). | — | ADR-04, RISK-01 |
+| T-01 | Create branch `v2`. Scaffold Astro 7 (static) + TypeScript strict + Preact + ESLint + Prettier + Vitest + Playwright at the repo root. Move the v1 files into `legacy/` (temporarily; they are needed for migration). **Done 2026-12-20.** | — | ADR-01, ADR-02 |
 | T-02 | Add `wrangler.toml` (`pages_build_output_dir = "dist"`, `compatibility_date`, `nodejs_compat` off, KV binding `RATE_LIMIT`). Create the KV namespace on the free plan (production plus preview). | T-00 | ADR-05 |
 | T-03 | CI skeleton `.github/workflows/ci.yml` with the verify and build jobs. The deploy job deploys to a **preview** branch only. | T-01, T-00 | §5.6 |
 | T-04 | Generate the new secrets (`SESSION_SECRET`, `RATE_LIMIT_SALT`), the GitHub fine-grained PAT, the Turnstile widget and the Web Analytics site. Enter them in CF (Preview and Production) and GitHub secrets. **The owner does this by hand; no agent handles secret values.** | T-00 | SRS §7 |
@@ -97,10 +97,11 @@ Working mode: solo owner plus AI agents. Each task is small enough for one PR. T
 | ID | Task | Deps | Refs |
 |---|---|---|---|
 | T-60 | Deploy to a preview URL and run a live smoke test of chat, contact (real email) and Studio (a real commit on a throwaway change, then revert it) | T-55, T-04 | — |
-| T-61 | Point production at v2. If T-00 found that a new project is needed: re-enter the existing secrets in it, attach `mjcamunggol.com` and `www`, then detach them from the old project. | T-60 | RISK-01 |
+| T-61 | Point production at v2: in the existing Pages project, turn off automatic production and preview Git deployments (Settings → Build → Branch control), then let CI deploy `main` with `wrangler pages deploy`. Secrets and the domain stay where they are. | T-60 | ADR-04 note |
 | T-62 | Run the redirect test against production (every row of SRS §5) | T-61 | SM-08 |
 | T-63 | Delete `legacy/` and the old root files (`index.html`, `script.js`, `shared-layout.js`, `style.css`, `project pages/`, the old `functions/api/*.js`, etc.). Merge `v2` into `main`. | T-62 | PRD non-goals |
 | T-64 | Set up Studio's GitHub branch rule (if `main` is protected, allow the PAT to push, or use a bypass). Document the PAT rotation date. | T-61 | FM-06 |
+| T-65 | Turn off GitHub Pages for the repo (Settings → Pages → Source: None) so the duplicate copy at `mjcamunggol.github.io/portfolio-website/` goes away | T-61 | ADR-04 note |
 
 ### M7: Later
 T-70 Studio media upload (FR-19) · T-71 deploy-status API and UI (FR-20, API-08) · T-72 streaming chat with citations (FR-21).
@@ -145,8 +146,8 @@ Backend work (M2) runs in parallel with M3. Design (T-41) can start as soon as T
 
 | ID | Risk / unknown | Impact | Mitigation / owner |
 |---|---|---|---|
-| RISK-01 | The current Pages project may be Git-connected, and Cloudflare may not let it switch to Direct Upload | ADR-04 deploy path | T-00 checks this first. Fallback: a new Direct Upload project and a domain move at T-61. The existing secrets have to be re-entered by the owner. |
-| RISK-02 | Repo visibility is unknown. If it's private, GitHub Actions gets 2,000 min/mo. | CI budget | About 6 min per run, so about 300 runs a month. Cache the Playwright browsers. Run Lighthouse on `main` and on PRs only. |
+| RISK-01 | ~~The Pages project may be Git-connected and unable to switch to Direct Upload~~ **Closed at T-00.** It is Git-connected, but wrangler uploads are allowed. The remaining step is to pause Git builds at T-61. | — | Turn preview Git builds off before pushing `v2` |
+| RISK-02 | ~~Repo visibility unknown~~ **Closed at T-00.** The repo is public, so Actions minutes are unlimited. | — | — |
 | RISK-03 | Gemini free-tier limits and data-use terms | Chat availability and the Privacy text | Global cap of 300 per day. Disclose in `/privacy`. `GEMINI_MODEL` can be changed through config. |
 | RISK-04 | KV free plan allows only 1k writes per day | Rate limiting under abuse | The budget in SRS §8, and fail-closed for chat (FM-04) |
 | RISK-05 | `main` branch protection would block Studio commits | Studio saving | T-64 |

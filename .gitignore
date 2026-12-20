@@ -20,3 +20,14 @@ venv/
 
 # AI vector storage
 vectorstore/
+
+# Node / Astro
+node_modules/
+dist/
+.astro/
+functions/_generated/
+
+# Test output
+playwright-report/
+test-results/
+.lighthouseci/
