@@ -62,7 +62,7 @@ Import boundaries: `shared/` imports nothing local. `functions/` may import `sha
 ## Coding standards
 
 - TypeScript `strict`, no `any` (use `unknown` and narrow it). Parse every external input with Zod at the boundary.
-- Functions: every handler follows the same order: method guard → origin → size → parse → rate limit/auth → act → envelope. Use `functions/_lib/http.ts` helpers, never ad-hoc `new Response`.
+- Functions: every handler follows the same order: method guard → origin → size → parse → rate limit/auth → act → envelope. **Exception:** `PUT /api/studio/content` checks the session before reading the body (method → origin → session → size → save counter → parse → act, architecture §5.5), so an anonymous caller never gets a 512 KB body read and schema-checked; saves the schema rejects still count toward the 30/hour limit. Use `functions/_lib/http.ts` helpers, never ad-hoc `new Response`.
 - Fail closed when a secret or binding is missing (`MISCONFIGURED` 503). Never fall back to an insecure default.
 - Logs: `console.log(JSON.stringify({ reqId, route, status, code, ms }))` only. **Never log** message bodies, emails, names, raw IPs, tokens or passcodes.
 - Never put HTML strings together from user or content data without `escapeHtml`. In islands, render text as text, never as `innerHTML`.
