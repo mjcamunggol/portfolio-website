@@ -42,7 +42,7 @@ Working mode: solo owner plus AI agents. Each task is small enough for one PR. T
 | T-13 | `scripts/check-data.ts` (schema + media exists + unique `order`), run as `npm run check:data` **Done 2026-12-20.** | T-10, T-12 | FR-17 |
 | T-14 | `scripts/check-facts.ts` plus `scripts/migration-allowlist.json`: the facts-preserved comparison between v1 and v2, run as `npm run check:facts` **Done 2026-12-20.** | T-11 | FR-17, T-TEST-03 |
 | T-15 | **Owner review:** confirm the audience tags on each project, skill and experience entry, and confirm the certification categories. **Approved 2026-12-20:** the owner accepted the migration defaults unchanged. | T-11 | FR-03 |
-| T-16 | Astro content config (`src/content.config.ts`) loading `portfolio.json` with the shared schema; `src/lib/content.ts` getters; `src/lib/resume.ts`, a pure selection function, with unit tests | T-10 | §3 modules |
+| T-16 | Astro content config (`src/content.config.ts`) loading `portfolio.json` with the shared schema; `src/lib/content.ts` getters; `src/lib/resume.ts`, a pure selection function, with unit tests **Done 2026-12-20.** | T-10 | §3 modules |
 
 ### M2: Function kit and APIs
 | ID | Task | Deps | Refs |

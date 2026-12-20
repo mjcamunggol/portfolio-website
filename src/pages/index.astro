@@ -1,11 +1,14 @@
 ---
 // Scaffold placeholder (T-01). Real sections are wired to data in T-31.
 import Base from '../layouts/Base.astro';
+import { getContent } from '../lib/content.ts';
+
+const profile = (await getContent()).getProfile();
 ---
 
-<Base title="Marisa Camunggol" description="Portfolio of Marisa Camunggol — v2 in progress.">
+<Base title={profile.fullName} description={`Portfolio of ${profile.fullName} — v2 in progress.`}>
   <main>
-    <h1>Marisa Camunggol</h1>
+    <h1>{profile.fullName}</h1>
     <p>Portfolio v2 is under construction.</p>
   </main>
 </Base>
