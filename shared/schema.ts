@@ -26,6 +26,14 @@ export const PublicPath = z
   .regex(
     /^\/[a-z0-9][a-z0-9/._-]*$/,
     'Must be a /public path: lowercase, no spaces, starting with "/"',
+  )
+  .refine(
+    (p) =>
+      !p
+        .split('/')
+        .slice(1)
+        .some((seg) => seg === '' || seg === '.' || seg === '..'),
+    'Must not contain empty, "." or ".." segments',
   );
 
 const HttpsUrl = z.url({ protocol: /^https$/, error: 'Must be an https:// URL' });
@@ -266,23 +274,40 @@ export const PortfolioSchema = z
 
 export type Portfolio = z.infer<typeof PortfolioSchema>;
 
-/** Every /public path the content references (for the media-exists check, T-13). */
-export function collectPublicPaths(data: Portfolio): string[] {
-  const paths: string[] = [];
-  const addMedia = (m: Media | undefined) => {
+/** A /public path the content references, with where it is referenced. */
+export interface PublicRef {
+  /** JSON path in the document, e.g. "projects.0.heroMedia.src". */
+  at: string;
+  path: string;
+}
+
+/** Every /public path reference in the content, in document order (FR-17 media check). */
+export function collectPublicRefs(data: Portfolio): PublicRef[] {
+  const refs: PublicRef[] = [];
+  const addMedia = (m: Media | undefined, at: string) => {
     if (!m) return;
-    paths.push(m.src);
-    if (m.poster) paths.push(m.poster);
+    refs.push({ at: `${at}.src`, path: m.src });
+    if (m.poster) refs.push({ at: `${at}.poster`, path: m.poster });
   };
-  addMedia(data.profile.photo);
-  addMedia(data.profile.viberQr);
-  data.stack.forEach((s) => paths.push(s.icon));
-  data.projects.forEach((p) => {
-    addMedia(p.heroMedia);
-    p.sections.forEach((s) => s.media?.forEach(addMedia));
+  addMedia(data.profile.photo, 'profile.photo');
+  addMedia(data.profile.viberQr, 'profile.viberQr');
+  data.stack.forEach((s, i) => refs.push({ at: `stack.${i}.icon`, path: s.icon }));
+  data.projects.forEach((p, i) => {
+    addMedia(p.heroMedia, `projects.${i}.heroMedia`);
+    p.sections.forEach((s, j) =>
+      s.media?.forEach((m, k) => addMedia(m, `projects.${i}.sections.${j}.media.${k}`)),
+    );
   });
-  data.certifications.forEach((c) => paths.push(c.pdfUrl, c.thumbUrl));
-  return [...new Set(paths)];
+  data.certifications.forEach((c, i) => {
+    refs.push({ at: `certifications.${i}.pdfUrl`, path: c.pdfUrl });
+    refs.push({ at: `certifications.${i}.thumbUrl`, path: c.thumbUrl });
+  });
+  return refs;
+}
+
+/** Every distinct /public path the content references. */
+export function collectPublicPaths(data: Portfolio): string[] {
+  return [...new Set(collectPublicRefs(data).map((r) => r.path))];
 }
 
 /** Flatten Zod issues into "path: message" lines (Studio 422 `fields`, CLI output). */
