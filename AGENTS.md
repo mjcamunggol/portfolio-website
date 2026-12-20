@@ -95,7 +95,7 @@ npm run lint
 npm run check:data       # schema + media existence + uniqueness
 npm run check:facts      # v1→v2 fact preservation (until legacy/ is deleted at T-63)
 npm test                 # vitest: unit + functions
-npm run build            # astro build + build-chat-context
+npm run build            # check:data, then astro build + build-chat-context
 npm run test:e2e         # playwright vs wrangler pages dev dist (includes axe + redirects)
 npm run lhci             # lighthouse CI, asserts ≥0.90
 npm run resume:pdf       # writes dist/resume/*.pdf

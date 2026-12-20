@@ -141,7 +141,7 @@ GitHub push → Actions CI (≈3–4 min) → all gates pass → wrangler pages 
 on: push(main), pull_request
 jobs:
   verify:  npm ci → typecheck → lint → check:data → test (vitest: schema, lib, functions)
-  build:   astro build → build-chat-context → upload dist artifact
+  build:   check:data → astro build → build-chat-context → upload dist artifact
   e2e:     serve dist → playwright (smoke, no-JS, redirects*, axe) → generate resume PDFs into dist
   lhci:    lighthouse-ci against served dist (assert ≥0.90 all categories)
   deploy:  (main only, needs all) wrangler pages deploy dist --project-name <project> --branch main
