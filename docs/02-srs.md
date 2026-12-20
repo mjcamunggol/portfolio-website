@@ -54,7 +54,7 @@ The Zod schema lives in `shared/schema.ts`. The shape is shown here in TypeScrip
 
 ```ts
 type Audience = "engineering" | "automation";
-type Media = { src: string; alt: string; poster?: string; width?: number; height?: number }; // src is a path under /public
+type Media = { kind: "image" | "video"; src: string; alt: string; poster?: string; width?: number; height?: number }; // src/poster: lowercase /public paths
 
 interface PortfolioV2 {
   schemaVersion: 2;
@@ -67,6 +67,7 @@ interface PortfolioV2 {
     intro: { eyebrow?: string; headline: string; subtitle: string;
              ctas: { label: string; href: string }[] };   // 1–2 CTAs
     photo?: Media;
+    viberQr?: Media;                   // v1 idBadge.qrUrl
     contact: { email: string; phone?: string; showPhone: boolean; website: string };
     socials: { github?: string; linkedin?: string; viber?: string };
   };
@@ -86,7 +87,7 @@ interface PortfolioV2 {
     summary: string; resumeSummary?: string;
     tags: string[];
     links: { github?: string; live?: string };
-    heroMedia?: Media & { kind: "image" | "video" };
+    heroMedia?: Media;
     overview: string[];
     sections: { heading: string; body: string[]; media?: Media[] }[];
   }[];
@@ -114,7 +115,9 @@ interface PortfolioV2 {
 - `resumeConfig.variants.va` becomes `resume.variants.automation`.
 - `githubUrl` and `liveUrl` become `links`.
 - `profile.hero.lines[]` and `accentLineIndex` become `intro.headline`. These were tied to the v1 visual design, and the design skill may reshape them.
-- `profile.idBadge` is **dropped**. Its facts (school, location, graduation year) already exist elsewhere in the data, and the QR image stays as an asset.
+- `profile.idBadge` is **dropped**. Its facts (school, location, graduation year) already exist elsewhere in the data. `photoUrl` becomes `profile.photo` and `qrUrl` becomes `profile.viberQr`. `profile.brandMark` is dropped too (it is just `displayName` in capitals).
+- Asset paths are rewritten by `toPublicPath()`: `pictures/` → `/media/`, `techstack/` → `/media/stack/`, `certificate/` → `/certificates/`. File names become lowercase kebab-case. T-12 moves the files with the same function.
+- Every object is strict: unknown fields fail validation.
 
 **Fact fields checked by the facts-preserved test:** `fullName`, `contact.*`, `socials.*`, `location`; for education and experience, `institution`, `company`, `role`, `degree` and `period`; for projects, `slug`, `title`, `links.*`, `role` and `tags`; for certifications, `title`, `issuer`, `verifyUrl` and `pdfUrl`; every numeric stat value. All of these must be equal, or must appear in the explicit `migration-allowlist.json` with a reason.
 

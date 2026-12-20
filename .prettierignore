@@ -8,3 +8,4 @@ playwright-report/
 test-results/
 .lighthouseci/
 *.md
+src/content/portfolio.json
