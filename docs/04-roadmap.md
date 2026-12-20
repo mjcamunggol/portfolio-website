@@ -40,7 +40,7 @@ Working mode: solo owner plus AI agents. Each task is small enough for one PR. T
 | T-11 | `scripts/migrate-v1.ts`: `legacy/data/portfolio-data.json` → `src/content/portfolio.json`, using the mapping in SRS §3 (audience defaults, field renames, idBadge dropped) **Done 2026-12-20.** | T-10 | SRS §3 |
 | T-12 | Migrate media: `pictures/`, `techstack/` → `public/media/`; `certificate/` → `public/certificates/`. Normalize file names to kebab-case without spaces, and rewrite the paths in the JSON. Produce a report of unused files (`docs/media-report.md`; files are copied, `legacy/` stays until T-63) **Done 2026-12-20.** | T-11 | PRD §5 |
 | T-13 | `scripts/check-data.ts` (schema + media exists + unique `order`), run as `npm run check:data` **Done 2026-12-20.** | T-10, T-12 | FR-17 |
-| T-14 | `scripts/check-facts.ts` plus `migration-allowlist.json`: the facts-preserved comparison between v1 and v2 | T-11 | FR-17, T-TEST-03 |
+| T-14 | `scripts/check-facts.ts` plus `scripts/migration-allowlist.json`: the facts-preserved comparison between v1 and v2, run as `npm run check:facts` **Done 2026-12-20.** | T-11 | FR-17, T-TEST-03 |
 | T-15 | **Owner review:** confirm the audience tags on each project, skill and experience entry, and confirm the certification categories. **Approved 2026-12-20:** the owner accepted the migration defaults unchanged. | T-11 | FR-03 |
 | T-16 | Astro content config (`src/content.config.ts`) loading `portfolio.json` with the shared schema; `src/lib/content.ts` getters; `src/lib/resume.ts`, a pure selection function, with unit tests | T-10 | §3 modules |
 

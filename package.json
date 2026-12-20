@@ -19,7 +19,8 @@
     "test:e2e": "playwright test",
     "migrate:v1": "node scripts/migrate-v1.ts",
     "migrate:media": "node scripts/migrate-media.ts",
-    "check:data": "node scripts/check-data.ts"
+    "check:data": "node scripts/check-data.ts",
+    "check:facts": "node scripts/check-facts.ts"
   },
   "dependencies": {
     "@astrojs/preact": "^6.0.6",

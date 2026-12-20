@@ -7,7 +7,10 @@ import { checkData, publicFileChecker } from '../../scripts/check-data.ts';
 import { validPortfolio } from '../fixtures/portfolio.ts';
 
 const allExist = () => true;
-const check = (edit: (d: Portfolio) => void = () => {}, exists = allExist) => {
+const check = (
+  edit: (d: Portfolio) => void = () => {},
+  exists: (publicPath: string) => boolean = allExist,
+) => {
   const data = validPortfolio();
   edit(data);
   return checkData(JSON.stringify(data), exists);
