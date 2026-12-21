@@ -56,7 +56,7 @@ Working mode: solo owner plus AI agents. Each task is small enough for one PR. T
 | T-26 | `scripts/build-chat-context.ts` → `functions/_generated/chat-context.json`; `functions/_lib/gemini.ts`; `POST /api/chat` (system prompt, history cap, rate limits) **Done 2026-12-20** (Gemini mocked in tests; not yet called with the real key). | T-22, T-16 | API-01, ADR-11 |
 | T-27 | `functions/_lib/turnstile.ts`, `gmail.ts` (port the v1 OAuth refresh and MIME build, hardened against CRLF injection); `POST /api/contact` without the visitor confirmation email **Done 2026-12-20** (Turnstile and Gmail mocked in tests; not yet run with real secrets). | T-22 | API-02, ADR-06 |
 | T-28 | `functions/project.ts` legacy redirect (API-09) and `public/_redirects` with the full SRS §5 table **Done 2026-12-21** (unit-tested; the Pages runtime is not exercised until e2e moves to `wrangler pages dev` at T-50). | T-16 | FR-13 |
-| T-29 | `public/_headers` with the CSP and security headers from SRS §6.2. Start in `Report-Only` mode during M3 and M4. | T-01 | NFR-04 |
+| T-29 | `public/_headers` with the CSP and security headers from SRS §6.2. Start in `Report-Only` mode during M3 and M4. **Done 2026-12-21** (Report-Only, no report endpoint, so violations show only in the browser console; the theme script hash is added at T-30; headers not yet checked on a real Pages deploy). | T-01 | NFR-04 |
 
 ### M3: Pages wired to data (unstyled, semantic)
 | ID | Task | Deps | Refs |
