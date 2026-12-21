@@ -8,6 +8,7 @@
  */
 import fontUrl from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import Seo from '../components/Seo.astro';
+import ChatWidget from '../islands/ChatWidget.tsx';
 import '../styles/global.css';
 import { getContent } from '../lib/content.ts';
 import { analyticsToken, type JsonLd } from '../lib/seo.ts';
@@ -22,6 +23,8 @@ interface Props {
   noindex?: boolean;
   /** FR-12: false on /studio. */
   analytics?: boolean;
+  /** FR-08: the assistant is on every public page; false on /studio. */
+  chat?: boolean;
 }
 
 const {
@@ -32,6 +35,7 @@ const {
   jsonLd,
   noindex = false,
   analytics = true,
+  chat = true,
 } = Astro.props;
 
 const profile = (await getContent()).getProfile();
@@ -76,5 +80,6 @@ const token = analytics
       Skip to content
     </a>
     <slot />
+    {chat && <ChatWidget client:idle email={profile.contact.email} />}
   </body>
 </html>
