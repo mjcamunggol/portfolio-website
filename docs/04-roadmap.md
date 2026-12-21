@@ -65,7 +65,7 @@ Working mode: solo owner plus AI agents. Each task is small enough for one PR. T
 | T-31 | `/`: every section from data, with semantic landmarks and headings **Done 2026-12-21** (unstyled; e2e checks every section with JS off; the contact form joins at T-45). | T-30 | FR-01 to FR-03, FR-06 |
 | T-32 | `/projects` (index, works without JS) and `/projects/[slug]` (`getStaticPaths`, prev/next) **Done 2026-12-21** (unstyled; e2e checks every project page with JS off; filters come with the T-43 island). | T-30 | FR-04, FR-05 |
 | T-33 | `/resume` and `/resume/va`, using `resume.ts`, with print CSS for ≤ 2 pages **Done 2026-12-21** (e2e prints each variant to PDF on A4 and Letter and checks ≤ 2 pages; the PDF download link comes with T-53; print CSS is inlined by Astro, a CSP style-src item for T-54). | T-30, T-16 | FR-07 |
-| T-34 | `/privacy` (updated disclosures), `/404` | T-30 | FR-16, FR-18 |
+| T-34 | `/privacy` (updated disclosures), `/404` **Done 2026-12-21** (policy text lives in `privacy.astro`, not `portfolio.json`; effective date 2026-12-21 for the owner to confirm; the links from both forms come with T-44 and T-45). | T-30 | FR-16, FR-18 |
 | T-35 | `/studio` shell: `noindex` meta, excluded from the sitemap, disallowed in `robots.txt` | T-30 | FR-10 |
 | T-36 | `@astrojs/sitemap` (`/studio` filtered out) and `robots.txt` | T-30 | FR-15 |
 
