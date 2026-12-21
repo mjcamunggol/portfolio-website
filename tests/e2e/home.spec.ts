@@ -37,9 +37,12 @@ test.describe('T-31 home page from data, without JS (FR-01 to FR-03, FR-06)', ()
       const section = page.locator(`main > section#${id}`);
       await expect(section, id).toHaveCount(1);
       if (id !== 'intro') {
-        await expect(section.locator(':scope > h2'), id).toHaveCount(1);
+        // One section heading (inside the panel head since T-42), and it labels the section.
+        const heading = section.locator(':scope > h2, :scope > .panel-head > h2');
+        await expect(heading, id).toHaveCount(1);
         const labelledBy = await section.getAttribute('aria-labelledby');
         expect(labelledBy, id).toBeTruthy();
+        await expect(heading, id).toHaveAttribute('id', labelledBy ?? '');
       }
     }
   });
@@ -143,6 +146,10 @@ test.describe('T-31 home page from data, without JS (FR-01 to FR-03, FR-06)', ()
   });
 
   test('ships no JavaScript files', async ({ page }) => {
-    await expect(page.locator('script[src]:not([src*="cloudflareinsights"])')).toHaveCount(0);
+    // The only script on public pages is the header's theme toggle (FR-14, T-42);
+    // islands arrive at T-43 to T-45 with their own checks.
+    await expect(
+      page.locator('script[src]:not([src*="cloudflareinsights"]):not([src*="SiteHeader"])'),
+    ).toHaveCount(0);
   });
 });

@@ -4,6 +4,7 @@ import { RESUME_VARIANTS, type ResumeVariant } from '../../shared/schema.ts';
 import Base from '../layouts/Base.astro';
 import { getContent } from '../lib/content.ts';
 import ResumeDocument from './ResumeDocument.astro';
+import '../styles/resume-screen.css';
 import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
 
@@ -19,8 +20,8 @@ const versions = RESUME_VARIANTS.map((v) => content.getResume(v));
 
 <Base title={`Resume: ${model.fullName}, ${model.label}`} description={model.summary}>
   <SiteHeader siteName={profile.displayName} />
-  <main>
-    <nav aria-label="Resume versions" data-print-hidden>
+  <main id="main" class="wrap resume-page">
+    <nav class="versions" aria-label="Resume versions" data-print-hidden>
       <ul>
         {versions.map((v) => (
           <li>

@@ -55,7 +55,9 @@ test.describe('T-34 /privacy (FR-16, NFR-03)', () => {
 
   test('is linked from the footer and ships no JavaScript files', async ({ page }) => {
     await expect(page.locator('footer a[href="/privacy"]')).toHaveCount(1);
-    await expect(page.locator('script[src]:not([src*="cloudflareinsights"])')).toHaveCount(0);
+    await expect(
+      page.locator('script[src]:not([src*="cloudflareinsights"]):not([src*="SiteHeader"])'),
+    ).toHaveCount(0);
   });
 });
 

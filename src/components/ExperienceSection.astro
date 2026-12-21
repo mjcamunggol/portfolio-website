@@ -1,32 +1,77 @@
 ---
-import type { Content } from '../lib/content.ts';
+import type { ExperienceItem } from '../lib/content.ts';
 import Audiences from './Audiences.astro';
 
 interface Props {
-  experience: ReturnType<Content['getExperience']>;
+  experience: ExperienceItem[];
 }
 const { experience } = Astro.props;
 ---
 
-<section id="experience" aria-labelledby="experience-heading">
-  <h2 id="experience-heading">Experience</h2>
-  <ol>
+<section id="experience" class="panel" aria-labelledby="experience-heading">
+  <div class="panel-head">
+    <h2 id="experience-heading">Experience</h2>
+  </div>
+  <ol class="rows">
     {experience.map((e) => (
       <li>
-        <article data-audiences={e.audiences.join(' ')}>
-          <h3>{e.role}</h3>
-          <p>
-            {e.company} · {e.location}
-          </p>
-          <p>{e.period}</p>
-          <ul>
-            {e.bullets.map((b) => (
-              <li>{b}</li>
-            ))}
-          </ul>
-          <Audiences audiences={e.audiences} />
+        <article class="row" data-audiences={e.audiences.join(' ')}>
+          <div class="main">
+            <h3>{e.role}</h3>
+            <p class="where">
+              {e.company} · {e.location}
+            </p>
+            <ul class="bullets">
+              {e.bullets.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+          </div>
+          <div class="side">
+            <p class="meta">{e.period}</p>
+            <Audiences audiences={e.audiences} />
+          </div>
         </article>
       </li>
     ))}
   </ol>
 </section>
+
+<style>
+  .main {
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  .where {
+    color: var(--ink-muted);
+  }
+
+  .bullets {
+    display: grid;
+    gap: var(--s-2);
+    margin-top: var(--s-2);
+  }
+
+  .bullets li {
+    position: relative;
+    padding-left: var(--s-5);
+    max-width: var(--measure);
+  }
+
+  .bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0.25rem;
+    top: 0.7em;
+    width: 0.5rem;
+    height: 1px;
+    background: var(--ink-muted);
+  }
+
+  .side {
+    display: grid;
+    align-content: start;
+    gap: var(--s-2);
+  }
+</style>

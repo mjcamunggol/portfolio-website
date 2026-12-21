@@ -1,13 +1,13 @@
 ---
 /**
- * FR-02: the availability status. Shows the label only while `active`.
- * With `fallback`, an inactive status shows that text instead (the contact
- * section); without it, nothing renders (the intro), as in v1.
+ * FR-02: the availability status, as a service notice (DESIGN.md). Shows the
+ * label only while `active`, after the state word "Running". With `fallback`, an inactive status shows that
+ * text instead; without it, nothing renders.
  */
-import type { Profile } from '../lib/content.ts';
+import type { Availability } from '../lib/content.ts';
 
 interface Props {
-  availability: Profile['availability'];
+  availability: Availability;
   fallback?: string;
 }
 const { availability, fallback } = Astro.props;
@@ -15,7 +15,42 @@ const text = availability.active ? availability.label : fallback;
 ---
 
 {text !== undefined && (
-  <p data-availability data-active={String(availability.active)}>
-    {text}
+  <p class="status" data-active={String(availability.active)}>
+    <span class="dot" aria-hidden="true"></span>
+    {availability.active && <span class="state">Running</span>}
+    <span data-availability data-active={String(availability.active)}>
+      {text}
+    </span>
   </p>
 )}
+
+<style>
+  .status {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--s-3);
+    font-weight: 500;
+  }
+
+  .dot {
+    flex: none;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-top: 0.5em;
+    border-radius: 50%;
+    background: var(--ok);
+  }
+
+  .state {
+    font-weight: 700;
+    color: var(--ok);
+  }
+
+  [data-active='false'] .dot {
+    background: var(--ink-muted);
+  }
+
+  [data-active='false'] .state {
+    color: var(--ink-muted);
+  }
+</style>

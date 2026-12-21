@@ -1,0 +1,68 @@
+/*
+ * Design tokens: Railway timetable (DESIGN.md, T-41). Light is paper, dark is
+ * the same timetable at night. `data-theme` is set before first paint by the
+ * inline theme script (src/lib/theme.ts).
+ */
+:root {
+  --paper: #f3f0e8;
+  --sheet: #fbfaf6;
+  --ink: #17191c;
+  --ink-muted: #55585e;
+  --rule: #c9c3b5;
+  --line-eng: #b3301c;
+  --line-auto: #235a8c;
+  --ok: #1d6e3a;
+  --warn: #8a5a00;
+  --on-ink: #fbfaf6;
+
+  --font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --w-display: 75%;
+  --w-heading: 85%;
+
+  --fs-display: clamp(2.75rem, 1.6rem + 5.5vw, 5.75rem);
+  --fs-h1: clamp(2.25rem, 1.5rem + 3.5vw, 4rem);
+  --fs-h2: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  --fs-row: 1.125rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-label: 0.75rem;
+
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --container: min(100% - 2 * var(--gutter), 72rem);
+  --measure: 68ch;
+
+  --rule-heavy: 3px solid var(--ink);
+  --rule-thin: 1px solid var(--rule);
+  --radius-control: 4px;
+  --radius-float: 8px;
+  --shadow-float: 0 12px 32px -12px rgb(0 0 0 / 0.28), 0 2px 6px rgb(0 0 0 / 0.08);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 120ms;
+  --t-dialog: 200ms;
+  --t-route: 700ms;
+}
+
+:root[data-theme='dark'] {
+  --paper: #111316;
+  --sheet: #181b1f;
+  --ink: #ebe7de;
+  --ink-muted: #a3a39d;
+  --rule: #3a3d42;
+  --line-eng: #ff7a63;
+  --line-auto: #7fb1e6;
+  --ok: #5fc583;
+  --warn: #e3b04b;
+  --on-ink: #111316;
+  --shadow-float: 0 12px 32px -12px rgb(0 0 0 / 0.7), 0 2px 6px rgb(0 0 0 / 0.4);
+}

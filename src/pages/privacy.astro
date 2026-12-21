@@ -24,7 +24,7 @@ const site = profile.contact.website;
   description={`How ${site.replace(/^https:\/\//, '')} handles analytics, the chat assistant, contact messages and rate limiting.`}
 >
   <SiteHeader siteName={profile.displayName} />
-  <main>
+  <main id="main" class="wrap prose">
     <h1>Privacy policy</h1>
     <p>
       Effective <time datetime={EFFECTIVE_DATE}>{EFFECTIVE_DATE}</time>

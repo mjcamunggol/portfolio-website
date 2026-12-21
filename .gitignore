@@ -31,3 +31,4 @@ functions/_generated/
 playwright-report/
 test-results/
 .lighthouseci/
+.claude/launch.json

@@ -1,8 +1,8 @@
 ---
 /**
- * FR-01/FR-02: direct contact details. The phone shows only when
- * `showPhone` (content.ts drops it otherwise). The form island joins this
- * section at T-45; the email link is its no-JS fallback.
+ * FR-01/FR-02/FR-09: direct contact details plus the contact form island
+ * (the default slot, T-45). The phone shows only when `showPhone`
+ * (content.ts drops it otherwise). The email link is the no-JS fallback.
  */
 import type { Profile } from '../lib/content.ts';
 import Availability from './Availability.astro';
@@ -15,62 +15,111 @@ const { profile } = Astro.props;
 const { contact, socials, viberQr } = profile;
 ---
 
-<section id="contact" aria-labelledby="contact-heading">
-  <h2 id="contact-heading">Contact</h2>
-  <dl>
-    <div>
-      <dt>Availability</dt>
-      <dd>
-        <Availability
-          availability={profile.availability}
-          fallback="Reach out via the inquiry form for availability."
+<section id="contact" class="panel" aria-labelledby="contact-heading">
+  <div class="panel-head">
+    <h2 id="contact-heading">Contact</h2>
+  </div>
+  <div class="body">
+    <div class="details">
+      <dl>
+        <div>
+          <dt class="col-label">Availability</dt>
+          <dd>
+            <Availability
+              availability={profile.availability}
+              fallback="Reach out via the inquiry form for availability."
+            />
+          </dd>
+        </div>
+        <div>
+          <dt class="col-label">Email</dt>
+          <dd>
+            <a class="text-link" href={`mailto:${contact.email}`}>
+              {contact.email}
+            </a>
+          </dd>
+        </div>
+        {contact.phone && (
+          <div>
+            <dt class="col-label">Phone</dt>
+            <dd>{contact.phone}</dd>
+          </div>
+        )}
+        <div>
+          <dt class="col-label">Location</dt>
+          <dd>{profile.location}</dd>
+        </div>
+      </dl>
+      <ul class="inline-list channels" aria-label="Profiles and direct channels">
+        {socials.github && (
+          <li>
+            <a href={socials.github} rel="noopener noreferrer">
+              GitHub
+            </a>
+          </li>
+        )}
+        {socials.linkedin && (
+          <li>
+            <a href={socials.linkedin} rel="noopener noreferrer">
+              LinkedIn
+            </a>
+          </li>
+        )}
+        {socials.viber && (
+          <li>
+            <a href={socials.viber}>Viber</a>
+          </li>
+        )}
+      </ul>
+      {viberQr && (
+        <PublicImage
+          class="qr"
+          src={viberQr.src}
+          alt={viberQr.alt}
+          width={viberQr.width}
+          height={viberQr.height}
         />
-      </dd>
+      )}
     </div>
-    <div>
-      <dt>Email</dt>
-      <dd>
-        <a href={`mailto:${contact.email}`}>{contact.email}</a>
-      </dd>
+    <div class="form">
+      <slot />
     </div>
-    {contact.phone && (
-      <div>
-        <dt>Phone</dt>
-        <dd>{contact.phone}</dd>
-      </div>
-    )}
-    <div>
-      <dt>Location</dt>
-      <dd>{profile.location}</dd>
-    </div>
-  </dl>
-  <ul aria-label="Profiles and direct channels">
-    {socials.github && (
-      <li>
-        <a href={socials.github} rel="noopener noreferrer">
-          GitHub
-        </a>
-      </li>
-    )}
-    {socials.linkedin && (
-      <li>
-        <a href={socials.linkedin} rel="noopener noreferrer">
-          LinkedIn
-        </a>
-      </li>
-    )}
-    {socials.viber && (
-      <li>
-        <a href={socials.viber}>Viber</a>
-      </li>
-    )}
-  </ul>
-  {viberQr && (
-    <PublicImage
-      src={viberQr.src}
-      alt={viberQr.alt}
-      width={viberQr.width}
-      height={viberQr.height}
-    />
-  )}
+  </div>
 </section>
+
+<style>
+  .body {
+    display: grid;
+    gap: var(--s-7) var(--s-8);
+  }
+
+  @media (min-width: 56rem) {
+    .body {
+      grid-template-columns: 20rem minmax(0, 1fr);
+    }
+  }
+
+  dl {
+    display: grid;
+    gap: var(--s-4);
+  }
+
+  dd {
+    margin: var(--s-1) 0 0;
+  }
+
+  .channels {
+    margin-top: var(--s-5);
+    font-weight: 600;
+  }
+
+  .details :global(.qr) {
+    margin-top: var(--s-5);
+    width: 9rem;
+    border-radius: var(--radius-control);
+  }
+
+  .form:empty {
+    display: none;
+  }
+</style>

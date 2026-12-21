@@ -1,40 +1,98 @@
 ---
-import type { Content } from '../lib/content.ts';
+import type { SkillGroup, StackItem } from '../lib/content.ts';
 import Audiences from './Audiences.astro';
 import PublicImage from './PublicImage.astro';
 
 interface Props {
-  skills: ReturnType<Content['getSkills']>;
-  stack: ReturnType<Content['getStack']>;
+  skills: SkillGroup[];
+  stack: StackItem[];
 }
 const { skills, stack } = Astro.props;
 ---
 
-<section id="skills" aria-labelledby="skills-heading">
-  <h2 id="skills-heading">Skills</h2>
-  {skills.map((g) => (
-    <article data-audiences={g.audiences.join(' ')}>
-      <h3>{g.category}</h3>
-      {g.subtitle && <p>{g.subtitle}</p>}
-      <ul>
-        {g.items.map((item) => (
-          <li>{item}</li>
-        ))}
-      </ul>
-      <Audiences audiences={g.audiences} />
-    </article>
-  ))}
+<section id="skills" class="panel" aria-labelledby="skills-heading">
+  <div class="panel-head">
+    <h2 id="skills-heading">Skills</h2>
+  </div>
+  <ul class="rows">
+    {skills.map((g) => (
+      <li>
+        <article class="row" data-audiences={g.audiences.join(' ')}>
+          <div class="main">
+            <h3>{g.category}</h3>
+            {g.subtitle && <p class="meta">{g.subtitle}</p>}
+            <ul class="items">
+              {g.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <Audiences audiences={g.audiences} />
+        </article>
+      </li>
+    ))}
+  </ul>
   {stack.length > 0 && (
-    <>
-      <h3>Core stack</h3>
+    <div class="stack">
+      <h3 class="col-label">Core stack</h3>
       <ul>
         {stack.map((s) => (
           <li>
-            <PublicImage src={s.icon} alt="" />
+            <PublicImage src={s.icon} alt="" width={24} height={24} />
             {s.label}
           </li>
         ))}
       </ul>
-    </>
+    </div>
   )}
 </section>
+
+<style>
+  .main {
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  .items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    margin-top: var(--s-1);
+  }
+
+  .items li {
+    padding: 0.15rem var(--s-3);
+    border: var(--rule-thin);
+    border-radius: var(--radius-control);
+    font-size: var(--fs-small);
+    background: var(--sheet);
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3) var(--s-5);
+    margin-top: var(--s-5);
+  }
+
+  .stack ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3) var(--s-5);
+  }
+
+  .stack li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-weight: 600;
+    font-size: var(--fs-small);
+  }
+
+  .stack :global(img) {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+</style>

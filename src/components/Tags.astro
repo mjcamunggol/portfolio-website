@@ -6,7 +6,7 @@ const { tags } = Astro.props;
 ---
 
 {tags.length > 0 && (
-  <ul aria-label="Tags">
+  <ul class="tags" aria-label="Tags">
     {tags.map((t) => (
       <li>{t}</li>
     ))}

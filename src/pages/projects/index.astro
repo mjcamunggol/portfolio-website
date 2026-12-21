@@ -4,10 +4,9 @@
  * full and unfiltered; the filter island (T-43) reads the data-* attributes
  * and the ?category= / ?audience= parameters.
  */
-import Audiences from '../../components/Audiences.astro';
+import ProjectRow from '../../components/ProjectRow.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
-import Tags from '../../components/Tags.astro';
 import Base from '../../layouts/Base.astro';
 import { getContent } from '../../lib/content.ts';
 
@@ -21,28 +20,38 @@ const projects = content.getProjects();
   description={`Engineering and automation projects by ${profile.fullName}: ${content.getCategories().join(', ')}.`}
 >
   <SiteHeader siteName={profile.displayName} />
-  <main>
-    <h1>Projects</h1>
-    <ul>
+  <main id="main" class="wrap page">
+    <header class="page-head">
+      <h1>Projects</h1>
+      <p class="meta">
+        {projects.length} projects in {content.getCategories().length} categories, in order.
+      </p>
+    </header>
+    <div data-project-filters></div>
+    <ul class="rows" data-project-list>
       {projects.map((p) => (
         <li>
-          <article
-            data-project={p.slug}
-            data-category={p.category}
-            data-audiences={p.audiences.join(' ')}
-          >
-            <h2>
-              <a href={`/projects/${p.slug}`}>{p.title}</a>
-            </h2>
-            <p>{p.headline}</p>
-            <p>{p.category}</p>
-            <p>{p.summary}</p>
-            <Tags tags={p.tags} />
-            <Audiences audiences={p.audiences} />
-          </article>
+          <ProjectRow project={p} level={2} filterable />
         </li>
       ))}
     </ul>
   </main>
   <SiteFooter profile={profile} lastUpdated={content.lastUpdated} />
 </Base>
+
+<style>
+  .page {
+    padding-top: var(--s-7);
+  }
+
+  .page-head {
+    display: grid;
+    gap: var(--s-3);
+    padding-bottom: var(--s-5);
+    border-bottom: var(--rule-heavy);
+  }
+
+  .rows > li:first-child {
+    border-top: 0;
+  }
+</style>

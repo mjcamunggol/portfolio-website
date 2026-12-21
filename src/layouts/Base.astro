@@ -6,7 +6,9 @@
  * must be turned off with `analytics={false}` on Studio; it is also left out
  * whenever `PUBLIC_CF_ANALYTICS_TOKEN` is unset (local builds and tests).
  */
+import fontUrl from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import Seo from '../components/Seo.astro';
+import '../styles/global.css';
 import { getContent } from '../lib/content.ts';
 import { analyticsToken, type JsonLd } from '../lib/seo.ts';
 import { THEME_SCRIPT } from '../lib/theme.ts';
@@ -46,6 +48,7 @@ const token = analytics
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline data-theme-script set:html={THEME_SCRIPT} />
     <meta name="color-scheme" content="light dark" />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
     <Seo
       title={title}
       description={description}
@@ -69,6 +72,9 @@ const token = analytics
     )}
   </head>
   <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
     <slot />
   </body>
 </html>

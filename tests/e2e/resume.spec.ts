@@ -75,7 +75,9 @@ for (const variant of RESUME_VARIANTS) {
 
     test('ships no JavaScript files', async ({ page }) => {
       await page.goto(model.path);
-      await expect(page.locator('script[src]:not([src*="cloudflareinsights"])')).toHaveCount(0);
+      await expect(
+        page.locator('script[src]:not([src*="cloudflareinsights"]):not([src*="SiteHeader"])'),
+      ).toHaveCount(0);
     });
   });
 }

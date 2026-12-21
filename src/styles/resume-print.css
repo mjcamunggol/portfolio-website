@@ -1,7 +1,7 @@
 /*
  * T-33 / FR-07: print rules for /resume and /resume/va, so a browser print
  * and the CI PDF (T-53) fit on at most 2 A4 or Letter pages. Print only: the
- * screen design arrives with T-42.
+ * screen view is resume-screen.css (T-42).
  */
 @media print {
   @page {
@@ -55,6 +55,7 @@
 
   .resume ul {
     padding-left: 12pt;
+    list-style: disc;
   }
 
   .resume li + li {

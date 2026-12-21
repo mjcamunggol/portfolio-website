@@ -116,7 +116,9 @@ test.describe('T-32 /projects/<slug> detail pages without JS (FR-05, FR-15)', ()
   test('detail and index pages ship no JavaScript files', async ({ page }) => {
     for (const path of ['/projects', `/projects/${visible[0]?.slug ?? ''}`]) {
       await page.goto(path);
-      await expect(page.locator('script[src]:not([src*="cloudflareinsights"])')).toHaveCount(0);
+      await expect(
+        page.locator('script[src]:not([src*="cloudflareinsights"]):not([src*="SiteHeader"])'),
+      ).toHaveCount(0);
     }
   });
 });

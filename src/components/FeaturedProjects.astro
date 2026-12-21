@@ -1,39 +1,28 @@
 ---
 /** FR-04: featured projects, ordered by `order`, each linking to its page. */
 import type { Project } from '../lib/content.ts';
-import Audiences from './Audiences.astro';
+import ProjectRow from './ProjectRow.astro';
 
 interface Props {
   projects: Project[];
+  /** All visible projects, for the "All projects" count. */
+  total: number;
 }
-const { projects } = Astro.props;
+const { projects, total } = Astro.props;
 ---
 
-<section id="projects" aria-labelledby="projects-heading">
-  <h2 id="projects-heading">Featured projects</h2>
-  <ul>
+<section id="projects" class="panel" aria-labelledby="projects-heading">
+  <div class="panel-head">
+    <h2 id="projects-heading">Featured projects</h2>
+    <a class="text-link" href="/projects">
+      All projects ({total})
+    </a>
+  </div>
+  <ul class="rows">
     {projects.map((p) => (
       <li>
-        <article data-audiences={p.audiences.join(' ')}>
-          <h3>
-            <a href={`/projects/${p.slug}`}>{p.title}</a>
-          </h3>
-          <p>{p.headline}</p>
-          <p>{p.category}</p>
-          <p>{p.summary}</p>
-          {p.tags.length > 0 && (
-            <ul aria-label="Tags">
-              {p.tags.map((t) => (
-                <li>{t}</li>
-              ))}
-            </ul>
-          )}
-          <Audiences audiences={p.audiences} />
-        </article>
+        <ProjectRow project={p} />
       </li>
     ))}
   </ul>
-  <p>
-    <a href="/projects">All projects</a>
-  </p>
 </section>

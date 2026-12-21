@@ -16,6 +16,7 @@ import SkillsSection from '../components/SkillsSection.astro';
 import Base from '../layouts/Base.astro';
 import { getContent } from '../lib/content.ts';
 import { personJsonLd } from '../lib/seo.ts';
+import { AUDIENCES } from '../../shared/schema.ts';
 
 const content = await getContent();
 const profile = content.getProfile();
@@ -29,13 +30,22 @@ const site = Astro.site ?? new URL('https://mjcamunggol.com');
   jsonLd={personJsonLd(profile, content.getEducation(), site)}
 >
   <SiteHeader siteName={profile.displayName} />
-  <main>
-    <IntroSection profile={profile} />
+  <main id="main">
+    <IntroSection
+      profile={profile}
+      lines={AUDIENCES.map((audience) => ({
+        audience,
+        count: content.getProjects({ audience }).length,
+      }))}
+    />
     <AboutSection about={content.getAbout()} />
     <ExperienceSection experience={content.getExperience()} />
     <EducationSection education={content.getEducation()} />
     <SkillsSection skills={content.getSkills()} stack={content.getStack()} />
-    <FeaturedProjects projects={content.getProjects({ featured: true })} />
+    <FeaturedProjects
+      projects={content.getProjects({ featured: true })}
+      total={content.getProjects().length}
+    />
     <CertificationsSection certifications={content.getCertifications()} />
     <ContactSection profile={profile} />
   </main>

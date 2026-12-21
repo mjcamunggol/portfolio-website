@@ -8,7 +8,11 @@ export default defineConfig({
   site: 'https://mjcamunggol.com',
   output: 'static',
   trailingSlash: 'never',
-  build: { format: 'file' },
+  // Stylesheets and scripts ship as files, never inline, so the CSP needs no
+  // 'unsafe-inline' (NFR-04, T-54). The theme script is the one inline script,
+  // allowed by its hash.
+  build: { format: 'file', inlineStylesheets: 'never' },
+  vite: { build: { assetsInlineLimit: 0 } },
   integrations: [
     preact(),
     // FR-10 / FR-15: Studio never appears in the sitemap.
