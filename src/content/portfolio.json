@@ -8,7 +8,7 @@
     "shortTitle": "AI, Full-Stack & Embedded Systems",
     "location": "Imus City, Cavite, Philippines",
     "availability": {
-      "active": false,
+      "active": true,
       "label": "Open to Remote Work (WFH), Internships & Technical Projects"
     },
     "intro": {
@@ -269,6 +269,11 @@
         "github": "https://github.com/mjcamunggol/TheForts",
         "live": "https://theforts.pages.dev"
       },
+      "heroMedia": {
+        "kind": "image",
+        "src": "/media/img-2761.webp",
+        "alt": "The Forts Riverside Resort Platform"
+      },
       "overview": [
         "Private resorts frequently manage inquiries, reservation holds, down-payment proofs, and arrival coordination manually across chat threads—leading to double-booked dates and slow guest follow-ups.",
         "I designed and deployed a full-stack serverless booking and operations platform for The Forts Riverside Private Resort in Bustos, Bulacan, unifying guest self-service booking, automated hold expiration, staff operations, and AI-assisted inquiry support."
@@ -292,6 +297,49 @@
           "heading": "Business-Tailored AI Concierge",
           "body": [
             "Integrated a domain-grounded AI assistant to answer guest questions around check-in schedules, amenities, room tiers, and booking policies 24/7 while escalating custom event quotations cleanly."
+          ]
+        },
+        {
+          "heading": "Staff and Admin Pages",
+          "body": [
+            "Integrated admin account as the master control with acess to all operation sections and account management options. Staff accounts assumes limited acess with only the toggled sections by the admin account."
+          ],
+          "media": [
+            {
+              "kind": "image",
+              "src": "/media/forts-staff-sign-in.webp",
+              "alt": "Staff sign-in: a password step, then a 6-digit code sent by email"
+            },
+            {
+              "kind": "image",
+              "src": "/media/forts-staff-reservations.webp",
+              "alt": "Reservations tab: a month calendar of bookings beside the list of live reservations and event inquiries"
+            },
+            {
+              "kind": "image",
+              "src": "/media/forts-staff-booking-details.webp",
+              "alt": "One reservation opened: guest and stay details, payments, staff notes and the activity log"
+            },
+            {
+              "kind": "image",
+              "src": "/media/forts-staff-gatepass-scan.webp",
+              "alt": "Gatepass on a phone, ready to scan a guest's QR code"
+            },
+            {
+              "kind": "image",
+              "src": "/media/forts-staff-gatepass-valid.webp",
+              "alt": "Gatepass result on a phone: the booking is valid, with the balance to collect and a headcount to admit"
+            },
+            {
+              "kind": "image",
+              "src": "/media/forts-staff-new-booking.webp",
+              "alt": "Create Booking form for walk-in, phone and Facebook bookings"
+            },
+            {
+              "kind": "image",
+              "src": "/media/forts-staff-users-roles.webp",
+              "alt": "Users and Roles: staff accounts, and the permissions each role turns on"
+            }
           ]
         }
       ]

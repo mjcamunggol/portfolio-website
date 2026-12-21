@@ -21,7 +21,7 @@ import {
 import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PortfolioSchema, collectPublicPaths } from '../shared/schema.ts';
-import { toPublicPath } from './migrate-v1.ts';
+import { derivedMedia, toPublicPath } from './migrate-v1.ts';
 
 const LEGACY = 'legacy';
 const PUBLIC = 'public';
@@ -55,9 +55,18 @@ export function findUnreferenced(plan: PlannedFile[], referenced: Iterable<strin
   return plan.filter((f) => !refs.has(f.to));
 }
 
-/** Referenced paths that no planned file provides. */
-export function findMissing(plan: PlannedFile[], referenced: Iterable<string>): string[] {
+/**
+ * Referenced paths that no planned file provides. A file in `derived` (v2 path →
+ * v1 path) counts as provided when the v1 file it was made from is in the plan.
+ */
+export function findMissing(
+  plan: PlannedFile[],
+  referenced: Iterable<string>,
+  derived: ReadonlyMap<string, string> = new Map(),
+): string[] {
   const provided = new Set(plan.map((f) => f.to));
+  const sources = new Set(plan.map((f) => f.from));
+  for (const [to, from] of derived) if (sources.has(from)) provided.add(to);
   return [...new Set(referenced)].filter((p) => !provided.has(p)).sort();
 }
 
@@ -65,13 +74,17 @@ export function renderReport(
   unreferenced: PlannedFile[],
   referenced: Iterable<string>,
   legacyRefs: Map<string, string[]>,
+  derived: ReadonlyMap<string, string> = new Map(),
 ): string {
   const refs = new Set(referenced);
   const rows = unreferenced.map((f) => {
     const usedBy = legacyRefs.get(f.from);
+    const made = [...derived].filter(([to, from]) => from === f.from && refs.has(to));
     const note = usedBy
       ? `Used by v1 ${usedBy.join(', ')} (site asset: wire up in T-30)`
-      : siblingNote(f.to, refs);
+      : made.length
+        ? `Source of ${made.map(([to]) => `\`${to}\``).join(', ')}, which ${made.length === 1 ? 'is' : 'are'} used`
+        : siblingNote(f.to, refs);
     return `| \`${f.from}\` | \`${f.to}\` | ${note} |`;
   });
   return [
@@ -127,7 +140,8 @@ function main(): void {
 
   const content = PortfolioSchema.parse(JSON.parse(readFileSync(CONTENT, 'utf8')));
   const referenced = collectPublicPaths(content);
-  const missing = findMissing(plan, referenced);
+  const derived = derivedMedia();
+  const missing = findMissing(plan, referenced, derived);
   if (missing.length) {
     console.error(`Content references media no v1 file provides:\n  ${missing.join('\n  ')}`);
     process.exit(1);
@@ -138,6 +152,7 @@ function main(): void {
     unreferenced,
     referenced,
     legacyReferences(unreferenced.map((f) => f.from)),
+    derived,
   );
   const target = (f: PlannedFile) => join(PUBLIC, ...f.to.split(posix.sep).filter(Boolean));
 

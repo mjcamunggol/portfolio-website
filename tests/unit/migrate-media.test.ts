@@ -29,6 +29,17 @@ describe('T-12 media move', () => {
     expect(findMissing(plan, refs)).toEqual(['/media/gone.webp']);
   });
 
+  it('counts a file made from a v1 file as provided, only while that file exists', () => {
+    const plan = planMediaMove(['pictures/Shots.pdf']);
+    const derived = new Map([['/media/shot-1.webp', 'pictures/Shots.pdf']]);
+    expect(findMissing(plan, ['/media/shot-1.webp'], derived)).toEqual([]);
+    expect(findMissing(planMediaMove([]), ['/media/shot-1.webp'], derived)).toEqual([
+      '/media/shot-1.webp',
+    ]);
+    const report = renderReport(plan, ['/media/shot-1.webp'], new Map(), derived);
+    expect(report).toContain('Source of `/media/shot-1.webp`, which is used');
+  });
+
   it('explains why each unreferenced file is kept', () => {
     const plan = planMediaMove(['pictures/a.png', 'pictures/b.png', 'pictures/icon.png']);
     const report = renderReport(

@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { PortfolioSchema, collectPublicPaths, type Portfolio } from '../../shared/schema.ts';
 import {
+  derivedMedia,
   kebabFileName,
   migrateV1,
   serialize,
@@ -129,7 +130,40 @@ describe.skipIf(!hasLegacy)('T-11 migration of the real v1 data', () => {
           .map((f) => toPublicPath(`${dir}/${f.name}`)),
       ),
     );
+    // Files made from a v1 file (derivedMedia) count when that v1 file exists.
+    for (const [to, from] of derivedMedia()) {
+      if (existsSync(`legacy/${from}`)) available.add(to);
+    }
     const missing = collectPublicPaths(v2).filter((p) => !available.has(p));
     expect(missing).toEqual([]);
+  });
+});
+
+describe('T-11 media v2 cannot show as uploaded (main, 2026-12-05)', () => {
+  const v1 = JSON.parse(readFileSync(V1_PATH, 'utf8')) as V1Portfolio;
+  const forts = PortfolioSchema.parse(migrateV1(v1)).projects.find(
+    (p) => p.id === 'the-forts-resort',
+  );
+
+  it('shows the hero JPEG as a webp, keeping its alt text', () => {
+    expect(forts?.heroMedia).toEqual({
+      kind: 'image',
+      src: '/media/img-2761.webp',
+      alt: 'The Forts Riverside Resort Platform',
+    });
+  });
+
+  it('turns the staff dashboard PDF into its seven screenshots, each with its own alt', () => {
+    const media = forts?.sections.find((s) => s.heading === 'Staff and Admin Pages')?.media ?? [];
+    expect(media).toHaveLength(7);
+    expect(media.every((m) => m.kind === 'image' && m.src.endsWith('.webp'))).toBe(true);
+    expect(new Set(media.map((m) => m.alt)).size).toBe(7);
+  });
+
+  it('ships every derived file, and each comes from a v1 file that exists', () => {
+    for (const [to, from] of derivedMedia()) {
+      expect(existsSync(`public${to}`), to).toBe(true);
+      expect(existsSync(`legacy/${from}`), from).toBe(true);
+    }
   });
 });

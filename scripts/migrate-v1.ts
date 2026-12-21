@@ -177,7 +177,65 @@ export function toPublicPath(v1Path: string): string {
 
 const VIDEO_EXT = /\.(mp4|webm|mov)$/i;
 
+/**
+ * v1 assets v2 cannot show as they are, uploaded on main on 2026-12-05 (after
+ * T-12) and brought in when v2 merged main: a 2746 px JPEG, shown as a 1600 px
+ * webp, and a PDF of seven screenshots, which v1 put in an <img> (so it never
+ * displayed). Each screenshot is a webp of its own. The webp files were made
+ * once from the originals in legacy/pictures (sharp, quality 80; 1600 px wide,
+ * 900 px for phone screens).
+ */
+const REPLACED_MEDIA: Record<string, (m: V1Media) => Media[]> = {
+  'pictures/IMG_2761.jpeg': (m) => [{ kind: 'image', src: '/media/img-2761.webp', alt: m.alt }],
+  'pictures/The Forts staff dashboard.pdf': () =>
+    (
+      [
+        [
+          'forts-staff-sign-in',
+          'Staff sign-in: a password step, then a 6-digit code sent by email',
+        ],
+        [
+          'forts-staff-reservations',
+          'Reservations tab: a month calendar of bookings beside the list of live reservations and event inquiries',
+        ],
+        [
+          'forts-staff-booking-details',
+          'One reservation opened: guest and stay details, payments, staff notes and the activity log',
+        ],
+        ['forts-staff-gatepass-scan', "Gatepass on a phone, ready to scan a guest's QR code"],
+        [
+          'forts-staff-gatepass-valid',
+          'Gatepass result on a phone: the booking is valid, with the balance to collect and a headcount to admit',
+        ],
+        ['forts-staff-new-booking', 'Create Booking form for walk-in, phone and Facebook bookings'],
+        [
+          'forts-staff-users-roles',
+          'Users and Roles: staff accounts, and the permissions each role turns on',
+        ],
+      ] as const
+    ).map(([file, alt]): Media => ({ kind: 'image', src: `/media/${file}.webp`, alt })),
+};
+
+/** Public files made from a v1 file rather than copied: v2 path → v1 path (for T-12). */
+export function derivedMedia(): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const [from, replace] of Object.entries(REPLACED_MEDIA)) {
+    for (const m of replace({ src: from, alt: '' })) out.set(m.src, from);
+  }
+  return out;
+}
+
+function toMediaList(m: V1Media): Media[] {
+  const replace = REPLACED_MEDIA[m.src.replace(/^\.\//, '')];
+  return replace ? replace(m) : [toMedia(m)];
+}
+
 function toMedia(m: V1Media): Media {
+  if (REPLACED_MEDIA[m.src.replace(/^\.\//, '')]) {
+    const [only, ...rest] = toMediaList(m);
+    if (!only || rest.length > 0) throw new Error(`${m.src} is not a single image.`);
+    return only;
+  }
   return {
     kind: VIDEO_EXT.test(m.src) ? 'video' : 'image',
     src: toPublicPath(m.src),
@@ -279,7 +337,7 @@ export function migrateV1(v1: V1Portfolio): unknown {
       sections: pr.sections.map((s) => ({
         heading: s.heading,
         body: s.body,
-        ...(s.media?.length ? { media: s.media.map(toMedia) } : {}),
+        ...(s.media?.length ? { media: s.media.flatMap(toMediaList) } : {}),
       })),
     })),
     certifications: v1.certifications.map((c) => ({

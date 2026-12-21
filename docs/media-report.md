@@ -11,7 +11,9 @@ deleted (PRD §5). Delete one only after checking nothing references it (AGENTS.
 | `pictures/2026-03-26-14-24-15.png` | `/media/2026-03-26-14-24-15.png` | Original of `/media/2026-03-26-14-24-15.webp`, which is used |
 | `pictures/2026-03-26-14-30-20.png` | `/media/2026-03-26-14-30-20.png` | Original of `/media/2026-03-26-14-30-20.webp`, which is used |
 | `pictures/2026-03-26-15-32-13.png` | `/media/2026-03-26-15-32-13.png` | Original of `/media/2026-03-26-15-32-13.webp`, which is used |
+| `pictures/IMG_2761.jpeg` | `/media/img-2761.jpeg` | Source of `/media/img-2761.webp`, which is used |
 | `pictures/MC.png` | `/media/mc.png` | Not referenced by v2 content or v1 pages |
+| `pictures/The Forts staff dashboard.pdf` | `/media/the-forts-staff-dashboard.pdf` | Source of `/media/forts-staff-sign-in.webp`, `/media/forts-staff-reservations.webp`, `/media/forts-staff-booking-details.webp`, `/media/forts-staff-gatepass-scan.webp`, `/media/forts-staff-gatepass-valid.webp`, `/media/forts-staff-new-booking.webp`, `/media/forts-staff-users-roles.webp`, which are used |
 | `pictures/ai_formatted_notes.png` | `/media/ai-formatted-notes.png` | Original of `/media/ai-formatted-notes.webp`, which is used |
 | `pictures/apple-touch-icon.png` | `/media/apple-touch-icon.png` | Used by v1 `index.html`, `privacy.html`, `project.html` (site asset: wire up in T-30) |
 | `pictures/favicon-64.png` | `/media/favicon-64.png` | Used by v1 `404.html`, `index.html`, `privacy.html`, `project.html`, `resume.html`, `studio.html` (site asset: wire up in T-30) |

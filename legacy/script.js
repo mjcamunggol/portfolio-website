@@ -135,7 +135,7 @@ window.siteLayoutReady
           if (profile.socials.viber) {
             items.push(`<a href="${escapeHtml(profile.socials.viber)}" class="social-link">Viber</a>`);
           }
-          items.push(`<a href="./resume.html" class="social-link">2-Page Resume &rarr;</a>`);
+          items.push(`<a href="./resume.html" class="social-link">Resume &rarr;</a>`);
           socialWrap.innerHTML = items.join('');
         }
       }
