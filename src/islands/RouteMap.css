@@ -148,11 +148,11 @@
   }
 }
 
-/* Wide: the board sits between the lines (map y 49–191, x 340–660). */
+/* Wide: the board sits between the lines (map y 49–191, x 305–695, clear of the bends). */
 @media (min-width: 56rem) {
   .route-board {
     position: absolute;
-    inset: 20.5% 33.5%;
+    inset: 20.5% 30.5%;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -176,10 +176,10 @@
   }
 }
 
-@media (min-width: 56rem) and (max-width: 71.99rem) {
+@media (min-width: 72rem) {
   .route-board-summary {
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
   }
 }
 

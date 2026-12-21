@@ -10,6 +10,42 @@ import {
 } from '../../scripts/migrate-v1.ts';
 
 const V1_PATH = 'legacy/data/portfolio-data.json';
+
+/** The fields listed in the signed-off T-48 copy edits, e.g. `projects.foodlink.summary`. */
+function signedOffCopyPaths(): string[] {
+  const doc = readFileSync('docs/t48-copy-edits.md', 'utf8');
+  return [...doc.matchAll(/^## \d+\. `([^`]+)`/gm)].map((m) => m[1] ?? '');
+}
+
+/** Step into `key`: an object key, an array index, or an item's `slug` / `id`. */
+function step(node: unknown, key: string): unknown {
+  if (Array.isArray(node)) {
+    if (/^\d+$/.test(key)) return node[Number(key)];
+    return node.find(
+      (item: unknown) =>
+        typeof item === 'object' &&
+        item !== null &&
+        ((item as { slug?: unknown }).slug === key || (item as { id?: unknown }).id === key),
+    );
+  }
+  return typeof node === 'object' && node !== null
+    ? (node as Record<string, unknown>)[key]
+    : undefined;
+}
+
+function getAt(root: unknown, path: string): unknown {
+  return path.split('.').reduce(step, root);
+}
+
+function setAt(root: unknown, path: string, value: unknown): void {
+  const keys = path.split('.');
+  const last = keys.pop() ?? '';
+  const parent = keys.reduce(step, root);
+  if (Array.isArray(parent)) parent[Number(last)] = value;
+  else if (typeof parent === 'object' && parent !== null) {
+    (parent as Record<string, unknown>)[last] = value;
+  }
+}
 const hasLegacy = existsSync(V1_PATH);
 
 describe('T-11 path mapping', () => {
@@ -50,8 +86,17 @@ describe.skipIf(!hasLegacy)('T-11 migration of the real v1 data', () => {
     expect(parsed?.success).toBe(true);
   });
 
-  it('matches the committed src/content/portfolio.json byte for byte', () => {
-    expect(readFileSync('src/content/portfolio.json', 'utf8')).toBe(serialize(v2));
+  it('matches the committed src/content/portfolio.json byte for byte, apart from signed-off copy edits', () => {
+    // T-48: copy the owner signed off in docs/t48-copy-edits.md may differ from
+    // the migration; every other byte must still match it.
+    const committed = JSON.parse(readFileSync('src/content/portfolio.json', 'utf8')) as unknown;
+    const expected = structuredClone(v2) as unknown;
+    for (const path of signedOffCopyPaths()) {
+      setAt(expected, path, getAt(committed, path));
+    }
+    expect(readFileSync('src/content/portfolio.json', 'utf8')).toBe(
+      serialize(expected as Portfolio),
+    );
   });
 
   it('keeps every collection complete', () => {

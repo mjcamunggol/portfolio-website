@@ -12,9 +12,9 @@
       "label": "Open to Remote Work (WFH), Internships & Technical Projects"
     },
     "intro": {
-      "eyebrow": "// computer engineering undergraduate · mapúa university",
+      "eyebrow": "Computer engineering undergraduate, Mapúa University",
       "headline": "Building Intelligent Systems",
-      "subtitle": "AI & Computer Vision · Full-Stack Web · FPGA & Embedded Hardware — crafting practical digital and physical solutions remotely from the Philippines.",
+      "subtitle": "AI and computer vision, full-stack web, and FPGA and embedded hardware. Practical systems, built remotely from the Philippines.",
       "ctas": [
         {
           "label": "View Work",
@@ -50,8 +50,8 @@
   "about": {
     "title": "Who I am",
     "paragraphs": [
-      "I'm a Computer Engineering undergraduate at Mapúa University (UOx — fully online) focused on AI & workflow automation, full-stack web development, and embedded hardware systems. With three years of prior coursework in Architecture, I approach engineering with strong spatial and systems thinking—from designing living spaces and diagnosing electronics to building dependable software for everyday operations.",
-      "Completing my degree remotely has shaped a disciplined, self-directed work-from-home workflow. Whether training quantized computer vision models for edge hardware, shipping serverless full-stack web platforms, or automating multi-channel operational workflows, I build accessible technology grounded in real-world utility."
+      "I study Computer Engineering at Mapúa University (UOx, fully online) and work across AI and workflow automation, full-stack web, and embedded hardware. Three years of Architecture coursework taught me to think in spaces and systems, from living spaces to electronics to software.",
+      "Studying remotely built a disciplined, self-directed way of working from home. I train quantized vision models for edge hardware, ship serverless web platforms and automate multi-channel workflows. What I build has to be useful in real life."
     ],
     "currentlyExploring": "Edge AI deployment on microcontrollers, serverless cloud architectures on Cloudflare, and end-to-end AI workflow automation.",
     "badges": [
@@ -113,9 +113,9 @@
       "location": "Pasay, Manila",
       "period": "2024",
       "bullets": [
-        "Managed high-volume customer inquiries across phone, live chat, and email channels while maintaining clarity, professionalism, and fast response times.",
+        "Handled high-volume customer inquiries by phone, live chat and email, with clear, professional and fast replies.",
         "Guided clients through product and service offerings while resolving account issues and de-escalating concerns using Microsoft Teams.",
-        "Logged, categorized, and tracked client feedback in internal systems, collaborating with cross-functional teams to resolve operational bottlenecks."
+        "Logged, categorized and tracked client feedback in internal systems, and worked with other teams to clear operational bottlenecks."
       ],
       "audiences": [
         "automation"
@@ -249,14 +249,14 @@
       "visible": true,
       "featured": true,
       "title": "The Forts Riverside Resort Platform",
-      "headline": "The Forts Riverside: Serverless Booking, Guest Tracker & Operations Platform",
+      "headline": "The Forts Riverside: serverless booking, guest tracker and operations",
       "category": "Web & Cloud",
       "audiences": [
         "engineering",
         "automation"
       ],
       "role": "Full-Stack Developer",
-      "summary": "Production serverless resort booking and facility operations platform for a private resort in Bustos, Bulacan—featuring real-time date availability, QR gate passes, AI guest support, and automated transactional emails.",
+      "summary": "Takes bookings and runs operations for a private resort in Bustos, Bulacan: live date availability, QR gate passes, AI guest support and automatic emails.",
       "resumeSummary": "Built and deployed a serverless resort booking and operations platform using React, Cloudflare Pages Functions, Cloudflare D1 (SQL), webhook integrations, scheduled Cron Workers, and AI chat support.",
       "tags": [
         "React",
@@ -303,14 +303,14 @@
       "visible": true,
       "featured": true,
       "title": "Tindahan POS System",
-      "headline": "Tindahan POS: A Cloud-Synced Retail Engine Built for Local Sari-Sari Stores",
+      "headline": "Tindahan POS: a cloud-synced retail engine for sari-sari stores",
       "category": "Web & Cloud",
       "audiences": [
         "engineering",
         "automation"
       ],
       "role": "Solo Full-Stack Developer",
-      "summary": "An offline-first Progressive Web App automating pack-to-piece (tingi) conversions, FIFO/FEFO price protection, and proportional credit (utang) tracking for Philippine micro-retailers.",
+      "summary": "Offline-first PWA that handles pack-to-piece (tingi) sales, FIFO/FEFO price protection and utang tracking for Philippine micro-retailers.",
       "resumeSummary": "Architected an offline-first React & Vite PWA with camera barcode scanning, pack-to-piece (tingi) pricing, FIFO/FEFO batch tracking, and concurrent Google Apps Script LockService cloud sync.",
       "tags": [
         "React",
@@ -392,7 +392,7 @@
       "visible": true,
       "featured": true,
       "title": "Edge Hardware Defect Detection",
-      "headline": "From Heavy to Featherweight: Building an Edge-Optimized Defect Detector",
+      "headline": "From heavy to featherweight: an edge-optimized defect detector",
       "category": "AI & Automation",
       "audiences": [
         "engineering",
@@ -491,7 +491,7 @@
         "automation"
       ],
       "role": "Python & AI Automation Developer",
-      "summary": "An always-on-top Python desktop utility that captures internal WASAPI loopback audio and periodic screen OCR simultaneously, structuring raw transcripts into study guides via the Gemini API.",
+      "summary": "Turns lectures and meetings into study guides: captures WASAPI loopback audio and periodic screen OCR, then structures the transcript with the Gemini API.",
       "resumeSummary": "Built a multi-threaded Python desktop utility combining WASAPI internal audio loopback, multi-monitor Tesseract OCR screen capture, and the Gemini API to generate structured meeting and lecture summaries.",
       "tags": [
         "Python",
@@ -550,13 +550,13 @@
       "visible": true,
       "featured": true,
       "title": "Hexadecimal 7-Segment Decoder Design",
-      "headline": "The No-Spaghetti Breadboard: Custom 7400-Series TTL Hexadecimal Decoder",
+      "headline": "The no-spaghetti breadboard: a custom 7400-series TTL hex decoder",
       "category": "Hardware & FPGA",
       "audiences": [
         "engineering"
       ],
       "role": "Digital Hardware Designer",
-      "summary": "Custom 4-bit binary-to-hexadecimal (0–F) 7-segment decoder synthesized from Karnaugh-map SOP equations and built across three breadboards with cascaded 7400-series TTL gates and strict Manhattan routing.",
+      "summary": "A 4-bit binary-to-hex (0–F) 7-segment decoder from Karnaugh-map SOP equations, built on three breadboards with 7400-series TTL gates and Manhattan routing.",
       "resumeSummary": "Designed a custom 4-bit hexadecimal (0–F) to 7-segment decoder using K-map optimized SOP equations, physically implemented across three breadboards with cascaded 7400-series logic gates and Manhattan routing.",
       "tags": [
         "Digital Logic",
@@ -616,7 +616,7 @@
         "engineering"
       ],
       "role": "FPGA / Digital Logic Student Engineer",
-      "summary": "Designed, synthesized, and hardware-verified combinational and sequential digital logic circuits—including multiplexers, decoders, counters, and a 4-bit Arithmetic Logic Unit—on a Tang Nano 9K FPGA.",
+      "summary": "Multiplexers, decoders, counters and a 4-bit ALU, designed, synthesized and verified on real hardware: a Tang Nano 9K FPGA.",
       "resumeSummary": "Designed, synthesized, and hardware-tested multiplexers, decoders, counters, and a 4-bit ALU using both Verilog and VHDL on a Tang Nano 9K FPGA development board.",
       "tags": [
         "Verilog",
@@ -694,7 +694,7 @@
         "automation"
       ],
       "role": "Full-Stack Developer",
-      "summary": "Full-stack donation coordination platform connecting surplus food donors with community beneficiaries in the Philippines to reduce food waste and support local food security.",
+      "summary": "Connects surplus food donors with community beneficiaries in the Philippines, to cut food waste and support local food security.",
       "resumeSummary": "Developed a full-stack donation platform using Flutter, PHP, MySQL, Bootstrap, and jQuery connecting surplus food donors with local beneficiaries to reduce community food waste.",
       "tags": [
         "Flutter",
