@@ -1,0 +1,164 @@
+# T-03 / T-55, architecture §5.6: every gate runs on every push to main and
+# every pull request; nothing deploys unless all of them pass.
+#
+#   verify → typecheck, lint, check:data, check:facts, format, unit tests
+#   build  → the tested build (no PUBLIC_* keys, so e2e sees no Turnstile
+#            widget and no analytics beacon) → artifact
+#   e2e    → resume PDFs into dist (T-53), then Playwright on the Pages runtime
+#            (smoke, no-JS, redirects, headers, CSP, axe, PDFs)
+#   lhci   → Lighthouse, ≥ 0.90 in every category (T-52)
+#   deploy → rebuilds the same commit with the public build variables and
+#            deploys it: a pull request to its preview branch, main to
+#            production (only once the repository variable
+#            DEPLOY_PRODUCTION is 'true', set at T-61).
+#
+# Owner setup (T-04, T-61), never in this file:
+#   secrets:   CLOUDFLARE_API_TOKEN (Pages: Edit), CLOUDFLARE_ACCOUNT_ID
+#   variables: PUBLIC_TURNSTILE_SITE_KEY, PUBLIC_CF_ANALYTICS_TOKEN (public by
+#              design), DEPLOY_PRODUCTION
+# The Pages project name and the KV binding come from wrangler.toml.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NODE_VERSION: '22'
+  WRANGLER_SEND_METRICS: 'false'
+  ASTRO_TELEMETRY_DISABLED: '1'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run check:data
+      - run: npm run check:facts
+      - run: npm test
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          # Both paths keep their place under the repo root.
+          path: |
+            dist/
+            functions/_generated/
+          if-no-files-found: error
+          retention-days: 7
+
+  e2e:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+      - run: npx playwright install --with-deps chromium
+      - name: Resume PDFs (T-53, fails above 2 pages)
+        run: npm run resume:pdf
+      - run: npm run test:e2e
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7
+
+  lhci:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+      - run: npm run lhci
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          retention-days: 7
+
+  deploy:
+    needs: [verify, e2e, lhci]
+    # Pull requests from forks get no secrets, so they stop at the gates.
+    if: >-
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository) ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+       vars.DEPLOY_PRODUCTION == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: ${{ github.event_name == 'push' && 'production' || 'preview' }}
+    concurrency:
+      group: deploy-${{ github.event_name == 'push' && 'production' || github.head_ref }}
+      cancel-in-progress: false
+    env:
+      PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
+      PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.PUBLIC_CF_ANALYTICS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Fail closed without the public build keys
+        run: |
+          test -n "$PUBLIC_TURNSTILE_SITE_KEY" || { echo "::error::PUBLIC_TURNSTILE_SITE_KEY is not set"; exit 1; }
+          test -n "$PUBLIC_CF_ANALYTICS_TOKEN" || { echo "::error::PUBLIC_CF_ANALYTICS_TOKEN is not set"; exit 1; }
+      # Same commit and content as the tested build; only the two public keys differ.
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run resume:pdf
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BRANCH: ${{ github.event_name == 'push' && 'main' || github.head_ref }}
+        run: npx wrangler pages deploy dist --branch "$BRANCH" --commit-hash "$GITHUB_SHA"

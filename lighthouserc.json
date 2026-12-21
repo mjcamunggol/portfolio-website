@@ -6,7 +6,7 @@
       "startServerReadyTimeout": 60000,
       "url": [
         "http://localhost:4322/",
-        "http://localhost:4322/projects/foodlink",
+        "http://localhost:4322/projects/tindahan-pos",
         "http://localhost:4322/resume"
       ],
       "numberOfRuns": 3
