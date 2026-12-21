@@ -86,7 +86,7 @@ Working mode: solo owner plus AI agents. Each task is small enough for one PR. T
 | ID | Task | Deps | Refs |
 |---|---|---|---|
 | T-50 | Playwright e2e: smoke on all routes, no-JS content check, filters, chat (mocked API), contact (mocked), Studio flow (mocked GitHub) **Done 2026-12-21:** e2e now runs on `wrangler pages dev dist`, with a fresh local KV per run and only test bindings (`tests/fixtures/e2e-env.ts`): external secrets are bound empty, which overrides any local `.dev.vars`, so no run can reach Gemini, Gmail, Turnstile or GitHub. New `pages-runtime.spec.ts` covers every `_redirects` row, the `?slug=` Function, `_headers`, the API guards and fail-closed 503s, and a real Studio sign-in on local KV. 3 workers and 10 s expects, because the local runtime takes about 0.3 s per request. | T-43 to T-46 | T-TEST-04 |
-| T-51 | axe-core in Playwright on every public route, in both themes | T-42 | NFR-02 |
+| T-51 | axe-core in Playwright on every public route, in both themes **Done 2026-12-21:** `tests/e2e/a11y.spec.ts`, WCAG 2.2 AA tags, zero serious or critical on every route (home, project index, every visible project, both resumes, privacy, 404) in light and dark, plus the open chat dialog, the contact section and `/studio`. Axe runs once animations settle. | T-42 | NFR-02 |
 | T-52 | Lighthouse CI (`lighthouserc.json`: mobile, assertions ≥ 0.9 in all categories, a JS budget of 50 KB on `/`) | T-42 | NFR-01 |
 | T-53 | `scripts/generate-resume-pdf.ts` in the e2e job, writing `dist/resume/*.pdf`, with a page-count check (≤ 2) | T-33 | FR-07, ADR-08 |
 | T-54 | Turn the CSP from `Report-Only` to enforcing, and fix any violations | T-29, T-42 to T-47 | NFR-04 |
