@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { themeScriptHash } from '../../src/lib/theme.ts';
 
 type Rules = Map<string, Map<string, string>>;
 
@@ -36,13 +37,14 @@ function directives(csp: string): Map<string, string[]> {
   return map;
 }
 
-/** SRS §6.2. The inline theme script hash joins script-src at T-30. */
+/** SRS §6.2, with the hash of the inline theme script (T-30). */
 const CSP: Record<string, string[]> = {
   'default-src': ["'self'"],
   'script-src': [
     "'self'",
     'https://challenges.cloudflare.com',
     'https://static.cloudflareinsights.com',
+    themeScriptHash(),
   ],
   'connect-src': ["'self'", 'https://cloudflareinsights.com'],
   'frame-src': ['https://challenges.cloudflare.com'],

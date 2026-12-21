@@ -2,11 +2,19 @@
 // Scaffold placeholder (T-01). Real sections are wired to data in T-31.
 import Base from '../layouts/Base.astro';
 import { getContent } from '../lib/content.ts';
+import { personJsonLd } from '../lib/seo.ts';
 
-const profile = (await getContent()).getProfile();
+const content = await getContent();
+const profile = content.getProfile();
+const site = Astro.site ?? new URL('https://mjcamunggol.com');
 ---
 
-<Base title={profile.fullName} description={`Portfolio of ${profile.fullName} — v2 in progress.`}>
+<Base
+  title={`${profile.displayName}: ${profile.title}`}
+  description={profile.intro.subtitle}
+  ogType="profile"
+  jsonLd={personJsonLd(profile, content.getEducation(), site)}
+>
   <main>
     <h1>{profile.fullName}</h1>
     <p>Portfolio v2 is under construction.</p>
