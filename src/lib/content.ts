@@ -13,8 +13,26 @@ import type { Audience, Portfolio, ResumeVariant } from '../../shared/schema.ts'
 import { selectResume, type ResumeModel } from './resume.ts';
 
 type Data = Portfolio;
+
+// ── Component prop contract (T-40, frozen with tag schema-v2.0) ───────────────
+// Components receive exactly these shapes as props. Changing one is a contract
+// change: update docs/design-handoff.md in the same PR.
+export type { Audience, Media, ResumeVariant } from '../../shared/schema.ts';
+export type { ResumeModel, ResumeProject } from './resume.ts';
 export type Project = Data['projects'][number];
+export type ProjectSection = Project['sections'][number];
+export type ProjectLinks = Project['links'];
+/** Public profile: `contact.phone` only when `showPhone` is true. */
 export type Profile = Data['profile'];
+export type Availability = Profile['availability'];
+export type Intro = Profile['intro'];
+export type Socials = Profile['socials'];
+export type About = Data['about'];
+export type EducationItem = Data['education'][number];
+export type ExperienceItem = Data['experience'][number];
+export type StackItem = Data['stack'][number];
+export type SkillGroup = Data['skills'][number];
+export type Certification = Data['certifications'][number];
 
 export interface ProjectFilter {
   audience?: Audience;
