@@ -1,0 +1,37 @@
+---
+/** The page around one resume variant: site chrome plus a variant switch (hidden in print). */
+import { RESUME_VARIANTS, type ResumeVariant } from '../../shared/schema.ts';
+import Base from '../layouts/Base.astro';
+import { getContent } from '../lib/content.ts';
+import ResumeDocument from './ResumeDocument.astro';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+
+interface Props {
+  variant: ResumeVariant;
+}
+const { variant } = Astro.props;
+const content = await getContent();
+const profile = content.getProfile();
+const model = content.getResume(variant);
+const versions = RESUME_VARIANTS.map((v) => content.getResume(v));
+---
+
+<Base title={`Resume: ${model.fullName}, ${model.label}`} description={model.summary}>
+  <SiteHeader siteName={profile.displayName} />
+  <main>
+    <nav aria-label="Resume versions" data-print-hidden>
+      <ul>
+        {versions.map((v) => (
+          <li>
+            <a href={v.path} aria-current={v.variant === variant ? 'page' : undefined}>
+              {v.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <ResumeDocument model={model} />
+  </main>
+  <SiteFooter profile={profile} lastUpdated={content.lastUpdated} />
+</Base>
