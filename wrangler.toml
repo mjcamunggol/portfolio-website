@@ -1,0 +1,21 @@
+# T-02 / ADR-04, ADR-05: Cloudflare Pages config for the static build plus Functions.
+# Secrets are never here: they live in the Cloudflare dashboard (Production and
+# Preview) and, for local development, in .dev.vars (git-ignored). See .env.example.
+
+# The Pages project name still needs confirming in the dashboard (docs/03-architecture.md,
+# ADR-04 note). It is only used by `wrangler pages deploy`; local dev ignores it.
+name = "portfolio-website"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+# nodejs_compat stays off: Functions use Web APIs only.
+
+# Fixed-window rate-limit counters (architecture §4.2). The owner creates the
+# namespaces on the free plan (T-02) and replaces both placeholders:
+#   npx wrangler kv namespace create RATE_LIMIT
+#   npx wrangler kv namespace create RATE_LIMIT --preview
+# Until then a deploy fails, which is the safe outcome. `wrangler pages dev`
+# simulates KV locally, so local runs and e2e do not need the real ids.
+[[kv_namespaces]]
+binding = "RATE_LIMIT"
+id = "REPLACE_WITH_RATE_LIMIT_NAMESPACE_ID"
+preview_id = "REPLACE_WITH_RATE_LIMIT_PREVIEW_NAMESPACE_ID"

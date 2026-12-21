@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { documentsOnly } from './support/page-helpers.ts';
 
 test.describe('T-35 /studio shell (FR-10, FR-12)', () => {
   test('serves a noindex page with one h1 and no analytics', async ({ page }) => {
@@ -40,8 +41,9 @@ test.describe('T-35 /studio shell (FR-10, FR-12)', () => {
     expect(pages.length).toBeGreaterThan(5);
     expect(pages.some((p) => new URL(p).pathname.startsWith('/studio'))).toBe(false);
 
+    await documentsOnly(page);
     for (const url of [...pages.map((p) => new URL(p).pathname), '/404']) {
-      await page.goto(url);
+      await page.goto(url, { waitUntil: 'domcontentloaded' });
       await expect(page.locator('a[href*="studio"]'), url).toHaveCount(0);
     }
   });

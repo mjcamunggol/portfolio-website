@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { PortfolioSchema } from '../../shared/schema.ts';
+import { documentsOnly } from './support/page-helpers.ts';
 
 const data = PortfolioSchema.parse(JSON.parse(readFileSync('src/content/portfolio.json', 'utf8')));
 const SITE = 'https://mjcamunggol.com';
@@ -43,8 +44,9 @@ test.describe('T-36 sitemap and robots.txt (FR-15)', () => {
   });
 
   test('every sitemap URL serves a page whose canonical matches', async ({ page }) => {
+    await documentsOnly(page);
     for (const path of PUBLIC_PAGES) {
-      const res = await page.goto(path);
+      const res = await page.goto(path, { waitUntil: 'domcontentloaded' });
       expect(res?.status(), path).toBe(200);
       await expect(page.locator('link[rel="canonical"]'), path).toHaveAttribute(
         'href',

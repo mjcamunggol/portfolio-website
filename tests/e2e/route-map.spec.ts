@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { hydrated } from './support/page-helpers.ts';
 
 /**
  * T-47 / ADR-09: the WebGL route map on the home cover is decorative and
@@ -60,7 +61,7 @@ test.describe('T-47 route map (ADR-09, NFR-01, NFR-02)', () => {
   test('hovering or focusing a station shows its project on the board', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/');
-    await page.waitForLoadState('networkidle');
+    await hydrated(page, 'RouteMap');
     const links = stations(page);
     const third = links.nth(2);
     const name = (await third.getAttribute('aria-label')) ?? '';
@@ -82,6 +83,7 @@ test.describe('T-47 route map (ADR-09, NFR-01, NFR-02)', () => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
     await expect(stations(page).first()).toBeHidden();
+    await hydrated(page, 'RouteMap');
     const before = await page.locator('.route-board-title').textContent();
     await page.getByRole('button', { name: 'Next project' }).click();
     await expect(page.locator('.route-board-title')).not.toHaveText(before ?? '');

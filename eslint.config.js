@@ -8,6 +8,8 @@ export default defineConfig(
   {
     ignores: [
       'dist/',
+      '.wrangler/',
+      '.impeccable/',
       '.astro/',
       'legacy/',
       'node_modules/',

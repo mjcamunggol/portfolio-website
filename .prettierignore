@@ -9,3 +9,5 @@ test-results/
 .lighthouseci/
 *.md
 src/content/portfolio.json
+.wrangler/
+.impeccable/

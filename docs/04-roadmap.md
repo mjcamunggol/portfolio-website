@@ -29,7 +29,7 @@ Working mode: solo owner plus AI agents. Each task is small enough for one PR. T
 |---|---|---|---|
 | T-00 | **Find out how the Cloudflare Pages project is set up today** (Git-connected or Direct Upload) and whether `wrangler pages deploy` works against it. If it is Git-connected and can't switch, plan a new project `mjcamunggol-v2` and move the custom domain at M6. Record the result in an ADR-04 note. **Done 2026-12-20:** Git-connected, wrangler deploys allowed, project kept (see the ADR-04 note in architecture). | — | ADR-04, RISK-01 |
 | T-01 | Create branch `v2`. Scaffold Astro 7 (static) + TypeScript strict + Preact + ESLint + Prettier + Vitest + Playwright at the repo root. Move the v1 files into `legacy/` (temporarily; they are needed for migration). **Done 2026-12-20.** | — | ADR-01, ADR-02 |
-| T-02 | Add `wrangler.toml` (`pages_build_output_dir = "dist"`, `compatibility_date`, `nodejs_compat` off, KV binding `RATE_LIMIT`). Create the KV namespace on the free plan (production plus preview). | T-00 | ADR-05 |
+| T-02 | Add `wrangler.toml` (`pages_build_output_dir = "dist"`, `compatibility_date`, `nodejs_compat` off, KV binding `RATE_LIMIT`). Create the KV namespace on the free plan (production plus preview). **File done 2026-12-21** (at T-50): `wrangler.toml` with the `RATE_LIMIT` binding. **Owner still to do:** create the two namespaces (`npx wrangler kv namespace create RATE_LIMIT`, then with `--preview`) and replace the placeholder ids; confirm the Pages project `name`. | T-00 | ADR-05 |
 | T-03 | CI skeleton `.github/workflows/ci.yml` with the verify and build jobs. The deploy job deploys to a **preview** branch only. | T-01, T-00 | §5.6 |
 | T-04 | Generate the new secrets (`SESSION_SECRET`, `RATE_LIMIT_SALT`), the GitHub fine-grained PAT, the Turnstile widget and the Web Analytics site. Enter them in CF (Preview and Production) and GitHub secrets. **The owner does this by hand; no agent handles secret values.** | T-00 | SRS §7 |
 
@@ -85,7 +85,7 @@ Working mode: solo owner plus AI agents. Each task is small enough for one PR. T
 ### M5: Quality gates
 | ID | Task | Deps | Refs |
 |---|---|---|---|
-| T-50 | Playwright e2e: smoke on all routes, no-JS content check, filters, chat (mocked API), contact (mocked), Studio flow (mocked GitHub) | T-43 to T-46 | T-TEST-04 |
+| T-50 | Playwright e2e: smoke on all routes, no-JS content check, filters, chat (mocked API), contact (mocked), Studio flow (mocked GitHub) **Done 2026-12-21:** e2e now runs on `wrangler pages dev dist`, with a fresh local KV per run and only test bindings (`tests/fixtures/e2e-env.ts`): external secrets are bound empty, which overrides any local `.dev.vars`, so no run can reach Gemini, Gmail, Turnstile or GitHub. New `pages-runtime.spec.ts` covers every `_redirects` row, the `?slug=` Function, `_headers`, the API guards and fail-closed 503s, and a real Studio sign-in on local KV. 3 workers and 10 s expects, because the local runtime takes about 0.3 s per request. | T-43 to T-46 | T-TEST-04 |
 | T-51 | axe-core in Playwright on every public route, in both themes | T-42 | NFR-02 |
 | T-52 | Lighthouse CI (`lighthouserc.json`: mobile, assertions ≥ 0.9 in all categories, a JS budget of 50 KB on `/`) | T-42 | NFR-01 |
 | T-53 | `scripts/generate-resume-pdf.ts` in the e2e job, writing `dist/resume/*.pdf`, with a page-count check (≤ 2) | T-33 | FR-07, ADR-08 |

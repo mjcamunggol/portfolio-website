@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { PortfolioSchema } from '../../shared/schema.ts';
+import { documentsOnly } from './support/page-helpers.ts';
 
 const data = PortfolioSchema.parse(JSON.parse(readFileSync('src/content/portfolio.json', 'utf8')));
 const visible = data.projects.filter((p) => p.visible).sort((a, b) => a.order - b.order);
@@ -48,7 +49,7 @@ test.describe('T-32 /projects/<slug> detail pages without JS (FR-05, FR-15)', ()
 
   for (const [i, p] of visible.entries()) {
     test(`${p.slug} renders from data with prev/next`, async ({ page }) => {
-      const res = await page.goto(`/projects/${p.slug}`);
+      const res = await page.goto(`/projects/${p.slug}`, { waitUntil: 'domcontentloaded' });
       expect(res?.status()).toBe(200);
       const main = page.locator('main');
       await expect(page.locator('h1')).toHaveCount(1);
@@ -85,9 +86,10 @@ test.describe('T-32 /projects/<slug> detail pages without JS (FR-05, FR-15)', ()
   }
 
   test('every video has a poster, preload="none", a size and a label', async ({ page }) => {
+    await documentsOnly(page);
     let videos = 0;
     for (const p of visible) {
-      await page.goto(`/projects/${p.slug}`);
+      await page.goto(`/projects/${p.slug}`, { waitUntil: 'domcontentloaded' });
       for (const v of await page.locator('video').all()) {
         videos += 1;
         await expect(v).toHaveAttribute('preload', 'none');
