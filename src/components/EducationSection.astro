@@ -1,0 +1,30 @@
+---
+import type { Content } from '../lib/content.ts';
+
+interface Props {
+  education: ReturnType<Content['getEducation']>;
+}
+const { education } = Astro.props;
+---
+
+<section id="education" aria-labelledby="education-heading">
+  <h2 id="education-heading">Education</h2>
+  <ol>
+    {education.map((e) => (
+      <li>
+        <article>
+          <h3>{e.degree}</h3>
+          <p>{e.institution}</p>
+          <p>{e.period}</p>
+          {e.details.length > 0 && (
+            <ul>
+              {e.details.map((d) => (
+                <li>{d}</li>
+              ))}
+            </ul>
+          )}
+        </article>
+      </li>
+    ))}
+  </ol>
+</section>

@@ -1,0 +1,37 @@
+---
+import type { Content } from '../lib/content.ts';
+
+interface Props {
+  about: ReturnType<Content['getAbout']>;
+}
+const { about } = Astro.props;
+---
+
+<section id="about" aria-labelledby="about-heading">
+  <h2 id="about-heading">{about.title}</h2>
+  {about.paragraphs.map((p) => (
+    <p>{p}</p>
+  ))}
+  {about.currentlyExploring && (
+    <p>
+      <strong>Currently exploring:</strong> {about.currentlyExploring}
+    </p>
+  )}
+  {about.badges.length > 0 && (
+    <ul aria-label="Focus areas">
+      {about.badges.map((b) => (
+        <li>{b}</li>
+      ))}
+    </ul>
+  )}
+  {about.stats.length > 0 && (
+    <dl>
+      {about.stats.map((s) => (
+        <div>
+          <dt>{s.label}</dt>
+          <dd>{s.value}</dd>
+        </div>
+      ))}
+    </dl>
+  )}
+</section>

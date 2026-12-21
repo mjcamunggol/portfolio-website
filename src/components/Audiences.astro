@@ -1,0 +1,21 @@
+---
+/** FR-03: which tracks an item belongs to. Highlights, never hides. */
+import type { Audience } from '../../shared/schema.ts';
+
+interface Props {
+  audiences: readonly Audience[];
+}
+
+const LABELS: Record<Audience, string> = {
+  engineering: 'Engineering',
+  automation: 'Automation',
+};
+
+const { audiences } = Astro.props;
+---
+
+<ul aria-label="Tracks" data-audience-list>
+  {audiences.map((a) => (
+    <li data-audience={a}>{LABELS[a]}</li>
+  ))}
+</ul>

@@ -62,7 +62,7 @@ Working mode: solo owner plus AI agents. Each task is small enough for one PR. T
 | ID | Task | Deps | Refs |
 |---|---|---|---|
 | T-30 | Base layout: `<head>` SEO component (title, description, canonical, OG, JSON-LD), inline theme script, analytics beacon (public pages only) **Done 2026-12-21** (theme script hash in the CSP; beacon only renders when `PUBLIC_CF_ANALYTICS_TOKEN` is set, so it is untested against Cloudflare). | T-16 | FR-14, FR-15, FR-12 |
-| T-31 | `/`: every section from data, with semantic landmarks and headings | T-30 | FR-01 to FR-03, FR-06 |
+| T-31 | `/`: every section from data, with semantic landmarks and headings **Done 2026-12-21** (unstyled; e2e checks every section with JS off; the contact form joins at T-45). | T-30 | FR-01 to FR-03, FR-06 |
 | T-32 | `/projects` (index, works without JS) and `/projects/[slug]` (`getStaticPaths`, prev/next) | T-30 | FR-04, FR-05 |
 | T-33 | `/resume` and `/resume/va`, using `resume.ts`, with print CSS for ≤ 2 pages | T-30, T-16 | FR-07 |
 | T-34 | `/privacy` (updated disclosures), `/404` | T-30 | FR-16, FR-18 |

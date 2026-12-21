@@ -1,0 +1,76 @@
+---
+/**
+ * FR-01/FR-02: direct contact details. The phone shows only when
+ * `showPhone` (content.ts drops it otherwise). The form island joins this
+ * section at T-45; the email link is its no-JS fallback.
+ */
+import type { Profile } from '../lib/content.ts';
+import Availability from './Availability.astro';
+import PublicImage from './PublicImage.astro';
+
+interface Props {
+  profile: Profile;
+}
+const { profile } = Astro.props;
+const { contact, socials, viberQr } = profile;
+---
+
+<section id="contact" aria-labelledby="contact-heading">
+  <h2 id="contact-heading">Contact</h2>
+  <dl>
+    <div>
+      <dt>Availability</dt>
+      <dd>
+        <Availability
+          availability={profile.availability}
+          fallback="Reach out via the inquiry form for availability."
+        />
+      </dd>
+    </div>
+    <div>
+      <dt>Email</dt>
+      <dd>
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      </dd>
+    </div>
+    {contact.phone && (
+      <div>
+        <dt>Phone</dt>
+        <dd>{contact.phone}</dd>
+      </div>
+    )}
+    <div>
+      <dt>Location</dt>
+      <dd>{profile.location}</dd>
+    </div>
+  </dl>
+  <ul aria-label="Profiles and direct channels">
+    {socials.github && (
+      <li>
+        <a href={socials.github} rel="noopener noreferrer">
+          GitHub
+        </a>
+      </li>
+    )}
+    {socials.linkedin && (
+      <li>
+        <a href={socials.linkedin} rel="noopener noreferrer">
+          LinkedIn
+        </a>
+      </li>
+    )}
+    {socials.viber && (
+      <li>
+        <a href={socials.viber}>Viber</a>
+      </li>
+    )}
+  </ul>
+  {viberQr && (
+    <PublicImage
+      src={viberQr.src}
+      alt={viberQr.alt}
+      width={viberQr.width}
+      height={viberQr.height}
+    />
+  )}
+</section>

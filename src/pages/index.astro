@@ -1,5 +1,18 @@
 ---
-// Scaffold placeholder (T-01). Real sections are wired to data in T-31.
+/**
+ * T-31 / FR-01: Home. Every section is rendered at build time from content
+ * (no client fetch). Unstyled and semantic until the design lands (T-42).
+ */
+import AboutSection from '../components/AboutSection.astro';
+import CertificationsSection from '../components/CertificationsSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+import EducationSection from '../components/EducationSection.astro';
+import ExperienceSection from '../components/ExperienceSection.astro';
+import FeaturedProjects from '../components/FeaturedProjects.astro';
+import IntroSection from '../components/IntroSection.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SkillsSection from '../components/SkillsSection.astro';
 import Base from '../layouts/Base.astro';
 import { getContent } from '../lib/content.ts';
 import { personJsonLd } from '../lib/seo.ts';
@@ -15,8 +28,16 @@ const site = Astro.site ?? new URL('https://mjcamunggol.com');
   ogType="profile"
   jsonLd={personJsonLd(profile, content.getEducation(), site)}
 >
+  <SiteHeader siteName={profile.displayName} />
   <main>
-    <h1>{profile.fullName}</h1>
-    <p>Portfolio v2 is under construction.</p>
+    <IntroSection profile={profile} />
+    <AboutSection about={content.getAbout()} />
+    <ExperienceSection experience={content.getExperience()} />
+    <EducationSection education={content.getEducation()} />
+    <SkillsSection skills={content.getSkills()} stack={content.getStack()} />
+    <FeaturedProjects projects={content.getProjects({ featured: true })} />
+    <CertificationsSection certifications={content.getCertifications()} />
+    <ContactSection profile={profile} />
   </main>
+  <SiteFooter profile={profile} lastUpdated={content.lastUpdated} />
 </Base>

@@ -1,0 +1,21 @@
+---
+/**
+ * FR-02: the availability status. Shows the label only while `active`.
+ * With `fallback`, an inactive status shows that text instead (the contact
+ * section); without it, nothing renders (the intro), as in v1.
+ */
+import type { Profile } from '../lib/content.ts';
+
+interface Props {
+  availability: Profile['availability'];
+  fallback?: string;
+}
+const { availability, fallback } = Astro.props;
+const text = availability.active ? availability.label : fallback;
+---
+
+{text !== undefined && (
+  <p data-availability data-active={String(availability.active)}>
+    {text}
+  </p>
+)}

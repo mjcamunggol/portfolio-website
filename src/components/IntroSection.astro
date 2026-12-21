@@ -1,0 +1,38 @@
+---
+/** FR-01/FR-02: the intro, with the page's only h1. */
+import type { Profile } from '../lib/content.ts';
+import Availability from './Availability.astro';
+import PublicImage from './PublicImage.astro';
+
+interface Props {
+  profile: Profile;
+}
+const { profile } = Astro.props;
+const { intro, photo } = profile;
+---
+
+<section id="intro" aria-labelledby="intro-heading">
+  {intro.eyebrow && <p>{intro.eyebrow}</p>}
+  <h1 id="intro-heading">{profile.fullName}</h1>
+  <p>{intro.headline}</p>
+  <p>{profile.title}</p>
+  <p>{intro.subtitle}</p>
+  <Availability availability={profile.availability} />
+  <ul>
+    {intro.ctas.map((cta) => (
+      <li>
+        <a href={cta.href}>{cta.label}</a>
+      </li>
+    ))}
+  </ul>
+  {photo && (
+    <PublicImage
+      src={photo.src}
+      alt={photo.alt}
+      width={photo.width}
+      height={photo.height}
+      eager
+      fetchpriority="high"
+    />
+  )}
+</section>

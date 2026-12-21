@@ -1,0 +1,40 @@
+---
+import type { Content } from '../lib/content.ts';
+import Audiences from './Audiences.astro';
+import PublicImage from './PublicImage.astro';
+
+interface Props {
+  skills: ReturnType<Content['getSkills']>;
+  stack: ReturnType<Content['getStack']>;
+}
+const { skills, stack } = Astro.props;
+---
+
+<section id="skills" aria-labelledby="skills-heading">
+  <h2 id="skills-heading">Skills</h2>
+  {skills.map((g) => (
+    <article data-audiences={g.audiences.join(' ')}>
+      <h3>{g.category}</h3>
+      {g.subtitle && <p>{g.subtitle}</p>}
+      <ul>
+        {g.items.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+      <Audiences audiences={g.audiences} />
+    </article>
+  ))}
+  {stack.length > 0 && (
+    <>
+      <h3>Core stack</h3>
+      <ul>
+        {stack.map((s) => (
+          <li>
+            <PublicImage src={s.icon} alt="" />
+            {s.label}
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+</section>

@@ -1,0 +1,61 @@
+---
+/**
+ * FR-06: certificates grouped by category, each group a closed <details>,
+ * so the section stays about one viewport tall. Thumbnails load lazily.
+ */
+import type { Content } from '../lib/content.ts';
+import PublicImage from './PublicImage.astro';
+
+interface Props {
+  certifications: ReturnType<Content['getCertifications']>;
+}
+const { certifications } = Astro.props;
+const groups = [...new Set(certifications.map((c) => c.category))].map((category) => ({
+  category,
+  items: certifications.filter((c) => c.category === category),
+}));
+---
+
+<section id="certifications" aria-labelledby="certifications-heading">
+  <h2 id="certifications-heading">Certifications</h2>
+  {groups.map((g) => (
+    <details>
+      <summary>
+        {g.category} ({g.items.length})
+      </summary>
+      <ul>
+        {g.items.map((c) => (
+          <li>
+            <article>
+              <PublicImage src={c.thumbUrl} alt="" />
+              <h3>{c.title}</h3>
+              <p>{c.issuer}</p>
+              {c.issuedOn && (
+                <p>
+                  Issued <time datetime={c.issuedOn}>{c.issuedOn}</time>
+                </p>
+              )}
+              <p>
+                <a href={c.pdfUrl} aria-label={`View certificate (PDF): ${c.title}`}>
+                  View certificate (PDF)
+                </a>
+                {c.verifyUrl && (
+                  <>
+                    {' · '}
+                    <a
+                      href={c.verifyUrl}
+                      rel="noopener noreferrer"
+                      aria-label={`Verify: ${c.title}`}
+                    >
+                      Verify
+                    </a>
+                  </>
+                )}
+              </p>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </details>
+  ))}
+</section>

@@ -1,0 +1,45 @@
+---
+/** Site footer: Privacy (FR-16), resume and profiles. Never links to /studio (FR-10). */
+import type { Profile } from '../lib/content.ts';
+
+interface Props {
+  profile: Profile;
+  lastUpdated: string;
+}
+const { profile, lastUpdated } = Astro.props;
+const year = lastUpdated.slice(0, 4);
+---
+
+<footer>
+  <nav aria-label="Footer">
+    <ul>
+      <li>
+        <a href="/projects">All projects</a>
+      </li>
+      <li>
+        <a href="/resume">Resume</a>
+      </li>
+      <li>
+        <a href="/privacy">Privacy</a>
+      </li>
+      {profile.socials.github && (
+        <li>
+          <a href={profile.socials.github} rel="noopener noreferrer">
+            GitHub
+          </a>
+        </li>
+      )}
+      {profile.socials.linkedin && (
+        <li>
+          <a href={profile.socials.linkedin} rel="noopener noreferrer">
+            LinkedIn
+          </a>
+        </li>
+      )}
+    </ul>
+  </nav>
+  <p>
+    © {year}
+    {profile.fullName}. Last updated <time datetime={lastUpdated}>{lastUpdated}</time>.
+  </p>
+</footer>

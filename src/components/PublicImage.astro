@@ -1,0 +1,30 @@
+---
+/**
+ * An image from public/ with its real width and height (read at build time)
+ * and lazy loading unless `eager` (only above the fold).
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { publicImageSize } from '../lib/image-size.ts';
+
+interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'alt' | 'width' | 'height'> {
+  src: string;
+  alt: string;
+  width?: number | undefined;
+  height?: number | undefined;
+  eager?: boolean;
+}
+
+const { src, alt, width, height, eager = false, ...rest } = Astro.props;
+const size = width !== undefined && height !== undefined ? { width, height } : publicImageSize(src);
+if (!size) throw new Error(`Cannot read the size of ${src}; give width and height in content.`);
+---
+
+<img
+  src={src}
+  alt={alt}
+  width={size.width}
+  height={size.height}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding="async"
+  {...rest}
+/>
