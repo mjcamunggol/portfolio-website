@@ -4,10 +4,9 @@
  * without JS, with reduced motion, and whenever WebGL is missing; its route
  * draw-in is the page's authored moment (DESIGN.md, Motion). Once it has
  * drawn, the RouteMap island fades a live WebGL copy over it: trains run
- * the lines and stations pulse as they arrive. Decorative: the labelled
- * route links below it carry the same information.
+ * the lines and stations pulse as they arrive. The pictures are
+ * aria-hidden; the island's station links and board carry the meaning.
  */
-import type { Audience } from '../lib/content.ts';
 import {
   buildRouteMap,
   INTERCHANGE_HALF,
@@ -15,20 +14,28 @@ import {
   MAP_H,
   MAP_W,
   pathD,
+  type StationProject,
   STATION_R,
   STATION_RING,
 } from '../lib/route-map.ts';
 import RouteMapGL from '../islands/RouteMap.tsx';
 
 interface Props {
-  lines: { audience: Audience; count: number }[];
+  lines: { audience: StationProject['audiences'][number]; projects: StationProject[] }[];
 }
 const map = buildRouteMap(Astro.props.lines);
 const r = STATION_R - STATION_RING / 2;
 ---
 
-<div class="route-map" data-route-map aria-hidden="true">
-  <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} width={MAP_W} height={MAP_H} focusable="false">
+<div class="route-map" data-route-map>
+  <svg
+    data-static
+    aria-hidden="true"
+    viewBox={`0 0 ${MAP_W} ${MAP_H}`}
+    width={MAP_W}
+    height={MAP_H}
+    focusable="false"
+  >
     <defs>
       <pattern
         id="route-map-grid"
@@ -51,7 +58,7 @@ const r = STATION_R - STATION_RING / 2;
         stroke-width={LINE_WIDTH}
       />
     ))}
-    {map.stations.map((s) =>
+    {map.stations.map((s, i) =>
       s.on === 'interchange' ? (
         <rect
           class="station"
@@ -66,6 +73,7 @@ const r = STATION_R - STATION_RING / 2;
       ) : (
         <circle
           class="station"
+          data-station={i}
           data-line={s.on}
           cx={s.x}
           cy={s.y}
@@ -119,13 +127,29 @@ const r = STATION_R - STATION_RING / 2;
 
   .station {
     fill: var(--paper);
+    transition: fill 160ms var(--ease-out);
+  }
+
+  /* The station whose project the board shows (set by the island). */
+  .station[data-active] {
+    fill: currentColor;
+  }
+
+  circle.station[data-line='engineering'] {
+    color: var(--line-eng);
+  }
+
+  circle.station[data-line='automation'] {
+    color: var(--line-auto);
   }
 
   .route-map :global(.route-map-gl) {
     position: absolute;
-    inset: 0;
+    top: 0;
+    left: 0;
     width: 100%;
-    height: 100%;
+    height: auto;
+    aspect-ratio: 1000 / 240;
     opacity: 0;
     transition: opacity 450ms var(--ease-out);
     pointer-events: none;
@@ -136,7 +160,7 @@ const r = STATION_R - STATION_RING / 2;
   }
 
   /* Hidden once the canvas has fully faded in over it. */
-  .route-map[data-gl='on'] svg {
+  .route-map[data-gl='on'] svg[data-static] {
     visibility: hidden;
     transition: visibility 0s 450ms;
   }

@@ -7,14 +7,15 @@
  * the route links below work as its legend.
  */
 import type { Audience, Profile } from '../lib/content.ts';
+import type { StationProject } from '../lib/route-map.ts';
 import Availability from './Availability.astro';
 import PublicImage from './PublicImage.astro';
 import RouteMap from './RouteMap.astro';
 
 interface Props {
   profile: Profile;
-  /** Visible projects per track, for the line routes. */
-  lines: { audience: Audience; count: number }[];
+  /** Visible projects per track, in order: the map's stations and the legend's counts. */
+  lines: { audience: Audience; projects: StationProject[] }[];
 }
 const { profile, lines } = Astro.props;
 const { intro, photo } = profile;
@@ -67,7 +68,7 @@ const LINE_NAMES: Record<Audience, string> = {
           </span>
           <span class="route-name">{LINE_NAMES[l.audience]}</span>
           <span class="meta">
-            {l.count} {l.count === 1 ? 'project' : 'projects'}
+            {l.projects.length} {l.projects.length === 1 ? 'project' : 'projects'}
           </span>
         </a>
       </li>

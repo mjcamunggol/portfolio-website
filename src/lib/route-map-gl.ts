@@ -15,6 +15,21 @@ const MAX_SEG = 10;
 const MAX_STA = 26;
 const LINE_INDEX: Record<Audience, number> = { engineering: 0, automation: 1 };
 
+// Train timing, shared by the shader and the arrival check below.
+const SPEED = 90;
+const TAIL = 160;
+const PERIOD_PAD = 260;
+const HEAD_LEAD = 60;
+const PHASE_TRAIN = 0.5;
+const PHASE_LINE = 0.23;
+
+/** Where train `k` on line `l` is at time `t`, in the line's direction of travel. */
+export function trainHead(len: number, l: number, k: number, t: number): number {
+  const period = len + TAIL + PERIOD_PAD;
+  const x = t * SPEED + k * period * PHASE_TRAIN + l * period * PHASE_LINE;
+  return (((x % period) + period) % period) - HEAD_LEAD;
+}
+
 const VERT = `
 attribute vec2 aPos;
 void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
@@ -41,6 +56,8 @@ uniform vec3 uRule;
 uniform float uDark;
 uniform vec3 uPointer;
 uniform float uTrains;
+uniform vec2 uActive;
+uniform float uActiveAmt;
 
 const float HALF_W = ${(LINE_WIDTH / 2).toFixed(1)};
 const float STA_R = ${STATION_R.toFixed(1)};
@@ -48,17 +65,17 @@ const float RING = ${STATION_RING.toFixed(2)};
 const float INTER = ${INTERCHANGE_HALF.toFixed(1)};
 const float TRAIN_LEN = 22.0;
 const float TRAIN_R = 6.0;
-const float TAIL = 160.0;
+const float TAIL = ${TAIL.toFixed(1)};
 const float PULSE = 120.0;
-const float SPEED = 90.0;
+const float SPEED = ${SPEED.toFixed(1)};
 
 vec4 over(vec4 dst, vec3 c, float a) {
   return vec4(c * a + dst.rgb * (1.0 - a), a + dst.a * (1.0 - a));
 }
 
 float head(float l, float k) {
-  float period = uLen + TAIL + 260.0;
-  return mod(uTime * SPEED + k * period * 0.5 + l * period * 0.23, period) - 60.0;
+  float period = uLen + TAIL + ${PERIOD_PAD.toFixed(1)};
+  return mod(uTime * SPEED + k * period * ${PHASE_TRAIN.toFixed(2)} + l * period * ${PHASE_LINE.toFixed(2)}, period) - ${HEAD_LEAD.toFixed(1)};
 }
 
 void main() {
@@ -124,7 +141,9 @@ void main() {
     vec2 q = p - st.xy;
     q.y -= clamp(q.y, -INTER * inter, INTER * inter);
     float dist = length(q);
-    float r = STA_R * (1.0 + 0.3 * uPointer.z * smoothstep(80.0, 0.0, length(p - st.xy)));
+    float fi = float(i);
+    float act = (abs(fi - uActive.x) < 0.5 || abs(fi - uActive.y) < 0.5) ? uActiveAmt : 0.0;
+    float r = STA_R * (1.0 + 0.3 * uPointer.z * smoothstep(80.0, 0.0, length(p - st.xy)) + 0.2 * act);
 
     float pulse = 0.0;
     for (int li = 0; li < 2; li++) {
@@ -142,8 +161,9 @@ void main() {
     }
     vec3 rc = inter > 0.5 ? uInk : mix(uColE, uColA, kind);
     col = over(col, rc, pulse * 0.7 * uTrains);
+    col = over(col, rc, act * 0.4 * smoothstep(1.0 + px, 1.0 - px, abs(dist - (r + 5.0))));
     col = over(col, rc, smoothstep(r + px, r - px, dist));
-    col = over(col, uPaper, smoothstep(r - RING + px, r - RING - px, dist));
+    col = over(col, uPaper, (1.0 - act) * smoothstep(r - RING + px, r - RING - px, dist));
   }
 
   gl_FragColor = col;
@@ -185,6 +205,14 @@ export interface RouteMapHooks {
   onReady(): void;
   /** The GPU dropped the context: show the static SVG again. */
   onLost(): void;
+  /** A train reached station `index` (stations with a project only). */
+  onArrive?(index: number): void;
+}
+
+export interface RouteMapHandle {
+  stop(): void;
+  /** Highlight these station indices (at most two: one per line). */
+  setActive(indices: number[]): void;
 }
 
 /** Start drawing; returns a stop function, or null when WebGL is unavailable. */
@@ -192,7 +220,7 @@ export function startRouteMap(
   canvas: HTMLCanvasElement,
   map: RouteMapData,
   hooks: RouteMapHooks,
-): (() => void) | null {
+): RouteMapHandle | null {
   const gl = canvas.getContext('webgl', {
     alpha: true,
     premultipliedAlpha: true,
@@ -255,6 +283,18 @@ export function startRouteMap(
   const uTime = u('uTime');
   const uPointer = u('uPointer');
   const uTrains = u('uTrains');
+  const uActive = u('uActive');
+  const uActiveAmt = u('uActiveAmt');
+  gl.uniform2f(uActive, -1, -1);
+  let active: number[] = [];
+  let activeAmt = 0;
+
+  // Stations a train can arrive at, with their distance in the direction of travel.
+  const stops = map.stations.flatMap((st, i) => {
+    if (!st.slug || st.on === 'interchange') return [];
+    const l = LINE_INDEX[st.on];
+    return [{ i, l, d: l === 0 ? st.s : map.length - st.s }];
+  });
 
   const readPalette = () => {
     const css = getComputedStyle(canvas);
@@ -317,7 +357,19 @@ export function startRouteMap(
     raf = 0;
     const dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
     last = now;
+    const before = clock;
     clock += dt;
+    if (hooks.onArrive && dt > 0) {
+      for (const stop of stops) {
+        for (let k = 0; k < 2; k++) {
+          const h0 = trainHead(map.length, stop.l, k, before);
+          const h1 = trainHead(map.length, stop.l, k, clock);
+          if (h1 >= h0 && h0 < stop.d && h1 >= stop.d) hooks.onArrive(stop.i);
+        }
+      }
+    }
+    activeAmt += ((active.length ? 1 : 0) - activeAmt) * (1 - Math.exp(-dt * 14));
+    gl.uniform1f(uActiveAmt, activeAmt);
     trains = Math.min(1, trains + dt / 0.8);
     const ease = 1 - Math.exp(-dt * 10);
     pointer.x += (pointer.tx - pointer.x) * ease;
@@ -379,5 +431,15 @@ export function startRouteMap(
   canvas.addEventListener('webglcontextlost', onLost);
 
   schedule();
-  return stop;
+  return {
+    stop,
+    setActive(indices) {
+      const next = indices.slice(0, 2);
+      if (next.length) {
+        if (next.join() !== active.join()) activeAmt = 0;
+        gl.uniform2f(uActive, next[0] ?? -1, next[1] ?? -1);
+      }
+      active = next;
+    },
+  };
 }

@@ -1,11 +1,27 @@
 import { describe, expect, it } from 'vitest';
-import { buildRouteMap, MAP_H, MAP_W, MAX_STATIONS, pathD } from '../../src/lib/route-map.ts';
-import { parseColor } from '../../src/lib/route-map-gl.ts';
+import {
+  buildRouteMap,
+  MAP_H,
+  MAP_W,
+  MAX_STATIONS,
+  pathD,
+  type StationProject,
+} from '../../src/lib/route-map.ts';
+import { parseColor, trainHead } from '../../src/lib/route-map-gl.ts';
+import { linesLabel } from '../../src/islands/RouteMap.tsx';
 
+const project = (slug: string, audiences: StationProject['audiences']): StationProject => ({
+  slug,
+  title: slug,
+  summary: `${slug} summary`,
+  audiences,
+});
+const list = (prefix: string, n: number, audiences: StationProject['audiences']) =>
+  Array.from({ length: n }, (_, i) => project(`${prefix}-${i}`, audiences));
 const both = (eng: number, auto: number) =>
   buildRouteMap([
-    { audience: 'engineering', count: eng },
-    { audience: 'automation', count: auto },
+    { audience: 'engineering', projects: list('e', eng, ['engineering']) },
+    { audience: 'automation', projects: list('a', auto, ['automation']) },
   ]);
 
 describe('T-47 route map geometry (ADR-09)', () => {
@@ -45,6 +61,37 @@ describe('T-47 route map geometry (ADR-09)', () => {
     const map = both(1, 1);
     expect(map.lines[0]!.length).toBeCloseTo(map.lines[1]!.length);
     expect(map.length).toBeCloseTo(map.lines[0]!.length);
+  });
+
+  it('ties each station to its project, and gives a two-track project a station on each line', () => {
+    const shared = project('shared', ['engineering', 'automation']);
+    const map = buildRouteMap([
+      { audience: 'engineering', projects: [shared, project('e', ['engineering'])] },
+      { audience: 'automation', projects: [shared] },
+    ]);
+    expect(map.stations.filter((s) => s.slug === 'shared').map((s) => s.on)).toEqual([
+      'engineering',
+      'automation',
+    ]);
+    expect(map.projects.map((p) => p.slug)).toEqual(['shared', 'e']);
+    expect(map.stations.filter((s) => s.on === 'interchange' && s.slug)).toHaveLength(0);
+  });
+
+  it('names the lines a project runs on', () => {
+    expect(linesLabel(['engineering'])).toBe('Engineering line');
+    expect(linesLabel(['engineering', 'automation'])).toBe('Engineering and Automation lines');
+  });
+
+  it('moves trains forward and wraps them, so arrivals can be detected', () => {
+    const len = 1000;
+    const a = trainHead(len, 0, 0, 1);
+    const b = trainHead(len, 0, 0, 1.5);
+    expect(b).toBeGreaterThan(a);
+    for (let t = 0; t < 60; t += 0.7) {
+      const h = trainHead(len, 1, 1, t);
+      expect(h).toBeGreaterThanOrEqual(-60);
+      expect(h).toBeLessThan(len + 160 + 260 - 60);
+    }
   });
 
   it('writes SVG path data from the points', () => {

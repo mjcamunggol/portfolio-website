@@ -39,7 +39,9 @@ const turnstileSiteKey = typeof rawSiteKey === 'string' ? rawSiteKey.trim() : ''
       profile={profile}
       lines={AUDIENCES.map((audience) => ({
         audience,
-        count: content.getProjects({ audience }).length,
+        projects: content
+          .getProjects({ audience })
+          .map(({ slug, title, summary, audiences }) => ({ slug, title, summary, audiences })),
       }))}
     />
     <AboutSection about={content.getAbout()} />

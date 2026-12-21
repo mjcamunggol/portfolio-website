@@ -35,12 +35,24 @@ export interface MapStation {
   on: Audience | 'interchange';
   /** Distance along the line from its first point, in map units. */
   s: number;
+  /** The project this station stands for (none at an interchange). */
+  slug?: string;
+}
+
+/** What the station board shows for a project. */
+export interface StationProject {
+  slug: string;
+  title: string;
+  summary: string;
+  audiences: Audience[];
 }
 
 export interface RouteMapData {
   lines: MapLine[];
   stations: MapStation[];
   length: number;
+  /** Each project once, in the order its first station appears. */
+  projects: StationProject[];
 }
 
 const PATHS: Record<Audience, Point[]> = {
@@ -83,10 +95,17 @@ function lengthTo(points: Point[], index: number): number {
   return total;
 }
 
-export function buildRouteMap(lines: { audience: Audience; count: number }[]): RouteMapData {
+/**
+ * One station per project on its line, in content order. A project on both
+ * tracks gets a station on each line, as a real station can serve two lines.
+ */
+export function buildRouteMap(
+  lines: { audience: Audience; projects: StationProject[] }[],
+): RouteMapData {
   const mapLines: MapLine[] = [];
   const stations: MapStation[] = [];
-  for (const { audience, count } of lines) {
+  const projects = new Map<string, StationProject>();
+  for (const { audience, projects: own } of lines) {
     const points = PATHS[audience];
     const length = lengthTo(points, points.length - 1);
     mapLines.push({ audience, points, length });
@@ -95,23 +114,26 @@ export function buildRouteMap(lines: { audience: Audience; count: number }[]): R
     const b = points[STATION_RUN.to];
     if (!a || !b) continue;
     const start = lengthTo(points, STATION_RUN.from);
-    const n = Math.max(0, Math.min(MAX_STATIONS, Math.floor(count)));
-    for (let i = 1; i <= n; i++) {
-      const t = i / (n + 1);
+    const shown = own.slice(0, MAX_STATIONS);
+    const n = shown.length;
+    shown.forEach((project, index) => {
+      const t = (index + 1) / (n + 1);
+      if (!projects.has(project.slug)) projects.set(project.slug, project);
       stations.push({
         x: a[0] + (b[0] - a[0]) * t,
         y: a[1] + (b[1] - a[1]) * t,
         on: audience,
         s: start + dist(a, b) * t,
+        slug: project.slug,
       });
-    }
+    });
   }
   const length = Math.max(0, ...mapLines.map((l) => l.length));
   if (mapLines.length > 0) {
     stations.push({ x: CORRIDOR_X[0], y: CORRIDOR_Y, on: 'interchange', s: 0 });
     stations.push({ x: CORRIDOR_X[1], y: CORRIDOR_Y, on: 'interchange', s: length });
   }
-  return { lines: mapLines, stations, length };
+  return { lines: mapLines, stations, length, projects: [...projects.values()] };
 }
 
 /** SVG path data for a polyline. */
