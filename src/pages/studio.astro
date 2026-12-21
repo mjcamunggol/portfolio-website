@@ -1,0 +1,20 @@
+---
+/**
+ * T-35 / FR-10: the Studio shell. Never linked from anywhere, noindex (meta
+ * here plus X-Robots-Tag in _headers), left out of the sitemap
+ * (astro.config.mjs), disallowed in robots.txt, and no analytics (FR-12).
+ * The Studio island mounts on [data-studio-root] at T-46.
+ */
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Studio" description="Private content editor for this site." noindex analytics={false}>
+  <main>
+    <h1>Studio</h1>
+    <div data-studio-root>
+      <noscript>
+        <p>Studio needs JavaScript. Turn it on to sign in and edit the content.</p>
+      </noscript>
+    </div>
+  </main>
+</Base>

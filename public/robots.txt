@@ -1,0 +1,3 @@
+# FR-10: Studio is private. It also sends noindex (meta and X-Robots-Tag).
+User-agent: *
+Disallow: /studio
