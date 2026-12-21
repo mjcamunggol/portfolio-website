@@ -10,6 +10,7 @@ import EducationSection from '../components/EducationSection.astro';
 import ExperienceSection from '../components/ExperienceSection.astro';
 import FeaturedProjects from '../components/FeaturedProjects.astro';
 import IntroSection from '../components/IntroSection.astro';
+import ContactForm from '../islands/ContactForm.tsx';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SkillsSection from '../components/SkillsSection.astro';
@@ -21,6 +22,9 @@ import { AUDIENCES } from '../../shared/schema.ts';
 const content = await getContent();
 const profile = content.getProfile();
 const site = Astro.site ?? new URL('https://mjcamunggol.com');
+// FR-09: public by design (build-time). Empty means the form fails closed.
+const rawSiteKey: unknown = import.meta.env['PUBLIC_TURNSTILE_SITE_KEY'];
+const turnstileSiteKey = typeof rawSiteKey === 'string' ? rawSiteKey.trim() : '';
 ---
 
 <Base
@@ -47,7 +51,9 @@ const site = Astro.site ?? new URL('https://mjcamunggol.com');
       total={content.getProjects().length}
     />
     <CertificationsSection certifications={content.getCertifications()} />
-    <ContactSection profile={profile} />
+    <ContactSection profile={profile}>
+      <ContactForm client:visible email={profile.contact.email} siteKey={turnstileSiteKey} />
+    </ContactSection>
   </main>
   <SiteFooter profile={profile} lastUpdated={content.lastUpdated} />
 </Base>
