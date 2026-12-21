@@ -47,10 +47,10 @@ test.describe('T-31 home page from data, without JS (FR-01 to FR-03, FR-06)', ()
   test('every main nav anchor points at a section that exists', async ({ page }) => {
     const hrefs = await page
       .getByRole('navigation', { name: 'Main' })
-      .locator('a[href^="#"]')
+      .locator('a[href^="/#"]')
       .evaluateAll((as) => as.map((a) => a.getAttribute('href') ?? ''));
     expect(hrefs.length).toBeGreaterThan(0);
-    for (const href of hrefs) await expect(page.locator(href), href).toHaveCount(1);
+    for (const href of hrefs) await expect(page.locator(href.slice(1)), href).toHaveCount(1);
   });
 
   test('renders the intro, about, experience, education and skills from data', async ({ page }) => {

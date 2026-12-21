@@ -1,0 +1,125 @@
+---
+/**
+ * T-32 / FR-05: one static page per visible project. A hidden or unknown
+ * slug gets no page, so it is a 404. Prev/next follow `order`.
+ */
+import type { GetStaticPaths } from 'astro';
+import Audiences from '../../components/Audiences.astro';
+import ProjectMedia from '../../components/ProjectMedia.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import Tags from '../../components/Tags.astro';
+import Base from '../../layouts/Base.astro';
+import { getContent } from '../../lib/content.ts';
+import { projectJsonLd } from '../../lib/seo.ts';
+
+export const getStaticPaths = (async () => {
+  const content = await getContent();
+  return content.getProjects().map((p) => ({ params: { slug: p.slug } }));
+}) satisfies GetStaticPaths;
+
+const content = await getContent();
+const page = content.getProject(Astro.params.slug);
+if (!page) throw new Error(`No visible project "${Astro.params.slug}".`);
+const { project, previous, next } = page;
+const profile = content.getProfile();
+const site = Astro.site ?? new URL('https://mjcamunggol.com');
+---
+
+<Base
+  title={`${project.title}: ${profile.displayName}`}
+  description={project.summary}
+  ogType="article"
+  jsonLd={projectJsonLd(project, profile, site)}
+>
+  <SiteHeader siteName={profile.displayName} />
+  <main>
+    <article>
+      <header>
+        <h1>{project.title}</h1>
+        <p>{project.headline}</p>
+        <dl>
+          <div>
+            <dt>Category</dt>
+            <dd>{project.category}</dd>
+          </div>
+          {project.role && (
+            <div>
+              <dt>Role</dt>
+              <dd>{project.role}</dd>
+            </div>
+          )}
+          {project.period && (
+            <div>
+              <dt>Period</dt>
+              <dd>{project.period}</dd>
+            </div>
+          )}
+        </dl>
+        <Tags tags={project.tags} />
+        <Audiences audiences={project.audiences} />
+        {(project.links.github || project.links.live) && (
+          <ul aria-label="Project links">
+            {project.links.live && (
+              <li>
+                <a href={project.links.live} rel="noopener noreferrer">
+                  Live site
+                </a>
+              </li>
+            )}
+            {project.links.github && (
+              <li>
+                <a href={project.links.github} rel="noopener noreferrer">
+                  Source on GitHub
+                </a>
+              </li>
+            )}
+          </ul>
+        )}
+        {project.heroMedia && <ProjectMedia media={project.heroMedia} eager />}
+      </header>
+
+      <section aria-labelledby="overview-heading">
+        <h2 id="overview-heading">Overview</h2>
+        {project.overview.map((p) => (
+          <p>{p}</p>
+        ))}
+      </section>
+
+      {project.sections.map((s, i) => (
+        <section aria-labelledby={`section-${i}`}>
+          <h2 id={`section-${i}`}>{s.heading}</h2>
+          {s.body.map((p) => (
+            <p>{p}</p>
+          ))}
+          {s.media?.map((m) => (
+            <ProjectMedia media={m} />
+          ))}
+        </section>
+      ))}
+    </article>
+
+    <nav aria-label="More projects">
+      <ul>
+        {previous && (
+          <li>
+            <a href={`/projects/${previous.slug}`} rel="prev">
+              Previous: {previous.title}
+            </a>
+          </li>
+        )}
+        <li>
+          <a href="/projects">All projects</a>
+        </li>
+        {next && (
+          <li>
+            <a href={`/projects/${next.slug}`} rel="next">
+              Next: {next.title}
+            </a>
+          </li>
+        )}
+      </ul>
+    </nav>
+  </main>
+  <SiteFooter profile={profile} lastUpdated={content.lastUpdated} />
+</Base>

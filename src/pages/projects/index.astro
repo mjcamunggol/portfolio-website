@@ -1,0 +1,48 @@
+---
+/**
+ * T-32 / FR-04: every visible project, in `order`. Without JS the list is
+ * full and unfiltered; the filter island (T-43) reads the data-* attributes
+ * and the ?category= / ?audience= parameters.
+ */
+import Audiences from '../../components/Audiences.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import Tags from '../../components/Tags.astro';
+import Base from '../../layouts/Base.astro';
+import { getContent } from '../../lib/content.ts';
+
+const content = await getContent();
+const profile = content.getProfile();
+const projects = content.getProjects();
+---
+
+<Base
+  title={`Projects: ${profile.displayName}`}
+  description={`Engineering and automation projects by ${profile.fullName}: ${content.getCategories().join(', ')}.`}
+>
+  <SiteHeader siteName={profile.displayName} />
+  <main>
+    <h1>Projects</h1>
+    <ul>
+      {projects.map((p) => (
+        <li>
+          <article
+            data-project={p.slug}
+            data-category={p.category}
+            data-audiences={p.audiences.join(' ')}
+          >
+            <h2>
+              <a href={`/projects/${p.slug}`}>{p.title}</a>
+            </h2>
+            <p>{p.headline}</p>
+            <p>{p.category}</p>
+            <p>{p.summary}</p>
+            <Tags tags={p.tags} />
+            <Audiences audiences={p.audiences} />
+          </article>
+        </li>
+      ))}
+    </ul>
+  </main>
+  <SiteFooter profile={profile} lastUpdated={content.lastUpdated} />
+</Base>
