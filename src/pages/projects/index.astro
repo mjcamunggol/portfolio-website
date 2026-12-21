@@ -1,10 +1,11 @@
 ---
 /**
  * T-32 / FR-04: every visible project, in `order`. Without JS the list is
- * full and unfiltered; the filter island (T-43) reads the data-* attributes
- * and the ?category= / ?audience= parameters.
+ * full and unfiltered; the filter island (T-43, client:visible) reads the
+ * data-* attributes and the ?category= / ?audience= parameters.
  */
 import ProjectRow from '../../components/ProjectRow.astro';
+import ProjectFilters from '../../islands/ProjectFilters.tsx';
 import SiteFooter from '../../components/SiteFooter.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import Base from '../../layouts/Base.astro';
@@ -27,7 +28,13 @@ const projects = content.getProjects();
         {projects.length} projects in {content.getCategories().length} categories, in order.
       </p>
     </header>
-    <div data-project-filters></div>
+    <div data-project-filters>
+      <ProjectFilters
+        client:visible
+        categories={content.getCategories()}
+        listSelector="[data-project-list]"
+      />
+    </div>
     <ul class="rows" data-project-list>
       {projects.map((p) => (
         <li>

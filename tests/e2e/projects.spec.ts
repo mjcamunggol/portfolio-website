@@ -122,3 +122,53 @@ test.describe('T-32 /projects/<slug> detail pages without JS (FR-05, FR-15)', ()
     }
   });
 });
+
+test.describe('T-43 /projects filters with JS (FR-04)', () => {
+  const categories = [...new Set(visible.map((p) => p.category))];
+  const shown = (page: import('@playwright/test').Page) =>
+    page.locator('[data-project-list] > li:not([hidden]) [data-project]');
+
+  test('filters by line and category, and keeps the URL in sync', async ({ page }) => {
+    await page.goto('/projects');
+    const status = page.locator('[data-filter-status]');
+    await expect(status).toHaveText(`Showing ${visible.length} of ${visible.length} projects`);
+
+    await page.getByRole('radio', { name: 'Automation', exact: true }).check();
+    const automation = visible.filter((p) => p.audiences.includes('automation'));
+    await expect(shown(page)).toHaveCount(automation.length);
+    await expect(page).toHaveURL(/\?audience=automation$/);
+
+    const category = categories[0] ?? '';
+    await page.getByRole('radio', { name: category, exact: true }).check();
+    const both = automation.filter((p) => p.category === category);
+    await expect(shown(page)).toHaveCount(both.length);
+    expect(new URL(page.url()).searchParams.get('category')).toBe(category);
+
+    await page.goBack();
+    await expect(shown(page)).toHaveCount(automation.length);
+
+    await page.getByRole('button', { name: 'Clear filters' }).click();
+    await expect(shown(page)).toHaveCount(visible.length);
+    await expect(page).toHaveURL(/\/projects$/);
+  });
+
+  test('applies filters from a shared link, and ignores unknown values', async ({ page }) => {
+    await page.goto('/projects?audience=engineering');
+    await expect(page.getByRole('radio', { name: 'Engineering', exact: true })).toBeChecked();
+    await expect(shown(page)).toHaveCount(
+      visible.filter((p) => p.audiences.includes('engineering')).length,
+    );
+
+    await page.goto('/projects?category=Nothing&audience=sales');
+    await expect(page.getByRole('radio', { name: 'All lines' })).toBeChecked();
+    await expect(shown(page)).toHaveCount(visible.length);
+  });
+
+  test('works from the keyboard', async ({ page }) => {
+    await page.goto('/projects');
+    await page.getByRole('radio', { name: 'All lines' }).focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByRole('radio', { name: 'Engineering', exact: true })).toBeChecked();
+    await expect(page).toHaveURL(/\?audience=engineering$/);
+  });
+});

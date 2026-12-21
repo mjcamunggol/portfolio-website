@@ -6,10 +6,11 @@
  * Must not import anything from src/ or functions/ (AGENTS.md import boundaries).
  */
 import { z } from 'zod';
+import { AUDIENCES } from './audiences.ts';
 
 // ── Primitives ────────────────────────────────────────────────────────────────
 
-export const AUDIENCES = ['engineering', 'automation'] as const;
+export { AUDIENCES };
 export const Audience = z.enum(AUDIENCES);
 export type Audience = z.infer<typeof Audience>;
 
