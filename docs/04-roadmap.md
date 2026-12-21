@@ -73,7 +73,7 @@ Working mode: solo owner plus AI agents. Each task is small enough for one PR. T
 | ID | Task | Deps | Refs |
 |---|---|---|---|
 | T-40 | **Handoff checkpoint:** freeze the v2 schema (tag `schema-v2.0`), and export `src/lib/content.ts` return types as the component prop contract. Write `docs/design-handoff.md` with the screen and data list from the Sync note. **Done 2026-12-21** (no Sync note exists in `docs/`; the screen list was built from the routes and the SRS, for the owner to check). | T-16, T-31 to T-35 | — |
-| T-41 | **Run `/design-stack`** with the handoff prompt. Output: design tokens, layout, components, motion rules, and the decision on WebGL/badge (ADR-09). | T-40 | — |
+| T-41 | **Run `/design-stack`** with the handoff prompt. Output: design tokens, layout, components, motion rules, and the decision on WebGL/badge (ADR-09). **Done 2026-12-21:** the owner chose the "Railway timetable" direction; tokens, type, components, motion and copy lengths are in `DESIGN.md`, product truth in `PRODUCT.md`. WebGL: no, so T-47 is not needed. | T-40 | — |
 | T-42 | Apply the design to static components (Astro, no JS), section by section | T-41 | NFR-01 |
 | T-43 | Island: project filters (Preact, `client:visible`, synced with the URL) | T-42 | FR-04 |
 | T-44 | Island: chat widget (`client:idle`) wired to API-01. Loading, empty, error, rate-limited and offline states. Focus management. | T-42, T-26 | FR-08 |
