@@ -2,12 +2,14 @@
 /**
  * FR-01/FR-02/FR-03: the home cover, with the page's only h1. The two tracks
  * are drawn as two lines (DESIGN.md), each a link to the project index
- * filtered to that audience. The route draw-in is the page's one authored
- * motion; with reduced motion the routes are simply drawn.
+ * filtered to that audience. Above them, the route map (T-47) draws the two
+ * lines as a transit map; its draw-in is the page's one authored motion, and
+ * the route links below work as its legend.
  */
 import type { Audience, Profile } from '../lib/content.ts';
 import Availability from './Availability.astro';
 import PublicImage from './PublicImage.astro';
+import RouteMap from './RouteMap.astro';
 
 interface Props {
   profile: Profile;
@@ -44,6 +46,10 @@ const LINE_NAMES: Record<Audience, string> = {
       />
     </figure>
   )}
+
+  <div class="map">
+    <RouteMap lines={lines} />
+  </div>
 
   {profile.availability.active && (
     <div class="notice">
@@ -92,6 +98,7 @@ const LINE_NAMES: Record<Audience, string> = {
       grid-template-columns: minmax(0, 1fr) 15rem;
       grid-template-areas:
         'text portrait'
+        'map map'
         'notice notice'
         'routes routes'
         'ctas ctas';
@@ -101,6 +108,9 @@ const LINE_NAMES: Record<Audience, string> = {
     }
     .portrait {
       grid-area: portrait;
+    }
+    .map {
+      grid-area: map;
     }
     .notice {
       grid-area: notice;
@@ -155,10 +165,10 @@ const LINE_NAMES: Record<Audience, string> = {
       order: 5;
       max-width: 8rem;
     }
-    .routes a {
-      grid-template-columns: minmax(2rem, 1fr) auto auto;
-      gap: var(--s-3);
-    }
+  }
+
+  .map {
+    margin-inline: calc(-1 * var(--s-2));
   }
 
   .portrait :global(img) {
@@ -178,15 +188,16 @@ const LINE_NAMES: Record<Audience, string> = {
   }
 
   .routes {
-    display: grid;
-    gap: var(--s-2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-6);
   }
 
   .routes a {
     display: grid;
-    grid-template-columns: minmax(3rem, 1fr) 9.5rem 5.5rem;
+    grid-template-columns: 2.5rem auto auto;
     align-items: center;
-    gap: var(--s-4);
+    gap: var(--s-3);
     padding-block: var(--s-2);
     text-decoration: none;
   }
@@ -233,36 +244,5 @@ const LINE_NAMES: Record<Audience, string> = {
     display: flex;
     flex-wrap: wrap;
     gap: var(--s-3);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .route {
-      animation: draw var(--t-route) var(--ease-out) both;
-    }
-    [data-line='automation'] .route {
-      animation-delay: 120ms;
-    }
-    .station {
-      animation: arrive 200ms var(--ease-out) both;
-      animation-delay: calc(var(--t-route) - 120ms);
-    }
-    [data-line='automation'] .station {
-      animation-delay: var(--t-route);
-    }
-  }
-
-  @keyframes draw {
-    from {
-      clip-path: inset(-12px 100% -12px 0);
-    }
-    to {
-      clip-path: inset(-12px -20px -12px 0);
-    }
-  }
-
-  @keyframes arrive {
-    from {
-      opacity: 0;
-    }
   }
 </style>

@@ -63,9 +63,9 @@ Flat paper. Elevation only for things that float: the chat dialog and its launch
 
 ## Motion
 
-- **The authored moment:** on the home cover, the two line routes draw in from left to right (`clip-path` inset, 700ms, `cubic-bezier(0.16, 1, 0.3, 1)`), the second 120ms after the first, then the station dots appear. Nothing else on the page animates on load.
+- **The authored moment:** on the home cover, the route map's two lines draw in from left to right (`stroke-dashoffset`, 1100ms, `cubic-bezier(0.16, 1, 0.3, 1)`), the second 120ms after the first, and the stations appear at 650ms. Then the live map takes over (see WebGL). Nothing else on the page animates on load.
 - Interaction: row hover tints to `--sheet` (120ms); `<details>` open with no animation; the chat dialog rises 8px and fades in (200ms, same ease-out), and closes faster (140ms).
-- `prefers-reduced-motion: reduce`: routes are already drawn, the dialog only fades, no transforms.
+- `prefers-reduced-motion: reduce`: the map is already drawn and stays still (no WebGL), the dialog only fades, no transforms.
 
 ## State vocabulary (islands)
 
@@ -82,7 +82,12 @@ The plain sentence carries the meaning; the label never stands alone. Every fail
 
 ## WebGL (ADR-09)
 
-**No.** The timetable is paper and ink; a 3D piece would fight it and spend the budget. T-47 is not needed.
+**Yes, one piece: the live route map** (owner's request, 2026-12-21; T-47). It stays flat, so it belongs to the paper-and-ink world rather than fighting it:
+
+- **What it is:** a schematic transit map across the home cover. The two lines (`--line-eng`, `--line-auto`) share a corridor at each end, between two interchanges ringed in `--ink`, and split in the middle. Each line has one station per visible project in that track. Horizontal runs and 45° bends only; line 8 units, station ring 3.5 units on a 1000 × 240 map.
+- **What moves:** two trains per line (paper-filled capsules in the line colour), engineering left to right, automation right to left, about 90 units/s. Each has a short shine and haze behind it. A station gives one expanding ring when a train arrives. Under a mouse, the dot grid lifts and nearby stations swell by up to 30%. Dark theme lets the haze glow a little more.
+- **How it loads:** the SVG (same geometry, `src/lib/route-map.ts`) renders in the HTML and plays the draw-in. After it finishes, the `client:idle` island loads a 3.5 KB gzip WebGL renderer (plain WebGL 1, one fragment shader, no library) and fades the canvas in over the SVG in 450ms. The loop pauses off screen and in a hidden tab, and re-reads colours when the theme changes.
+- **Fallbacks:** no JS, no WebGL, a lost GPU context, or `prefers-reduced-motion: reduce` (also when it changes mid-visit) all leave the static SVG. The whole map is `aria-hidden`; the route links below it are its legend and carry the same information.
 
 ## Copy lengths (for T-48)
 
