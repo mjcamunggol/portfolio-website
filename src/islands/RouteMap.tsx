@@ -132,7 +132,7 @@ export default function RouteMap({ map }: { map: RouteMapData }) {
         await Promise.all(drawing.map((a) => a.finished.catch(() => undefined)));
         const { startRouteMap } = await import('../lib/route-map-gl.ts');
         if (cancelled || motion.matches) return;
-        glRef.current = startRouteMap(canvas, map, {
+        const handle = await startRouteMap(canvas, map, {
           onReady: () => {
             canvas.dataset['state'] = 'running';
             if (host) host.dataset['gl'] = 'on';
@@ -143,6 +143,12 @@ export default function RouteMap({ map }: { map: RouteMapData }) {
           },
           onArrive: (i) => arrive.current(i),
         });
+        if (cancelled || motion.matches) {
+          handle?.stop();
+          off();
+          return;
+        }
+        glRef.current = handle;
         // Highlight whatever the board already shows.
         glRef.current?.setActive(indicesOf(shownSlug.current));
       } finally {

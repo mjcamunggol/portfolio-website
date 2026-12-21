@@ -188,16 +188,34 @@ export function parseColor(value: string): RGB | null {
 
 const luminance = ([r, g, b]: RGB): number => 0.2126 * r + 0.7152 * g + 0.0722 * b;
 
+/** Start compiling; the status is checked later, once the driver is done. */
 function compile(gl: WebGLRenderingContext, type: number, src: string): WebGLShader | null {
   const sh = gl.createShader(type);
   if (!sh) return null;
   gl.shaderSource(sh, src);
   gl.compileShader(sh);
-  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-    gl.deleteShader(sh);
-    return null;
-  }
   return sh;
+}
+
+const COMPLETION_STATUS_KHR = 0x91b1;
+
+/**
+ * Resolve once the program has linked, without blocking the main thread:
+ * with KHR_parallel_shader_compile the driver compiles in the background
+ * and we poll once a frame. Asking for LINK_STATUS straight away would stall
+ * the page until the compile finished (hundreds of ms on slow devices).
+ */
+function linked(gl: WebGLRenderingContext, prog: WebGLProgram): Promise<boolean> {
+  const done = () => gl.getProgramParameter(prog, gl.LINK_STATUS) === true;
+  if (!gl.getExtension('KHR_parallel_shader_compile')) return Promise.resolve(done());
+  return new Promise((resolve) => {
+    const poll = () => {
+      if (gl.isContextLost()) resolve(false);
+      else if (gl.getProgramParameter(prog, COMPLETION_STATUS_KHR) === true) resolve(done());
+      else requestAnimationFrame(poll);
+    };
+    requestAnimationFrame(poll);
+  });
 }
 
 export interface RouteMapHooks {
@@ -215,12 +233,12 @@ export interface RouteMapHandle {
   setActive(indices: number[]): void;
 }
 
-/** Start drawing; returns a stop function, or null when WebGL is unavailable. */
-export function startRouteMap(
+/** Start drawing; resolves to a handle, or null when WebGL is unavailable or fails. */
+export async function startRouteMap(
   canvas: HTMLCanvasElement,
   map: RouteMapData,
   hooks: RouteMapHooks,
-): RouteMapHandle | null {
+): Promise<RouteMapHandle | null> {
   const gl = canvas.getContext('webgl', {
     alpha: true,
     premultipliedAlpha: true,
@@ -238,7 +256,7 @@ export function startRouteMap(
   gl.attachShader(prog, vs);
   gl.attachShader(prog, fs);
   gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+  if (!(await linked(gl, prog))) return null;
   gl.useProgram(prog);
 
   const buf = gl.createBuffer();
