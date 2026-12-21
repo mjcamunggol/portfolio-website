@@ -3,6 +3,7 @@
 import { RESUME_VARIANTS, type ResumeVariant } from '../../shared/schema.ts';
 import Base from '../layouts/Base.astro';
 import { getContent } from '../lib/content.ts';
+import { RESUME_PDF } from '../lib/resume.ts';
 import ResumeDocument from './ResumeDocument.astro';
 import '../styles/resume-screen.css';
 import SiteFooter from './SiteFooter.astro';
@@ -21,17 +22,22 @@ const versions = RESUME_VARIANTS.map((v) => content.getResume(v));
 <Base title={`Resume: ${model.fullName}, ${model.label}`} description={model.summary}>
   <SiteHeader siteName={profile.displayName} />
   <main id="main" class="wrap resume-page">
-    <nav class="versions" aria-label="Resume versions" data-print-hidden>
-      <ul>
-        {versions.map((v) => (
-          <li>
-            <a href={v.path} aria-current={v.variant === variant ? 'page' : undefined}>
-              {v.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <div class="resume-bar" data-print-hidden>
+      <nav class="versions" aria-label="Resume versions">
+        <ul>
+          {versions.map((v) => (
+            <li>
+              <a href={v.path} aria-current={v.variant === variant ? 'page' : undefined}>
+                {v.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <a class="btn" href={RESUME_PDF[variant]} download data-resume-pdf>
+        Download PDF
+      </a>
+    </div>
     <ResumeDocument model={model} />
   </main>
   <SiteFooter profile={profile} lastUpdated={content.lastUpdated} />

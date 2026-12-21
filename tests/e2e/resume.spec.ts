@@ -1,14 +1,12 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { PortfolioSchema, RESUME_VARIANTS } from '../../shared/schema.ts';
-import { selectResume } from '../../src/lib/resume.ts';
+import { RESUME_PDF, selectResume } from '../../src/lib/resume.ts';
+import { countPdfPages, MAX_PAGES, PDF_FILES } from '../../scripts/generate-resume-pdf.ts';
 
 const data = PortfolioSchema.parse(JSON.parse(readFileSync('src/content/portfolio.json', 'utf8')));
 
-/** Pages in a PDF: count page objects, not the /Pages tree node. */
-function pdfPages(pdf: Buffer): number {
-  return pdf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g)?.length ?? 0;
-}
+const pdfPages = countPdfPages;
 
 for (const variant of RESUME_VARIANTS) {
   const model = selectResume(data, variant);
@@ -81,3 +79,40 @@ for (const variant of RESUME_VARIANTS) {
     });
   });
 }
+
+test.describe('T-53 resume PDFs (FR-07, ADR-08)', () => {
+  test('the script and the page agree on every PDF path', () => {
+    for (const variant of RESUME_VARIANTS) {
+      expect(`/${PDF_FILES[variant].file}`).toBe(RESUME_PDF[variant]);
+      expect(PDF_FILES[variant].page).toBe(data.resume.variants[variant].path);
+    }
+  });
+
+  for (const variant of RESUME_VARIANTS) {
+    const model = selectResume(data, variant);
+    const pdf = RESUME_PDF[variant];
+
+    test(`${model.path} links its PDF, hidden in print`, async ({ page }) => {
+      await page.goto(model.path);
+      const link = page.locator('a[data-resume-pdf]');
+      await expect(link).toHaveAttribute('href', pdf);
+      await expect(link).toHaveAttribute('download', '');
+      await page.emulateMedia({ media: 'print' });
+      await expect(link).toBeHidden();
+    });
+
+    test(`${pdf} is served and fits in ${MAX_PAGES} pages`, async ({ request }) => {
+      // CI runs `npm run resume:pdf` before e2e; locally, run it to include this check.
+      test.skip(
+        !process.env['CI'] && !existsSync(`dist${pdf}`),
+        'No PDF in dist/: run `npm run resume:pdf` after the build.',
+      );
+      const res = await request.get(pdf);
+      expect(res.status()).toBe(200);
+      expect(res.headers()['content-type']).toContain('application/pdf');
+      const pages = countPdfPages(await res.body());
+      expect(pages).toBeGreaterThanOrEqual(1);
+      expect(pages).toBeLessThanOrEqual(MAX_PAGES);
+    });
+  }
+});

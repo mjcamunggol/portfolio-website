@@ -103,3 +103,12 @@ export function selectResume(data: Data, variant: ResumeVariant): ResumeModel {
     certifications: data.certifications.filter((c) => c.featured).slice(0, data.resume.maxCerts),
   });
 }
+
+/**
+ * FR-07 / T-53: the PDF CI writes for each variant (scripts/generate-resume-pdf.ts).
+ * The names are fixed by the SRS; the v1 PDF URL redirects to the engineering one.
+ */
+export const RESUME_PDF: Record<ResumeVariant, string> = {
+  engineering: '/resume/marisa-camunggol-engineering.pdf',
+  automation: '/resume/marisa-camunggol-va.pdf',
+};

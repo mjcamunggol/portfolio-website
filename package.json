@@ -26,7 +26,8 @@
     "build:chat-context": "node scripts/build-chat-context.ts",
     "build:generated": "npm run build:chat-context && npm run build:project-slugs",
     "build:project-slugs": "node scripts/build-project-slugs.ts",
-    "lhci": "lhci autorun"
+    "lhci": "lhci autorun",
+    "resume:pdf": "node scripts/generate-resume-pdf.ts"
   },
   "dependencies": {
     "@astrojs/preact": "^6.0.6",
