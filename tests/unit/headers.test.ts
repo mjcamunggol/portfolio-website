@@ -63,18 +63,18 @@ describe('T-29 public/_headers (SRS §6.2, NFR-04)', () => {
     expect([...rules.keys()].sort()).toEqual(['/*', '/studio*']);
   });
 
-  it('sends the CSP in Report-Only mode until T-54, never both', () => {
-    expect(all?.has('content-security-policy-report-only')).toBe(true);
-    expect(all?.has('content-security-policy')).toBe(false);
+  it('enforces the CSP (T-54), with no Report-Only copy', () => {
+    expect(all?.has('content-security-policy')).toBe(true);
+    expect(all?.has('content-security-policy-report-only')).toBe(false);
   });
 
   it('has exactly the SRS §6.2 CSP directives', () => {
-    const csp = directives(all?.get('content-security-policy-report-only') ?? '');
+    const csp = directives(all?.get('content-security-policy') ?? '');
     expect(Object.fromEntries(csp)).toEqual(CSP);
   });
 
   it('never allows unsafe-inline, unsafe-eval or wildcards in the CSP', () => {
-    const csp = all?.get('content-security-policy-report-only') ?? '';
+    const csp = all?.get('content-security-policy') ?? '';
     expect(csp).not.toMatch(/unsafe-inline|unsafe-eval|unsafe-hashes|\s\*(\s|;|$)|https?:(\s|;|$)/);
   });
 
@@ -85,7 +85,7 @@ describe('T-29 public/_headers (SRS §6.2, NFR-04)', () => {
     expect(all?.get('permissions-policy')).toBe('camera=(), microphone=(), geolocation=()');
   });
 
-  it('blocks framing with X-Frame-Options while frame-ancestors only reports', () => {
+  it('also blocks framing with X-Frame-Options, for older browsers', () => {
     expect(all?.get('x-frame-options')).toBe('DENY');
   });
 

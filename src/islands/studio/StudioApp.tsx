@@ -11,6 +11,8 @@
  * client:load is justified: /studio is owner-only and noindex, and has nothing
  * to show without this island. Zod ships here (and only here) for validation.
  */
+// Must stay first: it switches Zod to jitless before any schema is built (T-54).
+import '../../lib/studio/zod-jitless.ts';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { formatIssues, PortfolioSchema, type Portfolio } from '../../../shared/schema.ts';
 import { getAt, insertAt, moveAt, removeAt, setAt, type Path } from '../../lib/studio/path-edit.ts';

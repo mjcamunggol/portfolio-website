@@ -12,6 +12,14 @@
   box-sizing: border-box;
 }
 
+/* Astro's island wrappers take no box. Astro inlines this rule; the CSP
+   blocks inline styles, so scripts/build-csp.ts strips that copy (T-54). */
+astro-island,
+astro-slot,
+astro-static-slot {
+  display: contents;
+}
+
 html {
   font-family: var(--font);
   font-size: 100%;

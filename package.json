@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run check:data && astro build && npm run build:generated",
+    "build": "npm run check:data && astro build && npm run build:generated && npm run build:csp",
     "preview": "astro preview",
     "pretypecheck": "npm run build:generated",
     "typecheck": "astro check && tsc --noEmit -p functions",
@@ -27,7 +27,8 @@
     "build:generated": "npm run build:chat-context && npm run build:project-slugs",
     "build:project-slugs": "node scripts/build-project-slugs.ts",
     "lhci": "lhci autorun",
-    "resume:pdf": "node scripts/generate-resume-pdf.ts"
+    "resume:pdf": "node scripts/generate-resume-pdf.ts",
+    "build:csp": "node scripts/build-csp.ts"
   },
   "dependencies": {
     "@astrojs/preact": "^6.0.6",

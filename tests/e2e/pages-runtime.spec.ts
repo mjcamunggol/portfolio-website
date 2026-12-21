@@ -66,9 +66,8 @@ test.describe('T-50 Pages runtime: redirects and headers (FR-13, SM-08, NFR-04)'
     expect(h['strict-transport-security']).toContain('max-age=');
     expect(h['x-frame-options']).toBe('DENY');
     expect(h['referrer-policy']).toBe('strict-origin-when-cross-origin');
-    expect(h['content-security-policy'] ?? h['content-security-policy-report-only']).toContain(
-      "default-src 'self'",
-    );
+    expect(h['content-security-policy-report-only']).toBeUndefined();
+    expect(h['content-security-policy']).toContain("default-src 'self'");
   });
 });
 
