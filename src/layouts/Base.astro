@@ -1,0 +1,85 @@
+---
+/**
+ * T-30: the one page shell. `<head>` order matters: charset, viewport, then
+ * the inline theme script before any stylesheet (FR-14, no flash), then SEO
+ * (FR-15). The Cloudflare Web Analytics beacon (FR-12) is on by default and
+ * must be turned off with `analytics={false}` on Studio; it is also left out
+ * whenever `PUBLIC_CF_ANALYTICS_TOKEN` is unset (local builds and tests).
+ */
+import fontUrl from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import Seo from '../components/Seo.astro';
+import ChatWidget from '../islands/ChatWidget.tsx';
+import '../styles/global.css';
+import { getContent } from '../lib/content.ts';
+import { analyticsToken, type JsonLd } from '../lib/seo.ts';
+import { THEME_SCRIPT } from '../lib/theme.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article' | 'profile';
+  jsonLd?: JsonLd | undefined;
+  noindex?: boolean;
+  /** FR-12: false on /studio. */
+  analytics?: boolean;
+  /** FR-08: the assistant is on every public page; false on /studio. */
+  chat?: boolean;
+}
+
+const {
+  title,
+  description,
+  ogImage = '/media/og-preview.png',
+  ogType = 'website',
+  jsonLd,
+  noindex = false,
+  analytics = true,
+  chat = true,
+} = Astro.props;
+
+const profile = (await getContent()).getProfile();
+const rawToken: unknown = import.meta.env['PUBLIC_CF_ANALYTICS_TOKEN'];
+const token = analytics
+  ? analyticsToken(typeof rawToken === 'string' ? rawToken : undefined)
+  : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline data-theme-script set:html={THEME_SCRIPT} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+    <Seo
+      title={title}
+      description={description}
+      siteName={profile.displayName}
+      ogImage={ogImage}
+      ogImageAlt={`${profile.displayName}: ${profile.shortTitle}`}
+      ogType={ogType}
+      jsonLd={jsonLd}
+      noindex={noindex}
+    />
+    <meta name="author" content={profile.fullName} />
+    <link rel="icon" type="image/png" sizes="64x64" href="/media/favicon-64.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/media/apple-touch-icon.png" />
+    {token && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token })}
+      />
+    )}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <slot />
+    {chat && <ChatWidget client:idle email={profile.contact.email} />}
+  </body>
+</html>

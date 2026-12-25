@@ -1,0 +1,159 @@
+---
+/**
+ * T-33 / FR-07: one resume variant, rendered from `resume.ts`. The same
+ * markup prints to the PDF (T-53), so print rules live alongside it.
+ */
+import type { ResumeModel } from '../lib/resume.ts';
+import '../styles/resume-print.css';
+
+interface Props {
+  model: ResumeModel;
+}
+const { model } = Astro.props;
+const site = model.contact.website.replace(/^https:\/\//, '').replace(/\/$/, '');
+---
+
+<article class="resume">
+  <header>
+    <h1>{model.fullName}</h1>
+    <p>{model.headline}</p>
+    <ul aria-label="Contact" data-inline-list>
+      <li>
+        <a href={`mailto:${model.contact.email}`}>{model.contact.email}</a>
+      </li>
+      {model.contact.phone && <li>{model.contact.phone}</li>}
+      <li>
+        <a href={model.contact.website}>{site}</a>
+      </li>
+      <li>{model.location}</li>
+      {model.socials.github && (
+        <li>
+          <a href={model.socials.github} rel="noopener noreferrer">
+            {model.socials.github.replace(/^https:\/\//, '')}
+          </a>
+        </li>
+      )}
+      {model.socials.linkedin && (
+        <li>
+          <a href={model.socials.linkedin} rel="noopener noreferrer">
+            {model.socials.linkedin.replace(/^https:\/\//, '')}
+          </a>
+        </li>
+      )}
+    </ul>
+  </header>
+
+  <section aria-labelledby="resume-summary">
+    <h2 id="resume-summary">Summary</h2>
+    <p>{model.summary}</p>
+  </section>
+
+  {model.skills.length > 0 && (
+    <section aria-labelledby="resume-skills">
+      <h2 id="resume-skills">Skills</h2>
+      <dl>
+        {model.skills.map((g) => (
+          <div data-entry>
+            <dt>
+              <strong>{g.category}</strong>
+            </dt>
+            <dd>
+              <ul data-inline-list>
+                {g.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )}
+
+  {model.experience.length > 0 && (
+    <section aria-labelledby="resume-experience">
+      <h2 id="resume-experience">Experience</h2>
+      {model.experience.map((e) => (
+        <div data-entry>
+          <h3>{e.role}</h3>
+          <span>
+            {' '}
+            · {e.company}, {e.location} · {e.period}
+          </span>
+          <ul>
+            {e.bullets.map((b) => (
+              <li>{b}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  )}
+
+  {(model.projects.length > 0 || model.additionalProjects.length > 0) && (
+    <section aria-labelledby="resume-projects">
+      <h2 id="resume-projects">Projects</h2>
+      {model.projects.map((p) => (
+        <div data-entry data-resume-project={p.slug}>
+          <h3>
+            <a href={`/projects/${p.slug}`}>{p.title}</a>
+          </h3>
+          {p.role && <span> · {p.role}</span>}
+          {p.period && <span> · {p.period}</span>}
+          <p>{p.summary}</p>
+          {p.tags.length > 0 && (
+            <ul aria-label="Tags" data-inline-list>
+              {p.tags.map((t) => (
+                <li>{t}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))}
+      {model.additionalProjects.map((a) => (
+        <div data-entry>
+          <h3>{a.title}</h3>
+          <p>{a.summary}</p>
+        </div>
+      ))}
+    </section>
+  )}
+
+  {model.education.length > 0 && (
+    <section aria-labelledby="resume-education">
+      <h2 id="resume-education">Education</h2>
+      {model.education.map((e) => (
+        <div data-entry>
+          <h3>{e.degree}</h3>
+          <span>
+            {' '}
+            · {e.institution} · {e.period}
+          </span>
+        </div>
+      ))}
+    </section>
+  )}
+
+  {model.certifications.length > 0 && (
+    <section aria-labelledby="resume-certifications">
+      <h2 id="resume-certifications">Certifications</h2>
+      <ul>
+        {model.certifications.map((c) => (
+          <li>
+            {c.title}, {c.issuer}
+            {c.verifyUrl && (
+              <>
+                {' '}
+                (
+                <a href={c.verifyUrl} rel="noopener noreferrer" aria-label={`Verify: ${c.title}`}>
+                  verify
+                </a>
+                )
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</article>

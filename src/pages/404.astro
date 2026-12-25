@@ -1,0 +1,31 @@
+---
+/** T-34 / FR-18: served by Pages with status 404 for any unknown route. */
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Base from '../layouts/Base.astro';
+import { getContent } from '../lib/content.ts';
+
+const content = await getContent();
+const profile = content.getProfile();
+---
+
+<Base
+  title={`Page not found: ${profile.displayName}`}
+  description="This page does not exist or has moved."
+  noindex
+>
+  <SiteHeader siteName={profile.displayName} />
+  <main id="main" class="wrap prose">
+    <h1>Page not found</h1>
+    <p>This page does not exist or has moved.</p>
+    <ul>
+      <li>
+        <a href="/">Go to the home page</a>
+      </li>
+      <li>
+        <a href="/projects">Browse all projects</a>
+      </li>
+    </ul>
+  </main>
+  <SiteFooter profile={profile} lastUpdated={content.lastUpdated} />
+</Base>

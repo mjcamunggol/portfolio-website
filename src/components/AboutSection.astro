@@ -1,0 +1,101 @@
+---
+import type { About } from '../lib/content.ts';
+
+interface Props {
+  about: About;
+}
+const { about } = Astro.props;
+---
+
+<section id="about" class="panel" aria-labelledby="about-heading">
+  <div class="panel-head">
+    <h2 id="about-heading">{about.title}</h2>
+  </div>
+  <div class="body">
+    <div class="prose">
+      {about.paragraphs.map((p) => (
+        <p>{p}</p>
+      ))}
+      {about.currentlyExploring && (
+        <p class="exploring">
+          <strong>Currently exploring:</strong> {about.currentlyExploring}
+        </p>
+      )}
+    </div>
+    <div class="facts">
+      {about.stats.length > 0 && (
+        <dl>
+          {about.stats.map((s) => (
+            <div>
+              <dt>{s.label}</dt>
+              <dd>{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {about.badges.length > 0 && (
+        <ul aria-label="Focus areas">
+          {about.badges.map((b) => (
+            <li>{b}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .body {
+    display: grid;
+    gap: var(--s-6) var(--s-8);
+  }
+
+  @media (min-width: 56rem) {
+    .body {
+      grid-template-columns: minmax(0, 1fr) 20rem;
+    }
+  }
+
+  .prose {
+    display: grid;
+    gap: var(--s-4);
+  }
+
+  .exploring {
+    color: var(--ink-muted);
+  }
+
+  .exploring strong {
+    color: var(--ink);
+  }
+
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding-block: var(--s-3);
+    border-top: var(--rule-thin);
+  }
+
+  dl div:last-child {
+    border-bottom: var(--rule-thin);
+  }
+
+  dt {
+    color: var(--ink-muted);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 700;
+    font-stretch: var(--w-heading);
+  }
+
+  ul {
+    margin-top: var(--s-5);
+    display: grid;
+    gap: var(--s-2);
+    font-size: var(--fs-small);
+    font-weight: 600;
+  }
+</style>

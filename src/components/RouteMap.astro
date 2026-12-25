@@ -1,0 +1,196 @@
+---
+/**
+ * T-47 / ADR-09: the home cover's route map. The SVG is the whole picture
+ * without JS, with reduced motion, and whenever WebGL is missing; its route
+ * draw-in is the page's authored moment (DESIGN.md, Motion). Once it has
+ * drawn, the RouteMap island fades a live WebGL copy over it: trains run
+ * the lines and stations pulse as they arrive. The pictures are
+ * aria-hidden; the island's station links and board carry the meaning.
+ */
+import {
+  buildRouteMap,
+  INTERCHANGE_HALF,
+  LINE_WIDTH,
+  MAP_H,
+  MAP_W,
+  pathD,
+  type StationProject,
+  STATION_R,
+  STATION_RING,
+} from '../lib/route-map.ts';
+import RouteMapGL from '../islands/RouteMap.tsx';
+
+interface Props {
+  lines: { audience: StationProject['audiences'][number]; projects: StationProject[] }[];
+}
+const map = buildRouteMap(Astro.props.lines);
+const r = STATION_R - STATION_RING / 2;
+---
+
+<div class="route-map" data-route-map>
+  <svg
+    data-static
+    aria-hidden="true"
+    viewBox={`0 0 ${MAP_W} ${MAP_H}`}
+    width={MAP_W}
+    height={MAP_H}
+    focusable="false"
+  >
+    <defs>
+      <pattern
+        id="route-map-grid"
+        width="20"
+        height="20"
+        x="-10"
+        y="-10"
+        patternUnits="userSpaceOnUse"
+      >
+        <circle cx="10" cy="10" r="1.1"></circle>
+      </pattern>
+    </defs>
+    <rect class="grid" width={MAP_W} height={MAP_H} fill="url(#route-map-grid)"></rect>
+    {map.lines.map((l) => (
+      <path
+        class="line"
+        data-line={l.audience}
+        d={pathD(l.points)}
+        pathLength="1"
+        stroke-width={LINE_WIDTH}
+      />
+    ))}
+    {map.stations.map((s, i) =>
+      s.on === 'interchange' ? (
+        <rect
+          class="station"
+          data-line="interchange"
+          x={s.x - r}
+          y={s.y - INTERCHANGE_HALF - r}
+          width={2 * r}
+          height={2 * INTERCHANGE_HALF + 2 * r}
+          rx={r}
+          stroke-width={STATION_RING}
+        />
+      ) : (
+        <circle
+          class="station"
+          data-station={i}
+          data-line={s.on}
+          cx={s.x}
+          cy={s.y}
+          r={r}
+          stroke-width={STATION_RING}
+        />
+      ),
+    )}
+  </svg>
+  <RouteMapGL client:idle map={map} />
+</div>
+
+<style>
+  .route-map {
+    position: relative;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .grid {
+    fill-opacity: 1;
+  }
+
+  pattern circle {
+    fill: var(--rule);
+    fill-opacity: 0.35;
+  }
+
+  .line {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  [data-line='engineering'] {
+    stroke: var(--line-eng);
+  }
+
+  [data-line='automation'] {
+    stroke: var(--line-auto);
+  }
+
+  [data-line='interchange'] {
+    stroke: var(--ink);
+  }
+
+  .station {
+    fill: var(--paper);
+    transition: fill 160ms var(--ease-out);
+  }
+
+  /* The station whose project the board shows (set by the island). */
+  .station[data-active] {
+    fill: currentColor;
+  }
+
+  circle.station[data-line='engineering'] {
+    color: var(--line-eng);
+  }
+
+  circle.station[data-line='automation'] {
+    color: var(--line-auto);
+  }
+
+  .route-map :global(.route-map-gl) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1000 / 240;
+    opacity: 0;
+    transition: opacity 450ms var(--ease-out);
+    pointer-events: none;
+  }
+
+  .route-map :global(.route-map-gl[data-state='running']) {
+    opacity: 1;
+  }
+
+  /* Hidden once the canvas has fully faded in over it. */
+  .route-map[data-gl='on'] svg[data-static] {
+    visibility: hidden;
+    transition: visibility 0s 450ms;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .line {
+      stroke-dasharray: 1;
+      animation: draw 1100ms var(--ease-out) both;
+    }
+    .line[data-line='automation'] {
+      animation-delay: 120ms;
+    }
+    .station {
+      animation: arrive 260ms var(--ease-out) both;
+      animation-delay: 650ms;
+    }
+  }
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes arrive {
+    from {
+      opacity: 0;
+    }
+  }
+</style>

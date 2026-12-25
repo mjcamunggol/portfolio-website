@@ -1,0 +1,19 @@
+# Security headers (SRS §6.2, NFR-04). Checked by tests/unit/headers.test.ts.
+# The CSP is enforced (T-54). script-src carries the sha256 of the inline
+# theme script (src/lib/theme.ts, T-30); the build (scripts/build-csp.ts) adds
+# the hashes of Astro's inline island loaders to the copy in dist/_headers, so
+# the shipped policy always matches the shipped HTML. No 'unsafe-inline'.
+# X-Frame-Options stays for older browsers. These headers do not apply to
+# Function responses.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com 'sha256-3GgR2uaH0cbFOVXLa9juF4b29IedTtjFYoxno16AcPw='; connect-src 'self' https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Frame-Options: DENY
+
+/studio*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store

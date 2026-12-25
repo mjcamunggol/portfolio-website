@@ -1,0 +1,89 @@
+/*
+ * T-33 / FR-07: print rules for /resume and /resume/va, so a browser print
+ * and the CI PDF (T-53) fit on at most 2 A4 or Letter pages. Print only: the
+ * screen view is resume-screen.css (T-42).
+ */
+@media print {
+  @page {
+    margin: 12mm 14mm;
+  }
+
+  body > header,
+  body > footer,
+  [data-print-hidden] {
+    display: none !important;
+  }
+
+  /* :root, not html: it must beat global.css whatever order the sheets load in. */
+  :root {
+    font:
+      9pt/1.3 system-ui,
+      -apple-system,
+      'Segoe UI',
+      Roboto,
+      Arial,
+      sans-serif;
+    color: #000;
+    background: #fff;
+  }
+
+  .resume h1 {
+    font-size: 17pt;
+    margin: 0;
+  }
+
+  .resume h2 {
+    font-size: 10.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 0.75pt solid #000;
+    margin: 7pt 0 3pt;
+    break-after: avoid;
+  }
+
+  .resume h3 {
+    font-size: 9.5pt;
+    margin: 0;
+    display: inline;
+  }
+
+  .resume p,
+  .resume ul,
+  .resume dl,
+  .resume dd {
+    margin: 0;
+  }
+
+  .resume ul {
+    padding-left: 12pt;
+    list-style: disc;
+  }
+
+  .resume li + li {
+    margin-top: 1pt;
+  }
+
+  .resume [data-entry] {
+    margin-top: 3pt;
+    break-inside: avoid;
+  }
+
+  .resume [data-inline-list] {
+    display: inline;
+    padding: 0;
+  }
+
+  .resume [data-inline-list] li {
+    display: inline;
+    margin: 0;
+  }
+
+  .resume [data-inline-list] li + li::before {
+    content: ' · ';
+  }
+
+  .resume a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

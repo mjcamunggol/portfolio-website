@@ -1,0 +1,28 @@
+---
+/** FR-04: featured projects, ordered by `order`, each linking to its page. */
+import type { Project } from '../lib/content.ts';
+import ProjectRow from './ProjectRow.astro';
+
+interface Props {
+  projects: Project[];
+  /** All visible projects, for the "All projects" count. */
+  total: number;
+}
+const { projects, total } = Astro.props;
+---
+
+<section id="projects" class="panel" aria-labelledby="projects-heading">
+  <div class="panel-head">
+    <h2 id="projects-heading">Featured projects</h2>
+    <a class="text-link" href="/projects">
+      All projects ({total})
+    </a>
+  </div>
+  <ul class="rows">
+    {projects.map((p) => (
+      <li>
+        <ProjectRow project={p} />
+      </li>
+    ))}
+  </ul>
+</section>

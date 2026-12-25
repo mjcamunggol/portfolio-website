@@ -1,0 +1,94 @@
+/* T-43: project filters, in the timetable world (DESIGN.md). */
+.filters {
+  display: grid;
+  gap: var(--s-4);
+  padding-block: var(--s-5);
+}
+
+.filters fieldset {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.filters legend {
+  padding: 0;
+  margin-bottom: var(--s-2);
+}
+
+.filters .options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.filters .option {
+  position: relative;
+  display: inline-flex;
+}
+
+.filters .option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.filters .option span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 2.5rem;
+  padding: 0 var(--s-4);
+  border: var(--rule-thin);
+  border-radius: var(--radius-control);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  transition:
+    background-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out);
+}
+
+.filters .option[data-line='engineering'] span::before,
+.filters .option[data-line='automation'] span::before {
+  content: '';
+  width: 0.875rem;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line-auto);
+}
+
+.filters .option[data-line='engineering'] span::before {
+  background: var(--line-eng);
+}
+
+.filters .option:hover span {
+  background: var(--sheet);
+}
+
+.filters .option input:checked + span {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
+}
+
+.filters .option input:focus-visible + span {
+  outline: 2px solid var(--line-auto);
+  outline-offset: 3px;
+}
+
+.filters .result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-height: 2.75rem;
+  padding-top: var(--s-2);
+  font-size: var(--fs-small);
+  color: var(--ink-muted);
+}

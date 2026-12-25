@@ -1,0 +1,63 @@
+---
+/** Site footer: Privacy (FR-16), resume and profiles. Never links to /studio (FR-10). */
+import type { Profile } from '../lib/content.ts';
+
+interface Props {
+  profile: Profile;
+  lastUpdated: string;
+}
+const { profile, lastUpdated } = Astro.props;
+const year = lastUpdated.slice(0, 4);
+---
+
+<footer class="site-footer">
+  <div class="wrap inner">
+    <nav aria-label="Footer">
+      <ul class="inline-list">
+        <li>
+          <a href="/projects">All projects</a>
+        </li>
+        <li>
+          <a href="/resume">Resume</a>
+        </li>
+        <li>
+          <a href="/privacy">Privacy</a>
+        </li>
+        {profile.socials.github && (
+          <li>
+            <a href={profile.socials.github} rel="noopener noreferrer">
+              GitHub
+            </a>
+          </li>
+        )}
+        {profile.socials.linkedin && (
+          <li>
+            <a href={profile.socials.linkedin} rel="noopener noreferrer">
+              LinkedIn
+            </a>
+          </li>
+        )}
+      </ul>
+    </nav>
+    <p class="meta">
+      © {year}
+      {profile.fullName}. Last updated <time datetime={lastUpdated}>{lastUpdated}</time>.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--s-9);
+    border-top: var(--rule-heavy);
+  }
+
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s-4) var(--s-6);
+    padding-block: var(--s-5) var(--s-7);
+    font-size: var(--fs-small);
+  }
+</style>

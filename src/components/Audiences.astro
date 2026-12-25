@@ -1,0 +1,57 @@
+---
+/** FR-03: which lines (tracks) an item belongs to. Highlights, never hides. */
+import type { Audience } from '../lib/content.ts';
+
+interface Props {
+  audiences: readonly Audience[];
+}
+
+const LABELS: Record<Audience, string> = {
+  engineering: 'Engineering',
+  automation: 'Automation',
+};
+
+const { audiences } = Astro.props;
+---
+
+<ul class="lines" aria-label="Tracks" data-audience-list>
+  {audiences.map((a) => (
+    <li data-audience={a}>{LABELS[a]}</li>
+  ))}
+</ul>
+
+<style>
+  .lines {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-3);
+    font-size: var(--fs-small);
+    font-weight: 600;
+  }
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+
+  li::before {
+    content: '';
+    width: 1rem;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--line-auto);
+  }
+
+  [data-audience='engineering'] {
+    color: var(--line-eng);
+  }
+
+  [data-audience='engineering']::before {
+    background: var(--line-eng);
+  }
+
+  [data-audience='automation'] {
+    color: var(--line-auto);
+  }
+</style>

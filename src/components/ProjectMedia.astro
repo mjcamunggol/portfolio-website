@@ -1,0 +1,52 @@
+---
+/**
+ * FR-05: one project image or video. Videos never preload, always carry a
+ * poster, and take their size from the poster (content rarely has one).
+ * `eager` is for the hero only.
+ */
+import type { Media } from '../../shared/schema.ts';
+import { publicImageSize } from '../lib/image-size.ts';
+import PublicImage from './PublicImage.astro';
+
+interface Props {
+  media: Media;
+  eager?: boolean;
+}
+const { media, eager = false } = Astro.props;
+
+function videoSize(m: Media): { width: number; height: number } {
+  if (m.width !== undefined && m.height !== undefined) return { width: m.width, height: m.height };
+  const size = m.poster === undefined ? undefined : publicImageSize(m.poster);
+  if (!size) throw new Error(`Video ${m.src} needs a poster or width and height in content.`);
+  return size;
+}
+if (media.kind === 'video' && media.poster === undefined) {
+  throw new Error(`Video ${media.src} has no poster (FR-05).`);
+}
+const size = media.kind === 'video' ? videoSize(media) : undefined;
+---
+
+<figure>
+  {media.kind === 'image' ? (
+    <PublicImage
+      src={media.src}
+      alt={media.alt}
+      width={media.width}
+      height={media.height}
+      eager={eager}
+    />
+  ) : (
+    <video
+      controls
+      preload="none"
+      playsinline
+      poster={media.poster}
+      width={size?.width}
+      height={size?.height}
+      aria-label={media.alt}
+    >
+      <source src={media.src} type="video/mp4" />
+      <a href={media.src}>Download the video: {media.alt}</a>
+    </video>
+  )}
+</figure>

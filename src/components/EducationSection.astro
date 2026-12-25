@@ -1,0 +1,53 @@
+---
+import type { EducationItem } from '../lib/content.ts';
+
+interface Props {
+  education: EducationItem[];
+}
+const { education } = Astro.props;
+---
+
+<section id="education" class="panel" aria-labelledby="education-heading">
+  <div class="panel-head">
+    <h2 id="education-heading">Education</h2>
+  </div>
+  <ol class="rows">
+    {education.map((e) => (
+      <li>
+        <article class="row">
+          <div class="main">
+            <h3>{e.degree}</h3>
+            <p class="where">{e.institution}</p>
+            {e.details.length > 0 && (
+              <ul class="details">
+                {e.details.map((d) => (
+                  <li>{d}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <p class="meta">{e.period}</p>
+        </article>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .main {
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  .where {
+    color: var(--ink-muted);
+  }
+
+  .details {
+    display: grid;
+    gap: var(--s-1);
+    font-size: var(--fs-small);
+    color: var(--ink-muted);
+    max-width: var(--measure);
+  }
+</style>

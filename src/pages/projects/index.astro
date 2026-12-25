@@ -1,0 +1,64 @@
+---
+/**
+ * T-32 / FR-04: every visible project, in `order`. Without JS the list is
+ * full and unfiltered; the filter island (T-43, client:visible) reads the
+ * data-* attributes and the ?category= / ?audience= parameters.
+ */
+import ProjectRow from '../../components/ProjectRow.astro';
+import ProjectFilters from '../../islands/ProjectFilters.tsx';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import Base from '../../layouts/Base.astro';
+import { getContent } from '../../lib/content.ts';
+
+const content = await getContent();
+const profile = content.getProfile();
+const projects = content.getProjects();
+---
+
+<Base
+  title={`Projects: ${profile.displayName}`}
+  description={`Engineering and automation projects by ${profile.fullName}: ${content.getCategories().join(', ')}.`}
+>
+  <SiteHeader siteName={profile.displayName} />
+  <main id="main" class="wrap page">
+    <header class="page-head">
+      <h1>Projects</h1>
+      <p class="meta">
+        {projects.length} projects in {content.getCategories().length} categories, in order.
+      </p>
+    </header>
+    <div data-project-filters>
+      <ProjectFilters
+        client:visible
+        categories={content.getCategories()}
+        listSelector="[data-project-list]"
+      />
+    </div>
+    <ul class="rows" data-project-list>
+      {projects.map((p) => (
+        <li>
+          <ProjectRow project={p} level={2} filterable />
+        </li>
+      ))}
+    </ul>
+  </main>
+  <SiteFooter profile={profile} lastUpdated={content.lastUpdated} />
+</Base>
+
+<style>
+  .page {
+    padding-top: var(--s-7);
+  }
+
+  .page-head {
+    display: grid;
+    gap: var(--s-3);
+    padding-bottom: var(--s-5);
+    border-bottom: var(--rule-heavy);
+  }
+
+  .rows > li:first-child {
+    border-top: 0;
+  }
+</style>

@@ -1,0 +1,57 @@
+{
+  "name": "mjcamunggol-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm run check:data && astro build && npm run build:generated && npm run build:csp",
+    "preview": "astro preview",
+    "pretypecheck": "npm run build:generated",
+    "typecheck": "astro check && tsc --noEmit -p functions",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "pretest": "npm run build:generated",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "migrate:v1": "node scripts/migrate-v1.ts",
+    "migrate:media": "node scripts/migrate-media.ts",
+    "check:data": "node scripts/check-data.ts",
+    "check:facts": "node scripts/check-facts.ts",
+    "build:chat-context": "node scripts/build-chat-context.ts",
+    "build:generated": "npm run build:chat-context && npm run build:project-slugs",
+    "build:project-slugs": "node scripts/build-project-slugs.ts",
+    "lhci": "lhci autorun",
+    "resume:pdf": "node scripts/generate-resume-pdf.ts",
+    "build:csp": "node scripts/build-csp.ts"
+  },
+  "dependencies": {
+    "@astrojs/preact": "^6.0.6",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "astro": "^7.3.8",
+    "preact": "^10.29.8",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@lhci/cli": "^0.18.0",
+    "@playwright/test": "^1.66.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^1.7.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.0"
+  }
+}

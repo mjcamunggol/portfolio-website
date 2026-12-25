@@ -1,0 +1,137 @@
+---
+/**
+ * T-34 / FR-16: the v2 privacy policy. Personal details come from content;
+ * the policy text describes how the system works (SRS NFR-03, §6), so it
+ * lives here, next to the code it describes, not in portfolio.json.
+ * Update EFFECTIVE_DATE whenever the text changes.
+ */
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Base from '../layouts/Base.astro';
+import { getContent } from '../lib/content.ts';
+import { THEME_STORAGE_KEY } from '../lib/theme.ts';
+
+const EFFECTIVE_DATE = '2026-12-21';
+
+const content = await getContent();
+const profile = content.getProfile();
+const email = profile.contact.email;
+const site = profile.contact.website;
+---
+
+<Base
+  title={`Privacy policy: ${profile.displayName}`}
+  description={`How ${site.replace(/^https:\/\//, '')} handles analytics, the chat assistant, contact messages and rate limiting.`}
+>
+  <SiteHeader siteName={profile.displayName} />
+  <main id="main" class="wrap prose">
+    <h1>Privacy policy</h1>
+    <p>
+      Effective <time datetime={EFFECTIVE_DATE}>{EFFECTIVE_DATE}</time>
+    </p>
+
+    <p>
+      This policy explains how {profile.fullName} ("I", "me") handles information when you visit
+      <a href={site}>{site.replace(/^https:\/\//, '')}</a>, ask the portfolio chat assistant a
+      question, or send a message through the contact form. I handle personal data in line with the
+      Philippine Data Privacy Act of 2012 (Republic Act No. 10173). I do not sell, rent or trade
+      visitor information, and the site shows no advertising.
+    </p>
+
+    <section aria-labelledby="privacy-analytics">
+      <h2 id="privacy-analytics">Analytics</h2>
+      <p>
+        The site uses Cloudflare Web Analytics to count page views. It does not use cookies or local
+        storage, and does not track you across sites. Cloudflare records the page visited, the
+        referring site, your browser and device type, and your country, and reports them to me only
+        as totals.
+      </p>
+    </section>
+
+    <section aria-labelledby="privacy-chat">
+      <h2 id="privacy-chat">Chat assistant</h2>
+      <p>
+        When you ask the chat assistant a question, the messages of your current conversation are
+        sent to the site's server and from there to the Google Gemini API, together with a summary
+        of this portfolio, so it can answer. Your chat text is not stored or logged by the site, and
+        the conversation is kept only in your browser tab until you close or refresh it.
+      </p>
+      <p>
+        The assistant uses Gemini's free tier. Under Google's terms for unpaid use, Google may use
+        what you send and the replies to improve Google products and machine-learning technology,
+        and human reviewers may read them. Please do not enter personal, sensitive or confidential
+        information in the chat.
+      </p>
+    </section>
+
+    <section aria-labelledby="privacy-contact">
+      <h2 id="privacy-contact">Contact form</h2>
+      <p>
+        When you send a message, the form collects your name, email address, subject and message.
+        The site sends them once, through the Gmail API from my own Google account, to my inbox,
+        with your email address set as the reply-to address. The site keeps no copy: the message
+        exists only in my email. You get a reference ID on screen, and no confirmation email is sent
+        to you.
+      </p>
+      <p>
+        I use your message only to read and reply to it. It is never added to a mailing list. I keep
+        it in my email only as long as I reasonably need it to reply or to stay in touch.
+      </p>
+    </section>
+
+    <section aria-labelledby="privacy-security">
+      <h2 id="privacy-security">Spam protection and rate limits</h2>
+      <p>
+        The contact form uses Cloudflare Turnstile to check that a person is sending it. Turnstile
+        looks at signals from your browser and does not set tracking cookies.
+      </p>
+      <p>
+        To limit abuse, the site counts how many chat questions, contact messages and sign-in
+        attempts come from each visitor. These records are stored in Cloudflare Workers KV under a
+        keyed hash of your IP address, never the IP address itself, and are deleted automatically
+        within 24 hours (the per-visitor ones within an hour).
+      </p>
+      <p>
+        The site is hosted on Cloudflare, which processes standard request data such as your IP
+        address and browser to deliver pages and protect the site. The site's own server logs record
+        only a request ID, the page or endpoint, the result and the time taken: never message text,
+        email addresses, names or IP addresses.
+      </p>
+    </section>
+
+    <section aria-labelledby="privacy-storage">
+      <h2 id="privacy-storage">Cookies and local storage</h2>
+      <p>
+        Public pages set no cookies. If you switch between the light and dark theme, your choice is
+        saved in your browser's localStorage (under <code>{THEME_STORAGE_KEY}</code>) and never
+        leaves your device. The only cookie the site uses is a strictly necessary sign-in cookie for
+        the site's private Studio, which only I use to edit the content.
+      </p>
+    </section>
+
+    <section aria-labelledby="privacy-links">
+      <h2 id="privacy-links">External links</h2>
+      <p>
+        The site links to other services, such as GitHub, certificate verification pages, Viber and
+        live project demos. Their own privacy policies apply once you follow those links.
+      </p>
+    </section>
+
+    <section aria-labelledby="privacy-rights">
+      <h2 id="privacy-rights">Your rights and contact</h2>
+      <p>
+        You can ask me to access, correct or delete any message you have sent me. For that, or any
+        question about this policy, email <a href={`mailto:${email}`}>{email}</a>. If this policy
+        changes, the effective date above changes with it.
+      </p>
+      <address>
+        {profile.fullName}
+        <br />
+        {profile.location}
+        <br />
+        <a href={`mailto:${email}`}>{email}</a>
+      </address>
+    </section>
+  </main>
+  <SiteFooter profile={profile} lastUpdated={content.lastUpdated} />
+</Base>

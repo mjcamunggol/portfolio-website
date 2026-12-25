@@ -1,0 +1,249 @@
+---
+/**
+ * FR-01/FR-02/FR-03: the home cover, with the page's only h1. The two tracks
+ * are drawn as two lines (DESIGN.md), each a link to the project index
+ * filtered to that audience. Above them, the route map (T-47) draws the two
+ * lines as a transit map; its draw-in is the page's one authored motion, and
+ * the route links below work as its legend.
+ */
+import type { Audience, Profile } from '../lib/content.ts';
+import type { StationProject } from '../lib/route-map.ts';
+import Availability from './Availability.astro';
+import PublicImage from './PublicImage.astro';
+import RouteMap from './RouteMap.astro';
+
+interface Props {
+  profile: Profile;
+  /** Visible projects per track, in order: the map's stations and the legend's counts. */
+  lines: { audience: Audience; projects: StationProject[] }[];
+}
+const { profile, lines } = Astro.props;
+const { intro, photo } = profile;
+
+const LINE_NAMES: Record<Audience, string> = {
+  engineering: 'Engineering line',
+  automation: 'Automation line',
+};
+---
+
+<section id="intro" class="cover wrap" aria-labelledby="intro-heading">
+  <div class="text">
+    <h1 id="intro-heading">{profile.fullName}</h1>
+    {intro.eyebrow && <p class="route-desc">{intro.eyebrow}</p>}
+    <p class="headline">{intro.headline}</p>
+    <p class="title">{profile.title}</p>
+    <p class="subtitle">{intro.subtitle}</p>
+  </div>
+
+  {photo && (
+    <figure class="portrait">
+      <PublicImage
+        src={photo.src}
+        alt={photo.alt}
+        width={photo.width}
+        height={photo.height}
+        eager
+        fetchpriority="high"
+      />
+    </figure>
+  )}
+
+  <div class="map">
+    <RouteMap lines={lines} />
+  </div>
+
+  {profile.availability.active && (
+    <div class="notice">
+      <span class="col-label">Service status</span>
+      <Availability availability={profile.availability} />
+    </div>
+  )}
+
+  <ul class="routes" aria-label="Tracks">
+    {lines.map((l) => (
+      <li data-line={l.audience}>
+        <a href={`/projects?audience=${l.audience}`}>
+          <span class="route" aria-hidden="true">
+            <span class="station"></span>
+          </span>
+          <span class="route-name">{LINE_NAMES[l.audience]}</span>
+          <span class="meta">
+            {l.projects.length} {l.projects.length === 1 ? 'project' : 'projects'}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <ul class="ctas">
+    {intro.ctas.map((cta, i) => (
+      <li>
+        <a class:list={['btn', { 'btn-primary': i === 0 }]} href={cta.href}>
+          {cta.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .cover {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-5) var(--s-7);
+    padding-block: var(--s-7) var(--s-4);
+  }
+
+  @media (min-width: 56rem) {
+    .cover {
+      grid-template-columns: minmax(0, 1fr) 15rem;
+      grid-template-areas:
+        'text portrait'
+        'map map'
+        'notice notice'
+        'routes routes'
+        'ctas ctas';
+    }
+    .text {
+      grid-area: text;
+    }
+    .portrait {
+      grid-area: portrait;
+    }
+    .map {
+      grid-area: map;
+    }
+    .notice {
+      grid-area: notice;
+    }
+    .routes {
+      grid-area: routes;
+    }
+    .ctas {
+      grid-area: ctas;
+    }
+  }
+
+  h1 {
+    font-size: var(--fs-display);
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    line-height: 0.92;
+  }
+
+  .route-desc {
+    margin-top: var(--s-4);
+    font-size: var(--fs-small);
+    color: var(--ink-muted);
+  }
+
+  .headline {
+    margin-top: var(--s-5);
+    font-size: var(--fs-h2);
+    font-stretch: var(--w-heading);
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .title {
+    margin-top: var(--s-3);
+    font-weight: 600;
+  }
+
+  .subtitle {
+    margin-top: var(--s-2);
+    color: var(--ink-muted);
+  }
+
+  .portrait {
+    align-self: end;
+    max-width: 12rem;
+  }
+
+  @media (max-width: 55.99rem) {
+    .portrait {
+      order: 5;
+      max-width: 8rem;
+    }
+  }
+
+  .map {
+    margin-inline: calc(-1 * var(--s-2));
+  }
+
+  .portrait :global(img) {
+    border-radius: var(--radius-float);
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    filter: saturate(0.9);
+  }
+
+  .notice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--s-2) var(--s-4);
+    padding-block: var(--s-3);
+    border-block: var(--rule-thin);
+  }
+
+  .routes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-6);
+  }
+
+  .routes a {
+    display: grid;
+    grid-template-columns: 2.5rem auto auto;
+    align-items: center;
+    gap: var(--s-3);
+    padding-block: var(--s-2);
+    text-decoration: none;
+  }
+
+  .route-name {
+    font-weight: 700;
+    font-stretch: var(--w-heading);
+    font-size: var(--fs-row);
+  }
+
+  .routes a:hover .route-name {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .route {
+    position: relative;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--line);
+  }
+
+  .station {
+    position: absolute;
+    right: -2px;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    border: 3px solid var(--line);
+    border-radius: 50%;
+    background: var(--paper);
+    transform: translateY(-50%);
+  }
+
+  [data-line='engineering'] {
+    --line: var(--line-eng);
+  }
+
+  [data-line='automation'] {
+    --line: var(--line-auto);
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+  }
+</style>

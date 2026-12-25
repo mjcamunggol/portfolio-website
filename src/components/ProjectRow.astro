@@ -1,0 +1,83 @@
+---
+/**
+ * One project as a timetable row: title (the link), headline, summary, tags;
+ * category, period and lines in the meta column. Used by the home page and
+ * the project index (which adds the data-* attributes the filters read).
+ */
+import type { Project } from '../lib/content.ts';
+import Audiences from './Audiences.astro';
+import Tags from './Tags.astro';
+
+interface Props {
+  project: Project;
+  /** Heading level: 3 under a home section, 2 on the index. */
+  level?: 2 | 3;
+  /** Adds data-project / data-category / data-audiences for the filter island. */
+  filterable?: boolean;
+}
+const { project: p, level = 3, filterable = false } = Astro.props;
+const Heading = level === 2 ? 'h2' : 'h3';
+const data = filterable
+  ? { 'data-project': p.slug, 'data-category': p.category, 'data-audiences': p.audiences.join(' ') }
+  : { 'data-audiences': p.audiences.join(' ') };
+---
+
+<article class="row project" {...data}>
+  <div class="main">
+    <Heading class="title">
+      <a href={`/projects/${p.slug}`}>{p.title}</a>
+    </Heading>
+    <p class="headline">{p.headline}</p>
+    <p class="summary">{p.summary}</p>
+    <Tags tags={p.tags} />
+  </div>
+  <div class="side">
+    <p class="meta">
+      {p.category}
+      {p.period && (
+        <>
+          <br />
+          {p.period}
+        </>
+      )}
+    </p>
+    <Audiences audiences={p.audiences} />
+  </div>
+</article>
+
+<style>
+  .main {
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  .title {
+    font-size: 1.375rem;
+    font-stretch: var(--w-heading);
+    font-weight: 750;
+    letter-spacing: -0.01em;
+  }
+
+  .title a {
+    text-decoration: none;
+  }
+
+  .title a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  .headline {
+    font-weight: 600;
+  }
+
+  .summary {
+    color: var(--ink-muted);
+  }
+
+  .side {
+    display: grid;
+    align-content: start;
+    gap: var(--s-2);
+  }
+</style>

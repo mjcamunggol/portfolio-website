@@ -1,0 +1,61 @@
+---
+/**
+ * T-31 / FR-01: Home. Every section is rendered at build time from content
+ * (no client fetch). Unstyled and semantic until the design lands (T-42).
+ */
+import AboutSection from '../components/AboutSection.astro';
+import CertificationsSection from '../components/CertificationsSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+import EducationSection from '../components/EducationSection.astro';
+import ExperienceSection from '../components/ExperienceSection.astro';
+import FeaturedProjects from '../components/FeaturedProjects.astro';
+import IntroSection from '../components/IntroSection.astro';
+import ContactForm from '../islands/ContactForm.tsx';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SkillsSection from '../components/SkillsSection.astro';
+import Base from '../layouts/Base.astro';
+import { getContent } from '../lib/content.ts';
+import { personJsonLd } from '../lib/seo.ts';
+import { AUDIENCES } from '../../shared/schema.ts';
+
+const content = await getContent();
+const profile = content.getProfile();
+const site = Astro.site ?? new URL('https://mjcamunggol.com');
+// FR-09: public by design (build-time). Empty means the form fails closed.
+const rawSiteKey: unknown = import.meta.env['PUBLIC_TURNSTILE_SITE_KEY'];
+const turnstileSiteKey = typeof rawSiteKey === 'string' ? rawSiteKey.trim() : '';
+---
+
+<Base
+  title={`${profile.displayName}: ${profile.title}`}
+  description={profile.intro.subtitle}
+  ogType="profile"
+  jsonLd={personJsonLd(profile, content.getEducation(), site)}
+>
+  <SiteHeader siteName={profile.displayName} />
+  <main id="main">
+    <IntroSection
+      profile={profile}
+      lines={AUDIENCES.map((audience) => ({
+        audience,
+        projects: content
+          .getProjects({ audience })
+          .map(({ slug, title, summary, audiences }) => ({ slug, title, summary, audiences })),
+      }))}
+    />
+    <AboutSection about={content.getAbout()} />
+    <ExperienceSection experience={content.getExperience()} />
+    <EducationSection education={content.getEducation()} />
+    <SkillsSection skills={content.getSkills()} stack={content.getStack()} />
+    <FeaturedProjects
+      projects={content.getProjects({ featured: true })}
+      total={content.getProjects().length}
+    />
+    <CertificationsSection certifications={content.getCertifications()} />
+    <ContactSection profile={profile}>
+      <ContactForm client:visible email={profile.contact.email} siteKey={turnstileSiteKey} />
+    </ContactSection>
+  </main>
+  <SiteFooter profile={profile} lastUpdated={content.lastUpdated} />
+</Base>

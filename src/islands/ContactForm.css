@@ -1,0 +1,144 @@
+/* T-45: the contact form, set on the timetable sheet (DESIGN.md). */
+.contact-form form {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-5);
+  background: var(--sheet);
+  border: var(--rule-thin);
+  border-top: var(--rule-heavy);
+}
+
+.contact-form h3 {
+  font-size: 1.25rem;
+  font-stretch: var(--w-heading);
+}
+
+.contact-form .field {
+  display: grid;
+  gap: var(--s-1);
+}
+
+.contact-form label {
+  font-size: var(--fs-small);
+  font-weight: 650;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+  outline: 2px solid var(--line-auto);
+  outline-offset: 1px;
+}
+
+.contact-form [aria-invalid='true'] {
+  border-color: var(--line-eng);
+  border-width: 2px;
+}
+
+.contact-form .field-error {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--line-eng);
+}
+
+.contact-form .hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-form .bot-check:empty {
+  display: none;
+}
+
+.contact-form .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+}
+
+.contact-form .hint {
+  font-size: var(--fs-small);
+  color: var(--ink-muted);
+}
+
+.contact-form .hint a,
+.contact-form .form-notice a,
+.contact-form .form-sent a {
+  color: var(--line-auto);
+}
+
+.contact-form .form-status:empty {
+  display: none;
+}
+
+.contact-form .form-status {
+  font-size: var(--fs-small);
+  color: var(--ink-muted);
+}
+
+.contact-form .form-notice {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-4);
+  border: var(--rule-thin);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  font-size: var(--fs-small);
+}
+
+.contact-form .label {
+  font-weight: 700;
+}
+
+.contact-form .label.ok {
+  color: var(--ok);
+}
+
+.contact-form .label.warn,
+.contact-form [data-state='rate-limited'] .label {
+  color: var(--warn);
+}
+
+.contact-form .label.bad,
+.contact-form [data-state='unavailable'] .label {
+  color: var(--line-eng);
+}
+
+.contact-form .form-sent {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  background: var(--sheet);
+  border: var(--rule-thin);
+  border-top: 3px solid var(--ok);
+}
+
+.contact-form .form-sent h3:focus {
+  outline: none;
+}
+
+.contact-form .reference {
+  font-size: 1.5rem;
+  font-weight: 750;
+  font-stretch: var(--w-heading);
+  letter-spacing: 0.02em;
+}
